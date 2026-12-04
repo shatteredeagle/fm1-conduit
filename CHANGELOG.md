@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Firmware list can be sorted: most popular, newest, recently updated, A to Z (remembered).
+- New look: colours from the app icon, Space Grotesk headings, device status card with a live LED, status pill on every tab, redesigned firmware cards and detail page, install dialog with Check / Stage / Write / Verify steps.
+
 ## 0.1.3
 - New app icon, "Keys & Pins" (a chip with piano keys): adaptive icon with a monochrome layer for Android's themed icons, a matching notification icon, and a 512 px store image in `assets/icon/`.
 

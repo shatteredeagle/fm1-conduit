@@ -60,6 +60,8 @@ class ConduitViewModel(app: Application) : AndroidViewModel(app) {
     var githubAssets by mutableStateOf<List<ReleaseAsset>>(emptyList()); private set
     var addMsg by mutableStateOf(""); private set
     var hideBeta by mutableStateOf(true)
+    var sortOrder by mutableStateOf(SortOrder.parse(prefs.getString("sort", null))); private set
+    fun setSort(o: SortOrder) { sortOrder = o; prefs.edit().putString("sort", o.name).apply() }
     /** Alerts for the firmware currently on the unit (a newer package for the same catalog entry, or one that was dropped). */
     val updates: List<UpdateInfo> get() = catalog?.let { UpdateCheck.available(historyList, it) } ?: emptyList()
     fun installedSha(): String? = historyList.lastOrNull()?.sha256

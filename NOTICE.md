@@ -15,3 +15,6 @@ It contains no source code from FM-1 Hub, Felucca's installers or other GPL proj
 
 ## Libraries
 AndroidX (Jetpack Compose, WorkManager, Lifecycle, Activity), Kotlin and kotlinx.coroutines / kotlinx.serialization: Apache-2.0.
+
+## Fonts
+Space Grotesk (c) 2020 The Space Grotesk Project Authors, SIL Open Font License 1.1 (`third_party/OFL-SpaceGrotesk.txt`), bundled for headings.

@@ -15,6 +15,7 @@ data class CatalogEntry(
     val installPage: String?, val repo: String?, val editor: String?, val play: String?, val site: String?, val release: String?,
     val devices: List<String>,
     val cheat: String? = null, val video: String? = null,
+    val stars: Int? = null, val added: String? = null,
 ) {
     val packageUrl: String? get() = pkgPath?.let { "$HUB_URL/$it" }
     val installable: Boolean get() = pkgPath != null && sha256 != null && !linkOnly && !externalInstall
@@ -44,6 +45,7 @@ object CatalogParser {
             site = o.str("site"), release = o.str("release"),
             devices = (o["devices"] as? JsonArray)?.mapNotNull { (it as? JsonPrimitive)?.contentOrNull } ?: emptyList(),
             cheat = o.str("cheat"), video = o.str("video"),
+            stars = o.lng("stars")?.toInt(), added = o.str("added"),
         )
     }
 
@@ -221,4 +223,20 @@ fun downloadVerified(url: String, sha256: String, size: Long?, dest: File, progr
         if (!tmp.renameTo(dest)) throw VerifyException("Could not store the file")
         return dest
     } finally { tmp.delete() }
+}
+
+/** How the firmware list can be ordered. Ties always fall back to the name so the list never jumps around. */
+enum class SortOrder(val label: String) {
+    POPULAR("Most popular"), NEWEST("Newest"), UPDATED("Recently updated"), NAME("A to Z");
+
+    fun apply(list: List<CatalogEntry>): List<CatalogEntry> {
+        val byName = compareBy<CatalogEntry> { it.name.lowercase() }
+        return when (this) {
+            POPULAR -> list.sortedWith(compareByDescending<CatalogEntry> { it.stars ?: 0 }.then(byName))
+            NEWEST -> list.sortedWith(compareByDescending<CatalogEntry, String?>(nullsFirst()) { it.added }.then(byName))
+            UPDATED -> list.sortedWith(compareByDescending<CatalogEntry, String?>(nullsFirst()) { it.date }.then(byName))
+            NAME -> list.sortedWith(byName)
+        }
+    }
+    companion object { fun parse(s: String?) = entries.firstOrNull { it.name == s } ?: POPULAR }
 }
