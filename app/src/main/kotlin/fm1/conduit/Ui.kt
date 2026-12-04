@@ -3,7 +3,6 @@ package fm1.conduit
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -23,8 +22,10 @@ import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
@@ -32,57 +33,66 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
 import fm1.core.*
 
 private data class Tab(val label: String, val icon: androidx.compose.ui.graphics.vector.ImageVector)
-private val Tabs = listOf(
-    Tab("Device", Icons.Filled.Home), Tab("Firmware", Icons.Filled.Build),
-    Tab("Library", Icons.AutoMirrored.Filled.List), Tab("About", Icons.Filled.Info),
-)
+private val Tabs = listOf(Tab("Home", Icons.Filled.Home), Tab("Browse", Icons.Filled.Star), Tab("Library", Icons.AutoMirrored.Filled.List))
 
 @Composable
 fun ConduitApp(vm: ConduitViewModel) {
-    var tab by remember { mutableIntStateOf(0) }
+    var tab by rememberSaveable { mutableIntStateOf(0) }
+    var settings by rememberSaveable { mutableStateOf(false) }
+    val flow = vm.flow
+    val inInstall = flow is Flow.Preparing || flow is Flow.Confirm || flow is Flow.Running || flow is Flow.Finished
     // Leaving the app screen must not interrupt a write: swallow Back while one is running.
-    BackHandler(enabled = vm.flow is Flow.Running) { }
-    BackHandler(enabled = tab == 1 && vm.selected != null) { vm.selected = null }
+    BackHandler(enabled = flow is Flow.Running) { }
+    BackHandler(enabled = inInstall && flow !is Flow.Running) { vm.dismiss() }
+    BackHandler(enabled = !inInstall && settings) { settings = false }
+    BackHandler(enabled = !inInstall && !settings && tab == 1 && vm.selected != null) { vm.selected = null }
     val notifPerm = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
     LaunchedEffect(Unit) { if (android.os.Build.VERSION.SDK_INT >= 33) notifPerm.launch(android.Manifest.permission.POST_NOTIFICATIONS) }
     val cs = MaterialTheme.colorScheme
-    Scaffold(
-        containerColor = cs.background,
-        topBar = { TopBar(vm) { tab = 0; vm.selected = null } },
-        bottomBar = {
-            NavigationBar(containerColor = cs.surfaceContainer) {
-                Tabs.forEachIndexed { i, t ->
-                    NavigationBarItem(
-                        selected = tab == i, onClick = { tab = i; vm.selected = null },
-                        icon = { Icon(t.icon, null) }, label = { Text(t.label, style = MaterialTheme.typography.labelMedium) },
-                        colors = NavigationBarItemDefaults.colors(indicatorColor = cs.primaryContainer, selectedIconColor = cs.onPrimaryContainer,
-                            selectedTextColor = cs.onSurface, unselectedIconColor = cs.onSurfaceVariant, unselectedTextColor = cs.onSurfaceVariant),
-                    )
+    Box(Modifier.fillMaxSize()) {
+        Scaffold(
+            containerColor = cs.background,
+            topBar = { TopBar(vm, settings, onStatus = { tab = 0; settings = false; vm.selected = null }, onSettings = { settings = !settings }) },
+            bottomBar = {
+                if (!settings) NavigationBar(containerColor = cs.surfaceContainer) {
+                    Tabs.forEachIndexed { i, t ->
+                        NavigationBarItem(
+                            selected = tab == i, onClick = { tab = i; vm.selected = null },
+                            icon = { Icon(t.icon, null) }, label = { Text(t.label, style = MaterialTheme.typography.labelMedium) },
+                            colors = NavigationBarItemDefaults.colors(indicatorColor = cs.primaryContainer, selectedIconColor = cs.onPrimaryContainer,
+                                selectedTextColor = cs.onSurface, unselectedIconColor = cs.onSurfaceVariant, unselectedTextColor = cs.onSurfaceVariant),
+                        )
+                    }
+                }
+            },
+        ) { pad ->
+            Box(Modifier.padding(pad).fillMaxSize()) {
+                val sel = vm.selected
+                when {
+                    settings -> SettingsScreen(vm)
+                    tab == 1 && sel != null -> DetailScreen(vm, sel)
+                    tab == 0 -> HomeScreen(vm, goBrowse = { tab = 1 })
+                    tab == 1 -> BrowseScreen(vm)
+                    else -> LibraryScreen(vm)
                 }
             }
-        },
-    ) { pad ->
-        Box(Modifier.padding(pad).fillMaxSize()) {
-            val sel = vm.selected
-            when {
-                tab == 1 && sel != null -> DetailScreen(vm, sel)
-                tab == 0 -> DeviceScreen(vm)
-                tab == 1 -> CatalogScreen(vm)
-                tab == 2 -> LibraryScreen(vm)
-                else -> AboutScreen(vm)
-            }
         }
+        if (inInstall) InstallScreen(vm, flow!!)
     }
-    FlowDialogs(vm)
+    (flow as? Flow.Error)?.let { f ->
+        AlertDialog(onDismissRequest = { vm.dismiss() }, containerColor = cs.surfaceContainerHigh,
+            icon = { Icon(Icons.Filled.Warning, null, tint = Brand.Amber) }, title = { Text("Something went wrong") },
+            text = { Text(f.message, style = MaterialTheme.typography.bodyMedium) },
+            confirmButton = { TextButton({ vm.dismiss() }) { Text("OK") } })
+    }
     if (vm.showAdd) AddSourceDialog(vm)
 }
 
 @Composable
-private fun TopBar(vm: ConduitViewModel, onStatus: () -> Unit) {
+private fun TopBar(vm: ConduitViewModel, settings: Boolean, onStatus: () -> Unit, onSettings: () -> Unit) {
     val p = vm.probe
     val idle = MaterialTheme.colorScheme.outline
     val (text, color) = when {
@@ -91,49 +101,69 @@ private fun TopBar(vm: ConduitViewModel, onStatus: () -> Unit) {
         p == Probe.Silent -> "No reply" to Brand.Amber
         else -> "No unit" to idle
     }
-    Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-        ChipGlyph(32.dp, color)
+    Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp, top = 6.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+        ChipGlyph(30.dp, color)
         Spacer(Modifier.width(10.dp))
-        Text("Conduit", style = MaterialTheme.typography.titleLarge)
+        Text(if (settings) "Settings" else "Conduit", style = MaterialTheme.typography.titleLarge)
         Spacer(Modifier.weight(1f))
         StatusPill(text, color, Modifier.clickable(onClick = onStatus))
+        IconButton(onSettings) { Icon(if (settings) Icons.Filled.Close else Icons.Filled.Settings, if (settings) "Close settings" else "Settings") }
     }
 }
 
 @Composable
 private fun Page(content: @Composable ColumnScope.() -> Unit) =
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp), content = content)
+        verticalArrangement = Arrangement.spacedBy(14.dp), content = content)
 
-// ------------------------------------------------------------------ Device
+// ================================================================== HOME
 private data class DevState(val label: String, val title: String, val sub: String, val color: Color)
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun DeviceScreen(vm: ConduitViewModel) {
+private fun HomeScreen(vm: ConduitViewModel, goBrowse: () -> Unit) {
     val devices by vm.transport.devices.collectAsState()
     LaunchedEffect(devices.size) { vm.readDevice() }
     val cs = MaterialTheme.colorScheme
     val p = vm.probe
     val fm = devices.map { it.second }.filter { it.looksLikeFm1() }
     val others = devices.map { it.second }.filter { !it.looksLikeFm1() }
+    val last = vm.historyList.lastOrNull()
     val st = when {
         p is Probe.Running -> DevState("CONNECTED", p.identity.text,
-            if (p.identity.isStock) "Stock M-VAVE firmware" else "Custom firmware" + (fm.firstOrNull()?.let { " · appears as ${it.name}" } ?: ""), Brand.Ok)
+            if (p.identity.isStock) "Stock M-VAVE firmware" else "Custom firmware", Brand.Ok)
         p is Probe.InUpdateMode -> DevState("UPDATE MODE", "Waiting for data", "An install was interrupted. It answered as ${p.identity ?: "no identity"}.", Brand.Amber)
         p == Probe.Silent -> DevState("NO ANSWER", "MIDI device found", "It did not answer the identity request.", Brand.Amber)
         vm.probing -> DevState("CHECKING", "Looking…", "Asking the FM-1 who it is", cs.outline)
-        fm.isEmpty() -> DevState("NOT FOUND", "No FM-1", "Connect it with a USB data cable and switch it on.", cs.outline)
+        fm.isEmpty() -> DevState("NOT FOUND", "Plug in your FM-1", "Three things to check:", cs.outline)
         else -> DevState("FOUND", fm.first().name, "Waiting for it to answer", cs.outline)
     }
+    val pending = vm.pendingResume()
+    val noUnit = fm.isEmpty() && p !is Probe.Running && p !is Probe.InUpdateMode && p != Probe.Silent
     Page {
         Surface(color = cs.surfaceContainerHigh, shape = MaterialTheme.shapes.extraLarge) {
-            Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Row(horizontalArrangement = Arrangement.spacedBy(18.dp), verticalAlignment = Alignment.CenterVertically) {
-                    ChipGlyph(84.dp, st.color)
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                    ChipGlyph(72.dp, st.color)
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         Text(st.label, style = MaterialTheme.typography.labelSmall, color = st.color)
                         Text(st.title, style = MaterialTheme.typography.headlineSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
                         Text(st.sub, style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant)
+                        if (p is Probe.Running && last != null) Text("Last change ${relTime(last.at)}", style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant)
+                    }
+                }
+                if (p is Probe.Running) Button(onClick = goBrowse, Modifier.fillMaxWidth().height(50.dp), shape = MaterialTheme.shapes.large) {
+                    Text(if (p.identity.isStock) "Browse firmware" else "Switch firmware", style = MaterialTheme.typography.titleSmall)
+                }
+                if (p is Probe.InUpdateMode && pending != null) Button(onClick = { vm.resumePending() }, Modifier.fillMaxWidth().height(50.dp), shape = MaterialTheme.shapes.large) {
+                    Text("Resume: ${pending.first}", style = MaterialTheme.typography.titleSmall)
+                }
+                if (noUnit) Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    listOf("USB data cable (not charge-only), with an OTG adapter if needed", "FM-1 switched on", "Allow USB access when Android asks").forEachIndexed { i, t ->
+                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            Text("${i + 1}", style = MaterialTheme.typography.labelLarge, color = cs.primary)
+                            Text(t, style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant)
+                        }
                     }
                 }
                 TextButton(onClick = { vm.readDevice() }, enabled = !vm.probing, modifier = Modifier.align(Alignment.End)) {
@@ -141,46 +171,81 @@ private fun DeviceScreen(vm: ConduitViewModel) {
                 }
             }
         }
-        vm.updates.firstOrNull()?.let { u ->
-            Surface(color = cs.primaryContainer, shape = MaterialTheme.shapes.large) {
-                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text(u.text, style = MaterialTheme.typography.bodyMedium, color = cs.onPrimaryContainer)
-                    if (u.latest != null) Button(onClick = { vm.installEntry(u.latest!!) }) { Text("Update to ${u.latest!!.version ?: "latest"}") }
+        val ups = vm.updates
+        if (ups.isNotEmpty()) {
+            SectionTitle("Needs attention")
+            ups.take(2).forEach { u ->
+                Surface(color = cs.primaryContainer, shape = MaterialTheme.shapes.large) {
+                    Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Text(u.text, style = MaterialTheme.typography.bodyMedium, color = cs.onPrimaryContainer, modifier = Modifier.weight(1f))
+                        if (u.latest != null) Button(onClick = { vm.installEntry(u.latest!!) }) { Text("Update") }
+                    }
                 }
             }
         }
-        val pending = vm.pendingResume()
-        if (pending != null && p is Probe.InUpdateMode) {
-            Button(onClick = { vm.resumePending() }, Modifier.fillMaxWidth().height(52.dp)) { Text("Resume: ${pending.first}") }
-        }
-        vm.advice().forEach { NoteRow(it, Severity.INFO) }
+        vm.advice().filter { p !is Probe.Running }.drop(if (noUnit) 1 else 0).take(2).forEach { NoteRow(it, Severity.INFO) }
         if (others.isNotEmpty() && p !is Probe.Running) {
             SectionTitle("Not seeing your FM-1?")
             Text("Some units appear under another MIDI name. Tap one to treat it as the FM-1.", style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
-            others.forEach { d -> FilledTonalButton(onClick = { vm.treatAsFm1(d.name) }) { Text(d.name) } }
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { others.forEach { d -> FilledTonalButton(onClick = { vm.treatAsFm1(d.name) }) { Text(d.name) } } }
         }
-        SectionTitle("Actions")
-        Surface(onClick = { vm.returnToStock() }, enabled = vm.catalog?.stock != null, color = cs.surfaceContainer, shape = MaterialTheme.shapes.large) {
-            Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text("Return to stock V15", style = MaterialTheme.typography.titleMedium)
-                Text("The safe way back to M-VAVE's factory firmware.", style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
+        // Quick switch: what was installed before, plus the safe way back.
+        val cat = vm.catalog
+        val recent = vm.historyList.reversed().mapNotNull { r -> cat?.entries?.firstOrNull { it.id == r.entryId && it.id != "stock-v15" } }.distinctBy { it.id }.take(4)
+        if (p is Probe.Running || recent.isNotEmpty()) {
+            SectionTitle("Quick switch")
+            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                if (cat?.stock != null) QuickChip("Stock V15", "factory", Brand.Ok, enabled = p is Probe.Running || p is Probe.InUpdateMode) { vm.returnToStock() }
+                recent.forEach { e -> QuickChip(e.name, e.version ?: e.kind, kindColor(e.kind), enabled = p is Probe.Running) { vm.installEntry(e) } }
             }
         }
-        NoteRow("Before any install, make sure the FM-1 is charged or on its own power (it can be on a charger and connected to the phone at once), use a good cable, and keep this app open. A write takes about a minute.", Severity.INFO)
-        Text("Attached MIDI: " + devices.joinToString { it.second.name }.ifEmpty { "none" }, style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant)
+        if (vm.historyList.isNotEmpty()) {
+            SectionTitle("Recent activity")
+            vm.historyList.reversed().take(3).forEachIndexed { i, r ->
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Box(Modifier.size(9.dp).background(if (i == 0) Brand.Ok else cs.outline, CircleShape))
+                    Text("${r.name}${r.version?.let { " $it" } ?: ""}", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+                    Text(relTime(r.at), style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant)
+                }
+            }
+        }
+        Spacer(Modifier.height(12.dp))
     }
 }
 
-// ------------------------------------------------------------------ Firmware list
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun CatalogScreen(vm: ConduitViewModel) {
+private fun QuickChip(name: String, sub: String, color: Color, enabled: Boolean, onClick: () -> Unit) {
     val cs = MaterialTheme.colorScheme
-    var q by remember { mutableStateOf("") }
-    var kind by remember { mutableStateOf<String?>(null) }
-    var menu by remember { mutableStateOf(false) }
+    Surface(onClick = onClick, enabled = enabled, color = cs.surfaceContainer, shape = MaterialTheme.shapes.large) {
+        Column(Modifier.width(118.dp).padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Box(Modifier.size(26.dp).background(color.copy(alpha = if (enabled) 0.25f else 0.1f), CircleShape), contentAlignment = Alignment.Center) {
+                Text(name.take(1).uppercase(), style = MaterialTheme.typography.labelLarge, color = if (enabled) color else cs.outline)
+            }
+            Text(name, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis, color = if (enabled) cs.onSurface else cs.outline)
+            Text(sub, style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant, maxLines = 1)
+        }
+    }
+}
+
+private fun relTime(at: Long): String {
+    val m = (System.currentTimeMillis() - at) / 60_000
+    return when { m < 1 -> "just now"; m < 60 -> "$m min ago"; m < 60 * 24 -> "${m / 60} h ago"; m < 60 * 24 * 30 -> "${m / 1440} days ago"
+        else -> java.text.SimpleDateFormat("MMM d", java.util.Locale.getDefault()).format(java.util.Date(at)) }
+}
+
+// ================================================================== BROWSE
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@Composable
+private fun BrowseScreen(vm: ConduitViewModel) {
+    val cs = MaterialTheme.colorScheme
+    var q by rememberSaveable { mutableStateOf("") }
+    var searching by rememberSaveable { mutableStateOf(false) }
+    var kind by rememberSaveable { mutableStateOf<String?>(null) }
+    var sheet by remember { mutableStateOf(false) }
     val all = vm.catalog?.fm1 ?: emptyList()
-    val kinds = all.map { it.kind }.filter { it.isNotEmpty() }.groupingBy { it }.eachCount().entries.sortedByDescending { it.value }.map { it.key }.take(8)
+    val visible = all.filter { !(vm.hideBeta && it.beta) }
+    val kinds = all.map { it.kind }.filter { it.isNotEmpty() }.groupingBy { it }.eachCount().entries.sortedByDescending { it.value }.map { it.key }.take(10)
+    val filtering = q.isNotBlank() || kind != null
     // Name matches first (exact, prefix, substring), then author, then description; the chosen sort order breaks ties.
     fun rank(e: CatalogEntry) = when {
         q.isBlank() -> 0
@@ -190,167 +255,218 @@ private fun CatalogScreen(vm: ConduitViewModel) {
         e.author.contains(q, true) -> 3
         else -> 4
     }
-    val shown = vm.sortOrder.apply(all.filter { !(vm.hideBeta && it.beta) && (kind == null || it.kind == kind) &&
+    val results = vm.sortOrder.apply(visible.filter { (kind == null || it.kind == kind) &&
         (q.isBlank() || it.name.contains(q, true) || it.author.contains(q, true) || it.what.contains(q, true)) }).sortedBy { rank(it) }
     Column(Modifier.fillMaxSize()) {
-        Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Row(verticalAlignment = Alignment.Bottom) {
-                Text("Firmware", style = MaterialTheme.typography.headlineSmall)
-                Spacer(Modifier.weight(1f))
-                Text("${shown.size} of ${all.size}", style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant)
+        Row(Modifier.padding(start = 16.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text("Browse", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
+            IconButton({ searching = !searching; if (!searching) q = "" }) { Icon(if (searching) Icons.Filled.Close else Icons.Filled.Search, "Search") }
+            IconButton({ sheet = true }) { Icon(Icons.Filled.Menu, "Sort and filter") }
+        }
+        if (searching) OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(horizontal = 16.dp), singleLine = true, shape = RoundedCornerShape(50),
+            placeholder = { Text("Search firmware or makers") }, leadingIcon = { Icon(Icons.Filled.Search, null) },
+            colors = OutlinedTextFieldDefaults.colors(focusedContainerColor = cs.surfaceContainer, unfocusedContainerColor = cs.surfaceContainer,
+                unfocusedBorderColor = Color.Transparent, focusedBorderColor = cs.primary))
+        if (all.isEmpty()) Text(vm.catalogStatus, Modifier.padding(24.dp), color = cs.onSurfaceVariant)
+        LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (!filtering) {
+                item { Shelf("Popular", visible.sortedByDescending { it.stars ?: 0 }.take(10), vm) }
+                item { Shelf("New", visible.sortedByDescending { it.added ?: "" }.take(10), vm) }
             }
-            OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(50),
-                placeholder = { Text("Search firmware or makers") }, leadingIcon = { Icon(Icons.Filled.Search, null) },
-                trailingIcon = { if (q.isNotEmpty()) IconButton({ q = "" }) { Icon(Icons.Filled.Clear, "Clear") } },
-                colors = OutlinedTextFieldDefaults.colors(focusedContainerColor = cs.surfaceContainer, unfocusedContainerColor = cs.surfaceContainer,
-                    unfocusedBorderColor = Color.Transparent, focusedBorderColor = cs.primary))
-            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                item { FilterChip(kind == null, { kind = null }, label = { Text("All") }) }
-                items(kinds) { k -> FilterChip(kind == k, { kind = if (kind == k) null else k }, label = { Text(k) }) }
+            item {
+                Row(Modifier.padding(horizontal = 16.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(if (filtering) "${results.size} results" else "All firmware (${results.size})", style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+                    kind?.let { AssistChip({ kind = null }, { Text(it) }, trailingIcon = { Icon(Icons.Filled.Close, null, Modifier.size(16.dp)) }) }
+                    Spacer(Modifier.width(8.dp))
+                    Text(vm.sortOrder.label, style = MaterialTheme.typography.labelMedium, color = cs.primary, modifier = Modifier.clickable { sheet = true })
+                }
+            }
+            items(results, key = { it.id }) { e -> Row(Modifier.padding(horizontal = 16.dp)) { EntryRow(vm, e) } }
+            item {
+                Text(vm.catalogStatus + "\nFirmware list: The Firmware Hub, thefirmwarehub.com (CC BY 4.0). Descriptions belong to their makers.",
+                    style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant, modifier = Modifier.padding(16.dp))
+            }
+        }
+    }
+    if (sheet) ModalBottomSheet({ sheet = false }, containerColor = cs.surfaceContainerHigh) {
+        Column(Modifier.padding(horizontal = 20.dp).padding(bottom = 28.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            SectionTitle("Sort by")
+            SortOrder.entries.forEach { o ->
+                Row(Modifier.fillMaxWidth().clickable { vm.setSort(o) }, verticalAlignment = Alignment.CenterVertically) {
+                    RadioButton(o == vm.sortOrder, { vm.setSort(o) }); Text(o.label, style = MaterialTheme.typography.bodyLarge)
+                }
+            }
+            SectionTitle("Kind")
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilterChip(kind == null, { kind = null }, label = { Text("All") })
+                kinds.forEach { k -> FilterChip(kind == k, { kind = if (kind == k) null else k }, label = { Text(k) }) }
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Box {
-                    TextButton(onClick = { menu = true }, contentPadding = PaddingValues(horizontal = 4.dp)) {
-                        Text("Sort: ${vm.sortOrder.label}", style = MaterialTheme.typography.labelLarge); Icon(Icons.Filled.ArrowDropDown, null)
-                    }
-                    DropdownMenu(menu, { menu = false }) {
-                        SortOrder.entries.forEach { o ->
-                            DropdownMenuItem(text = { Text(o.label) }, onClick = { vm.setSort(o); menu = false },
-                                trailingIcon = { if (o == vm.sortOrder) Icon(Icons.Filled.Check, null, tint = cs.primary) })
+                Text("Hide beta firmware", Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+                Switch(vm.hideBeta, { vm.hideBeta = it })
+            }
+            Button({ sheet = false }, Modifier.fillMaxWidth()) { Text("Show ${results.size} firmware") }
+        }
+    }
+}
+
+@Composable
+private fun Shelf(title: String, items: List<CatalogEntry>, vm: ConduitViewModel) {
+    val cs = MaterialTheme.colorScheme
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(horizontal = 16.dp))
+        LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            items(items, key = { it.id }) { e ->
+                val c = kindColor(e.kind)
+                Surface(onClick = { vm.selected = e }, shape = MaterialTheme.shapes.large, color = cs.surfaceContainer) {
+                    Column(Modifier.width(150.dp)) {
+                        Box(Modifier.fillMaxWidth().height(64.dp).background(Brush.linearGradient(listOf(c.copy(alpha = 0.45f), c.copy(alpha = 0.1f)))).padding(12.dp), contentAlignment = Alignment.BottomStart) {
+                            Text(e.kind.ifEmpty { "firmware" }.uppercase(), style = MaterialTheme.typography.labelSmall, color = cs.onSurface)
+                        }
+                        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            Text(e.name, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(e.author, style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(e.stars?.takeIf { it > 0 }?.let { "★ $it" } ?: (e.version ?: ""), style = MaterialTheme.typography.labelMedium, color = Brand.Amber)
                         }
                     }
                 }
-                Spacer(Modifier.weight(1f))
-                FilterChip(vm.hideBeta, { vm.hideBeta = !vm.hideBeta }, label = { Text("Hide beta") })
-            }
-        }
-        if (all.isEmpty()) Text(vm.catalogStatus, Modifier.padding(24.dp), color = cs.onSurfaceVariant)
-        LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            items(shown, key = { it.id }) { e -> EntryCard(vm, e) }
-            item {
-                Text(vm.catalogStatus + "\nFirmware list: The Firmware Hub, thefirmwarehub.com (CC BY 4.0). Descriptions belong to their makers.",
-                    style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp))
             }
         }
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun EntryCard(vm: ConduitViewModel, e: CatalogEntry) {
+private fun EntryRow(vm: ConduitViewModel, e: CatalogEntry) {
     val cs = MaterialTheme.colorScheme
     val installed = e.sha256 != null && vm.installedSha() == e.sha256
     val update = vm.updates.any { it.latest?.id == e.id }
-    val downloaded = e.sha256?.let { vm.store.has(it) } == true
-    Surface(onClick = { vm.selected = e }, shape = MaterialTheme.shapes.large, color = cs.surfaceContainer) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Row(verticalAlignment = Alignment.Top) {
-                Column(Modifier.weight(1f)) {
-                    Text(e.name, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Text("by ${e.author}", style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    Surface(onClick = { vm.selected = e }, shape = MaterialTheme.shapes.medium, color = cs.surfaceContainer, modifier = Modifier.fillMaxWidth()) {
+        Row(Modifier.height(IntrinsicSize.Min)) {
+            Box(Modifier.fillMaxHeight().width(5.dp).background(kindColor(e.kind)))
+            Column(Modifier.weight(1f).padding(horizontal = 14.dp, vertical = 11.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(e.name, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+                    if (update) Badge("UPDATE", cs.primaryContainer, cs.onPrimaryContainer)
+                    else if (installed) Badge("ON UNIT", cs.tertiaryContainer, cs.onTertiaryContainer)
+                    if (e.beta) Badge("BETA", cs.errorContainer, cs.onErrorContainer)
                 }
-                e.version?.let { Text(it, style = MaterialTheme.typography.labelLarge, color = cs.onSurfaceVariant, modifier = Modifier.padding(start = 8.dp)) }
+                Text(listOfNotNull(e.author, e.kind.takeIf { it.isNotEmpty() }, e.size?.let { "${it / 1024} KB" }).joinToString(" · "),
+                    style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
-            Text(e.what, style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                if (e.kind.isNotEmpty()) KindLabel(e.kind)
+            Column(Modifier.padding(end = 14.dp).align(Alignment.CenterVertically), horizontalAlignment = Alignment.End) {
                 e.stars?.takeIf { it > 0 }?.let { Text("★ $it", style = MaterialTheme.typography.labelMedium, color = Brand.Amber) }
-                e.license?.let { Text(it, style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant) }
-                e.size?.let { Text("${it / 1024} KB", style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant) }
-            }
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                if (update) Badge("UPDATE AVAILABLE", cs.primaryContainer, cs.onPrimaryContainer)
-                else if (installed) Badge("INSTALLED", cs.tertiaryContainer, cs.onTertiaryContainer)
-                else if (downloaded) Badge("DOWNLOADED", cs.secondaryContainer, cs.onSecondaryContainer)
-                if (e.beta) Badge("BETA", cs.errorContainer, cs.onErrorContainer)
-                if (e.chip == "old") Badge("OLDER CHIP ONLY", cs.primaryContainer, cs.onPrimaryContainer)
+                e.version?.let { Text(it, style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant) }
             }
         }
     }
 }
 
+// ================================================================== DETAIL
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun DetailScreen(vm: ConduitViewModel, e: CatalogEntry) {
     val cs = MaterialTheme.colorScheme
     val uri = LocalUriHandler.current
     var details by remember { mutableStateOf(false) }
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            IconButton({ vm.selected = null }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") }
-            Text("Firmware", style = MaterialTheme.typography.labelLarge, color = cs.onSurfaceVariant)
-        }
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(e.name, style = MaterialTheme.typography.headlineMedium)
-            Text("by ${e.author}", style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant)
-        }
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp), itemVerticalAlignment = Alignment.CenterVertically) {
-            if (e.kind.isNotEmpty()) KindLabel(e.kind)
-            e.version?.let { Text("v$it", style = MaterialTheme.typography.labelLarge) }
-            e.date?.let { Text(it, style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant) }
-            if (e.beta) Badge("BETA", cs.errorContainer, cs.onErrorContainer)
-            if (e.sha256 != null && vm.installedSha() == e.sha256) Badge("INSTALLED", cs.tertiaryContainer, cs.onTertiaryContainer)
-        }
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            StatTile("Size", e.size?.let { "${it / 1024} KB" } ?: "?", Modifier.weight(1f))
-            StatTile("License", e.license ?: "n/a", Modifier.weight(1f))
-            StatTile("Stars", e.stars?.toString() ?: "n/a", Modifier.weight(1f))
-        }
-        Text(e.what, style = MaterialTheme.typography.bodyLarge)
-        if (e.chip == "old") NoteRow("Built for the first FM-1s' flash chip only. On newer units (chip 0xB36014) it does not write the flash: saves vanish and updates fail. You can recover by holding OCT− while switching on.", Severity.WARN)
-        else NoteRow("Knows both flash chips: safe on every unit.", Severity.INFO)
-        Button(onClick = { vm.installEntry(e) }, Modifier.fillMaxWidth().height(54.dp), shape = MaterialTheme.shapes.large) {
-            Text("Install on FM-1", style = MaterialTheme.typography.titleSmall)
-        }
-        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            e.repo?.let { r -> AssistChip({ uri.openUri("https://github.com/$r") }, { Text("Source") }) }
-            e.editor?.let { u -> AssistChip({ uri.openUri(u) }, { Text("Editor") }) }
-            e.release?.let { u -> AssistChip({ uri.openUri(u) }, { Text("Release") }) }
-            e.cheat?.takeIf { it.startsWith("http") }?.let { u -> AssistChip({ uri.openUri(u) }, { Text("Cheat sheet") }) }
-            e.play?.let { u -> AssistChip({ uri.openUri(u) }, { Text("Try in browser") }) }
-            e.video?.takeIf { it.startsWith("http") }?.let { u -> AssistChip({ uri.openUri(u) }, { Text("Video") }) }
-        }
-        Surface(color = cs.surfaceContainer, shape = MaterialTheme.shapes.medium, modifier = Modifier.animateContentSize()) {
-            Column(Modifier.fillMaxWidth().clickable { details = !details }.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("Technical details", style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
-                    Icon(if (details) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown, null)
+    val kc = kindColor(e.kind)
+    val p = vm.probe
+    val switching = p is Probe.Running && !p.identity.isStock && !Preflight.isStockProduct(e.product ?: "")
+    Column(Modifier.fillMaxSize()) {
+        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            Box(Modifier.fillMaxWidth().background(Brush.verticalGradient(listOf(kc.copy(alpha = 0.35f), Color.Transparent)))) {
+                Column(Modifier.padding(horizontal = 16.dp).padding(bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    IconButton({ vm.selected = null }, Modifier.offset(x = (-12).dp)) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") }
+                    Text(e.kind.uppercase(), style = MaterialTheme.typography.labelSmall, color = cs.onSurface)
+                    Text(e.name, style = MaterialTheme.typography.headlineMedium)
+                    Text("by ${e.author}", style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant)
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        e.version?.let { Badge("v$it", cs.surfaceContainerHighest, cs.onSurface) }
+                        if (e.beta) Badge("BETA", cs.errorContainer, cs.onErrorContainer)
+                        if (e.sha256 != null && vm.installedSha() == e.sha256) Badge("ON YOUR UNIT", cs.tertiaryContainer, cs.onTertiaryContainer)
+                    }
                 }
-                if (details) {
-                    Text("Identity  ${e.product ?: "?"}", style = MaterialTheme.typography.bodySmall, fontFamily = FontFamily.Monospace)
-                    e.sha256?.let { Text("SHA-256  $it", style = MaterialTheme.typography.bodySmall, fontFamily = FontFamily.Monospace) }
-                    Text("Flash chip  " + when (e.chip) { "old" -> "first generation only"; "new" -> "both generations"; else -> "any" }, style = MaterialTheme.typography.bodySmall)
+            }
+            Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    StatTile("Stars", e.stars?.toString() ?: "n/a", Modifier.weight(1f))
+                    StatTile("Size", e.size?.let { "${it / 1024} KB" } ?: "?", Modifier.weight(1f))
+                    StatTile("Updated", e.date ?: "n/a", Modifier.weight(1.3f))
+                }
+                Text(e.what, style = MaterialTheme.typography.bodyLarge)
+                if (e.chip == "old") NoteRow("Built for the first FM-1s' flash chip only. On newer units (chip 0xB36014) it does not write the flash: saves vanish and updates fail. You can recover by holding OCT− while switching on.", Severity.WARN)
+                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    e.repo?.let { r -> AssistChip({ uri.openUri("https://github.com/$r") }, { Text("Source") }) }
+                    e.editor?.let { u -> AssistChip({ uri.openUri(u) }, { Text("Editor") }) }
+                    e.release?.let { u -> AssistChip({ uri.openUri(u) }, { Text("Release") }) }
+                    e.cheat?.takeIf { it.startsWith("http") }?.let { u -> AssistChip({ uri.openUri(u) }, { Text("Cheat sheet") }) }
+                    e.play?.let { u -> AssistChip({ uri.openUri(u) }, { Text("Try in browser") }) }
+                    e.video?.takeIf { it.startsWith("http") }?.let { u -> AssistChip({ uri.openUri(u) }, { Text("Video") }) }
+                }
+                Surface(color = cs.surfaceContainer, shape = MaterialTheme.shapes.medium, modifier = Modifier.animateContentSize()) {
+                    Column(Modifier.fillMaxWidth().clickable { details = !details }.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text("Technical details", style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+                            Icon(if (details) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown, null)
+                        }
+                        if (details) {
+                            Text("License  ${e.license ?: "n/a"}", style = MaterialTheme.typography.bodySmall)
+                            Text("Identity  ${e.product ?: "?"}", style = MaterialTheme.typography.bodySmall, fontFamily = FontFamily.Monospace)
+                            e.sha256?.let { Text("SHA-256  $it", style = MaterialTheme.typography.bodySmall, fontFamily = FontFamily.Monospace) }
+                            Text("Flash chip  " + when (e.chip) { "old" -> "first generation only"; "new" -> "both generations"; else -> "any" }, style = MaterialTheme.typography.bodySmall)
+                        }
+                    }
+                }
+                Text("Description and details come from the firmware's maker${e.repo?.let { " (github.com/$it)" } ?: ""}. Listing: The Firmware Hub.",
+                    style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant, modifier = Modifier.padding(bottom = 16.dp))
+            }
+        }
+        Surface(color = cs.surfaceContainer, tonalElevation = 2.dp) {
+            Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                if (switching) Text("Goes through stock V15 first, automatically.", style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant)
+                Button(onClick = { vm.installEntry(e) }, Modifier.fillMaxWidth().height(52.dp), shape = MaterialTheme.shapes.large) {
+                    Text(if (switching) "Switch to ${e.name}" else "Install on FM-1", style = MaterialTheme.typography.titleSmall)
                 }
             }
         }
-        Text("Description and details come from the firmware's maker${e.repo?.let { " (github.com/$it)" } ?: ""}. Listing: The Firmware Hub.",
-            style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant, modifier = Modifier.padding(bottom = 24.dp))
     }
 }
 
-// ------------------------------------------------------------------ Library
+// ================================================================== LIBRARY
 @Composable
 private fun LibraryScreen(vm: ConduitViewModel) {
     val cs = MaterialTheme.colorScheme
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { u -> if (u != null) vm.importFile(u) }
+    var add by remember { mutableStateOf(false) }
     Page {
-        Text("Library", style = MaterialTheme.typography.headlineSmall)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button({ pick.launch(arrayOf("*/*")) }) { Icon(Icons.Filled.Add, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text("Import file") }
-            OutlinedButton({ vm.showAdd = true }) { Text("From link or GitHub") }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text("Library", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
+            Box {
+                FilledTonalIconButton({ add = true }) { Icon(Icons.Filled.Add, "Add firmware") }
+                DropdownMenu(add, { add = false }) {
+                    DropdownMenuItem(text = { Text("Import a file") }, onClick = { add = false; pick.launch(arrayOf("*/*")) })
+                    DropdownMenuItem(text = { Text("From a link or GitHub") }, onClick = { add = false; vm.showAdd = true })
+                }
+            }
         }
-        if (vm.historyList.isNotEmpty()) {
-            SectionTitle("Installed with Conduit")
-            vm.historyList.reversed().take(8).forEachIndexed { i, r ->
+        val now = vm.historyList.lastOrNull()
+        Surface(color = cs.surfaceContainerHigh, shape = MaterialTheme.shapes.large) {
+            Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Box(Modifier.size(10.dp).background(if (now != null) Brand.Ok else cs.outline, CircleShape))
+                Column {
+                    Text("ON THE UNIT NOW", style = MaterialTheme.typography.labelSmall, color = cs.onSurfaceVariant)
+                    Text(now?.let { "${it.name}${it.version?.let { v -> " $v" } ?: ""}" } ?: "Nothing installed with Conduit yet", style = MaterialTheme.typography.titleMedium)
+                }
+            }
+        }
+        if (vm.historyList.size > 1) {
+            SectionTitle("History")
+            vm.historyList.reversed().drop(1).take(10).forEach { r ->
                 val fmt = java.text.SimpleDateFormat("MMM d, HH:mm", java.util.Locale.getDefault()).format(java.util.Date(r.at))
-                Surface(color = if (i == 0) cs.surfaceContainerHigh else cs.surfaceContainer, shape = MaterialTheme.shapes.medium) {
-                    Row(Modifier.fillMaxWidth().padding(14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        Box(Modifier.size(10.dp).background(if (i == 0) Brand.Ok else cs.outline, CircleShape))
-                        Column(Modifier.weight(1f)) {
-                            Text("${r.name}${r.version?.let { " $it" } ?: ""}", style = MaterialTheme.typography.titleSmall)
-                            Text("$fmt · ${r.source}", style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant)
-                        }
-                        if (i == 0) Text("CURRENT", style = MaterialTheme.typography.labelSmall, color = Brand.Ok)
+                Row(Modifier.padding(start = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                    Box(Modifier.size(7.dp).background(cs.outline, CircleShape))
+                    Column(Modifier.weight(1f)) {
+                        Text("${r.name}${r.version?.let { " $it" } ?: ""}", style = MaterialTheme.typography.bodyMedium)
+                        Text("$fmt · ${r.source}", style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant)
                     }
                 }
             }
@@ -361,44 +477,36 @@ private fun LibraryScreen(vm: ConduitViewModel) {
         vm.library.forEach { (f, pkg) ->
             val named = vm.catalog?.entries?.firstOrNull { it.sha256 == f.name.removeSuffix(".fwsc") }
             Surface(color = cs.surfaceContainer, shape = MaterialTheme.shapes.large) {
-                Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text((named?.name ?: pkg?.product ?: "Unreadable package") + (named?.version?.let { " $it" } ?: ""), style = MaterialTheme.typography.titleMedium)
-                    Text("${pkg?.product ?: "?"} · ${f.length() / 1024} KB · ${f.name.take(10)}…", style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant, fontFamily = FontFamily.Monospace)
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                        if (pkg != null) Button({ vm.installFile(f) }) { Text("Install") }
-                        TextButton({ vm.deleteFromLibrary(f) }) { Icon(Icons.Filled.Delete, null, Modifier.size(18.dp)); Spacer(Modifier.width(4.dp)); Text("Delete") }
+                Row(Modifier.fillMaxWidth().padding(start = 16.dp, top = 8.dp, bottom = 8.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text((named?.name ?: pkg?.product ?: "Unreadable package") + (named?.version?.let { " $it" } ?: ""), style = MaterialTheme.typography.titleSmall)
+                        Text("${pkg?.product ?: "?"} · ${f.length() / 1024} KB · ${f.name.take(8)}…", style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant, fontFamily = FontFamily.Monospace)
                     }
+                    if (pkg != null) FilledTonalButton({ vm.installFile(f) }) { Text("Install") }
+                    IconButton({ vm.deleteFromLibrary(f) }) { Icon(Icons.Filled.Delete, "Delete") }
                 }
             }
         }
+        Spacer(Modifier.height(12.dp))
     }
 }
 
-// ------------------------------------------------------------------ About
+// ================================================================== SETTINGS
 @Composable
-private fun AboutScreen(vm: ConduitViewModel) {
+private fun SettingsScreen(vm: ConduitViewModel) {
     val cs = MaterialTheme.colorScheme
     val uri = LocalUriHandler.current
     var help by remember { mutableStateOf(false) }
     Page {
         Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 4.dp)) {
-            ChipGlyph(72.dp, Brand.Amber)
+            ChipGlyph(64.dp, Brand.Amber)
             Column {
                 Text("FM-1 Conduit", style = MaterialTheme.typography.headlineSmall)
                 Text("Version ${SelfUpdater.versionName(LocalContext.current)}", style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant)
             }
         }
-        Text("An independent firmware manager for the M-VAVE FM-1. It is not made by or affiliated with M-VAVE. Flashing is at your own risk: make sure the FM-1 is charged or on its own power during a write.",
+        Text("An independent firmware manager for the M-VAVE FM-1. It is not made by or affiliated with M-VAVE. Flashing is at your own risk.",
             style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant)
-        SectionTitle("Firmware list")
-        Surface(color = cs.surfaceContainer, shape = MaterialTheme.shapes.large) {
-            Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(vm.catalog?.attribution ?: "Firmware list: The Firmware Hub – https://thefirmwarehub.com", style = MaterialTheme.typography.bodyMedium)
-                Text("Licensed CC BY 4.0. Descriptions and pictures belong to their makers. Stock V15 is © M-VAVE, redistributed under Apache-2.0 by their open FM1 Open project.", style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
-                Text(vm.catalogStatus, style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant)
-                OutlinedButton({ uri.openUri("https://thefirmwarehub.com") }) { Text("thefirmwarehub.com") }
-            }
-        }
         SectionTitle("Updates and alerts")
         Surface(color = cs.surfaceContainer, shape = MaterialTheme.shapes.large) {
             Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -418,6 +526,8 @@ private fun AboutScreen(vm: ConduitViewModel) {
                     style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant)
             }
         }
+        SectionTitle("Switching firmware")
+        NoteRow("Moving from one custom firmware to another can leave the FM-1 unresponsive, so Conduit installs stock V15 first, checks the unit, then installs your choice. This happens automatically.", Severity.INFO)
         SectionTitle("If something goes wrong")
         Surface(color = cs.surfaceContainer, shape = MaterialTheme.shapes.large, modifier = Modifier.animateContentSize()) {
             Column(Modifier.fillMaxWidth().clickable { help = !help }.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -427,7 +537,7 @@ private fun AboutScreen(vm: ConduitViewModel) {
                 }
                 if (help) {
                     listOf(
-                        "Black screen and three key-light flashes: the FM-1 is in update mode. Leave it powered, reconnect it, and use Resume on the Device tab. Do not power-cycle it twice in a row.",
+                        "Black screen and three key-light flashes: the FM-1 is in update mode. Leave it powered, reconnect it, and use Resume on the Home tab. Do not power-cycle it twice in a row.",
                         "Does not start properly: hold OCT− while switching it on. It then waits for an update over USB; connect it and install V15 or any firmware from this app.",
                         "Still stuck: on Felucca-family firmware hold OCT− + OCT+ for 5 s to enter the chip's download mode; some firmwares use REC at power-on.",
                         "Download mode shows on a computer as a USB disk (4C4A:8057). Use a computer tool such as M-Flasher to restore a backup or stock V15.",
@@ -437,77 +547,113 @@ private fun AboutScreen(vm: ConduitViewModel) {
                 }
             }
         }
+        SectionTitle("Firmware list")
+        Surface(color = cs.surfaceContainer, shape = MaterialTheme.shapes.large) {
+            Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(vm.catalog?.attribution ?: "Firmware list: The Firmware Hub – https://thefirmwarehub.com", style = MaterialTheme.typography.bodyMedium)
+                Text("Licensed CC BY 4.0. Descriptions and pictures belong to their makers. Stock V15 is © M-VAVE, redistributed under Apache-2.0 by their open FM1 Open project.", style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
+                Text(vm.catalogStatus, style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant)
+                OutlinedButton({ uri.openUri("https://thefirmwarehub.com") }) { Text("thefirmwarehub.com") }
+            }
+        }
         SectionTitle("Legal")
         Text("GPL-3.0. Clean-room code: no source from FM-1 Hub, Felucca or other GPL projects. Space Grotesk font © The Space Grotesk Project Authors, SIL OFL 1.1.",
             style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant, modifier = Modifier.padding(bottom = 24.dp))
     }
 }
 
-// ------------------------------------------------------------------ Install flow dialogs
+// ================================================================== INSTALL (full screen)
 @Composable
-private fun FlowDialogs(vm: ConduitViewModel) {
-    val f = vm.flow ?: return
-    when (f) {
-        is Flow.Preparing -> Dialog(onDismissRequest = {}) {
-            Surface(shape = MaterialTheme.shapes.extraLarge, color = MaterialTheme.colorScheme.surfaceContainerHigh) {
-                Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Text(f.title, style = MaterialTheme.typography.titleLarge)
-                    Text(f.text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    if (f.frac != null) LinearProgressIndicator(progress = { f.frac }, Modifier.fillMaxWidth()) else LinearProgressIndicator(Modifier.fillMaxWidth())
-                    TextButton({ vm.dismiss() }, Modifier.align(Alignment.End)) { Text("Cancel") }
+private fun InstallScreen(vm: ConduitViewModel, f: Flow) {
+    val cs = MaterialTheme.colorScheme
+    val stepNow = when (f) { is Flow.Preparing, is Flow.Confirm -> 0; is Flow.Running -> 1; else -> 2 }
+    Surface(Modifier.fillMaxSize(), color = cs.background) {
+        Column(Modifier.fillMaxSize().safeDrawingPadding().padding(horizontal = 20.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                listOf("Review", "Install", "Done").forEachIndexed { i, l ->
+                    Box(Modifier.size(22.dp).background(if (i < stepNow) Brand.Ok else if (i == stepNow) cs.primary else cs.surfaceContainerHighest, CircleShape), contentAlignment = Alignment.Center) {
+                        if (i < stepNow) Icon(Icons.Filled.Check, null, Modifier.size(14.dp), tint = cs.surface) else Text("${i + 1}", style = MaterialTheme.typography.labelSmall, color = if (i == stepNow) cs.onPrimary else cs.onSurfaceVariant)
+                    }
+                    Text(l, style = MaterialTheme.typography.labelLarge, color = if (i <= stepNow) cs.onSurface else cs.onSurfaceVariant)
+                    if (i < 2) HorizontalDivider(Modifier.width(24.dp), color = cs.outlineVariant)
                 }
             }
+            when (f) {
+                is Flow.Preparing -> PreparingPane(vm, f)
+                is Flow.Confirm -> ConfirmPane(vm, f)
+                is Flow.Running -> RunningPane(vm, f)
+                is Flow.Finished -> FinishedPane(vm, f)
+                else -> {}
+            }
         }
-        is Flow.Error -> AlertDialog(onDismissRequest = { vm.dismiss() }, containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-            icon = { Icon(Icons.Filled.Warning, null, tint = Brand.Amber) }, title = { Text("Something went wrong") },
-            text = { Text(f.message, style = MaterialTheme.typography.bodyMedium) },
-            confirmButton = { TextButton({ vm.dismiss() }) { Text("OK") } })
-        is Flow.Confirm -> ConfirmDialog(vm, f)
-        is Flow.Running -> RunningDialog(vm, f)
-        is Flow.Finished -> FinishedDialog(vm, f)
     }
 }
 
 @Composable
-private fun ConfirmDialog(vm: ConduitViewModel, f: Flow.Confirm) {
-    val cs = MaterialTheme.colorScheme
-    val blocked = Preflight.blocked(f.problems)
-    var ack by remember { mutableStateOf(false) }
-    AlertDialog(
-        onDismissRequest = { vm.dismiss() }, containerColor = cs.surfaceContainerHigh,
-        title = { Text(if (f.plan != null) "Switch to ${f.title}?" else "Install ${f.title}?") },
-        text = { Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("Package ${f.pkg.product} · ${f.pkg.raw.size / 1024} KB", style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant)
-            if (f.plan != null) Surface(color = cs.surfaceContainer, shape = MaterialTheme.shapes.medium) {
-                Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text("1  Stock V15  (safe hop)", style = MaterialTheme.typography.titleSmall)
-                    Text("2  ${f.title}", style = MaterialTheme.typography.titleSmall)
-                    Text("Both packages are downloaded and verified before anything is written.", style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant)
-                }
-            }
-            f.problems.forEach { NoteRow(it.message, it.severity) }
-            if (!blocked) Row(Modifier.clickable { ack = !ack }, verticalAlignment = Alignment.CenterVertically) {
-                Checkbox(ack, { ack = it })
-                Text("The FM-1 is charged or on its own power, the cable is secure, and I understand a failed write can leave it unresponsive.", style = MaterialTheme.typography.bodySmall)
-            }
-        } },
-        confirmButton = { Button({ vm.confirm() }, enabled = !blocked && ack) { Text(if (f.plan != null) "Start" else "Install") } },
-        dismissButton = { TextButton({ vm.dismiss() }) { Text(if (blocked) "Close" else "Cancel") } },
-    )
+private fun ColumnScope.PreparingPane(vm: ConduitViewModel, f: Flow.Preparing) {
+    Column(Modifier.weight(1f).fillMaxWidth(), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
+        ChipGlyph(96.dp, Brand.Amber)
+        Spacer(Modifier.height(20.dp))
+        Text(f.title, style = MaterialTheme.typography.titleLarge)
+        Text(f.text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Spacer(Modifier.height(16.dp))
+        if (f.frac != null) LinearProgressIndicator(progress = { f.frac }, Modifier.fillMaxWidth()) else LinearProgressIndicator(Modifier.fillMaxWidth())
+    }
+    TextButton({ vm.dismiss() }, Modifier.align(Alignment.CenterHorizontally)) { Text("Cancel") }
 }
 
 @Composable
-private fun RunningDialog(vm: ConduitViewModel, f: Flow.Running) {
+private fun ColumnScope.ConfirmPane(vm: ConduitViewModel, f: Flow.Confirm) {
+    val cs = MaterialTheme.colorScheme
+    val blocked = Preflight.blocked(f.problems)
+    var ack by remember { mutableStateOf(false) }
+    Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(if (f.plan != null) "Switch to ${f.title}" else "Install ${f.title}", style = MaterialTheme.typography.headlineSmall)
+        Text("Package ${f.pkg.product} · ${f.pkg.raw.size / 1024} KB", style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant)
+        if (f.plan != null) Surface(color = cs.surfaceContainerHigh, shape = MaterialTheme.shapes.large) {
+            Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                RouteStep("1", "Stock V15", "the safe hop", Brand.Ok)
+                RouteStep("2", f.title, "your choice", cs.primary)
+                Text("Both packages are downloaded and verified before anything is written.", style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant)
+            }
+        }
+        f.problems.forEach { NoteRow(it.message, it.severity) }
+        if (!blocked) Row(Modifier.clickable { ack = !ack }, verticalAlignment = Alignment.CenterVertically) {
+            Checkbox(ack, { ack = it })
+            Text("The FM-1 is charged or on its own power, the cable is secure, and I understand a failed write can leave it unresponsive.", style = MaterialTheme.typography.bodySmall)
+        }
+    }
+    Button({ vm.confirm() }, Modifier.fillMaxWidth().height(54.dp), enabled = !blocked && ack, shape = MaterialTheme.shapes.large) {
+        Text(if (f.plan != null) "Start switch" else "Install", style = MaterialTheme.typography.titleSmall)
+    }
+    TextButton({ vm.dismiss() }, Modifier.align(Alignment.CenterHorizontally)) { Text(if (blocked) "Close" else "Cancel") }
+}
+
+@Composable
+private fun RouteStep(n: String, title: String, sub: String, color: Color) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Box(Modifier.size(28.dp).background(color.copy(alpha = 0.2f), CircleShape), contentAlignment = Alignment.Center) { Text(n, style = MaterialTheme.typography.labelLarge, color = color) }
+        Column { Text(title, style = MaterialTheme.typography.titleSmall); Text(sub, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+    }
+}
+
+@Composable
+private fun ColumnScope.RunningPane(vm: ConduitViewModel, f: Flow.Running) {
     val cs = MaterialTheme.colorScheme
     val view = LocalView.current
     DisposableEffect(Unit) { view.keepScreenOn = true; onDispose { view.keepScreenOn = false } }
     val step = when (f.phase) { Phase.CHECKING -> 0; Phase.STAGING, Phase.WAIT_LOADER -> 1; Phase.WRITING -> 2; Phase.WAIT_RETURN, Phase.VERIFYING -> 3; Phase.DONE -> 4 }
     val labels = listOf("Check", "Stage", "Write", "Verify")
-    Dialog(onDismissRequest = {}) {
-        Surface(shape = MaterialTheme.shapes.extraLarge, color = cs.surfaceContainerHigh) {
-            Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                Text(if (f.hops > 1) "Switching to ${f.title}" else f.title, style = MaterialTheme.typography.titleLarge)
-                if (f.hops > 1) Text("Step ${f.hop} of ${f.hops}: " + if (f.hop == 1) "stock V15 (safe hop)" else f.title, style = MaterialTheme.typography.labelLarge, color = cs.primary)
+    Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Text(if (f.hops > 1) "Switching to ${f.title}" else "Installing ${f.title}", style = MaterialTheme.typography.headlineSmall)
+        if (f.hops > 1) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Badge("1  STOCK V15", if (f.hop == 1) cs.primaryContainer else cs.tertiaryContainer, if (f.hop == 1) cs.onPrimaryContainer else cs.onTertiaryContainer)
+            Badge("2  ${f.title.uppercase()}", if (f.hop == 2) cs.primaryContainer else cs.surfaceContainerHighest, if (f.hop == 2) cs.onPrimaryContainer else cs.onSurfaceVariant)
+        }
+        Surface(color = cs.surfaceContainerHigh, shape = MaterialTheme.shapes.extraLarge) {
+            Column(Modifier.fillMaxWidth().padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                ChipGlyph(80.dp, Brand.Amber)
+                Text(f.text, style = MaterialTheme.typography.titleMedium)
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     labels.forEachIndexed { i, l ->
                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
@@ -521,19 +667,18 @@ private fun RunningDialog(vm: ConduitViewModel, f: Flow.Running) {
                         }
                     }
                 }
-                Text(f.text, style = MaterialTheme.typography.titleSmall)
-                if (f.phase in listOf(Phase.STAGING, Phase.WAIT_LOADER, Phase.WRITING, Phase.WAIT_RETURN))
-                    NoteRow("Do not unplug the FM-1 and keep this screen open.", Severity.WARN)
-                SelectionContainer { Text(f.log.takeLast(4).joinToString("\n"), fontFamily = FontFamily.Monospace, style = MaterialTheme.typography.labelSmall, color = cs.onSurfaceVariant) }
-                val canCancel = f.hop == 1 && f.phase in listOf(Phase.CHECKING, Phase.STAGING) && (f.frac ?: 0f) < 0.98f
-                if (canCancel) TextButton({ vm.cancel() }, Modifier.align(Alignment.End)) { Text("Cancel") }
             }
         }
+        if (f.phase in listOf(Phase.STAGING, Phase.WAIT_LOADER, Phase.WRITING, Phase.WAIT_RETURN))
+            NoteRow("Do not unplug the FM-1 and keep this screen open.", Severity.WARN)
+        SelectionContainer { Text(f.log.takeLast(4).joinToString("\n"), fontFamily = FontFamily.Monospace, style = MaterialTheme.typography.labelSmall, color = cs.onSurfaceVariant) }
     }
+    val canCancel = f.hop == 1 && f.phase in listOf(Phase.CHECKING, Phase.STAGING) && (f.frac ?: 0f) < 0.98f
+    if (canCancel) TextButton({ vm.cancel() }, Modifier.align(Alignment.CenterHorizontally)) { Text("Cancel") }
 }
 
 @Composable
-private fun FinishedDialog(vm: ConduitViewModel, f: Flow.Finished) {
+private fun ColumnScope.FinishedPane(vm: ConduitViewModel, f: Flow.Finished) {
     val cs = MaterialTheme.colorScheme
     val r = f.result
     val ok = r is UpdateResult.Success && r.verified
@@ -546,16 +691,18 @@ private fun FinishedDialog(vm: ConduitViewModel, f: Flow.Finished) {
         is UpdateResult.Failed -> (if (r.resumable) "Interrupted" else "Failed") to r.message
     }
     val ctx = LocalContext.current
-    AlertDialog(onDismissRequest = { vm.dismiss() }, containerColor = cs.surfaceContainerHigh,
-        icon = { if (ok) SuccessIcon(48.dp) else Icon(Icons.Filled.Warning, null, tint = Brand.Amber, modifier = Modifier.size(48.dp)) },
-        title = { Text(title) },
-        text = { Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(body, style = MaterialTheme.typography.bodyMedium)
-            if (r is UpdateResult.Failed) Recovery.forFailure(r).forEach { NoteRow(it, Severity.INFO) }
-            TextButton({ ctx.startActivity(vm.shareReport()) }) { Icon(Icons.Filled.Share, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text("Share report") }
-        } },
-        confirmButton = { if (r is UpdateResult.Failed && (r.resumable || f.onStock)) Button({ vm.resume() }) { Text(if (f.onStock) "Retry ${f.title}" else "Resume") } else TextButton({ vm.dismiss() }) { Text("OK") } },
-        dismissButton = { if (r is UpdateResult.Failed && (r.resumable || f.onStock)) TextButton({ vm.dismiss() }) { Text(if (f.onStock) "Stay on stock" else "Close") } })
+    val canRetry = r is UpdateResult.Failed && (r.resumable || f.onStock)
+    Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Spacer(Modifier.height(24.dp))
+        if (ok) SuccessIcon(72.dp) else Icon(Icons.Filled.Warning, null, tint = Brand.Amber, modifier = Modifier.size(72.dp))
+        Text(title, style = MaterialTheme.typography.headlineSmall)
+        Text(body, style = MaterialTheme.typography.bodyLarge, color = cs.onSurfaceVariant)
+        if (r is UpdateResult.Failed) Recovery.forFailure(r).forEach { NoteRow(it, Severity.INFO) }
+        TextButton({ ctx.startActivity(vm.shareReport()) }) { Icon(Icons.Filled.Share, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text("Share report") }
+    }
+    if (canRetry) Button({ vm.resume() }, Modifier.fillMaxWidth().height(54.dp), shape = MaterialTheme.shapes.large) { Text(if (f.onStock) "Retry ${f.title}" else "Resume", style = MaterialTheme.typography.titleSmall) }
+    if (canRetry) TextButton({ vm.dismiss() }, Modifier.align(Alignment.CenterHorizontally)) { Text(if (f.onStock) "Stay on stock" else "Close") }
+    else Button({ vm.dismiss() }, Modifier.fillMaxWidth().height(54.dp), shape = MaterialTheme.shapes.large) { Text("Done", style = MaterialTheme.typography.titleSmall) }
 }
 
 @Composable

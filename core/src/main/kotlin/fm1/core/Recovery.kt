@@ -22,7 +22,7 @@ object Recovery {
         p == Probe.NotFound || p == null -> listOf(
             "No FM-1 found. Use a USB data cable (not charge-only) and an OTG adapter if needed, with the FM-1 switched on.",
             "If the unit does not start: hold OCT− while switching it on. It then waits for an update over USB, and this app can install V15 or any firmware.",
-            "Still nothing: leave it on for two minutes, then see About › If something goes wrong.")
+            "Still nothing: leave it on for two minutes, then see Settings › If something goes wrong.")
         else -> emptyList()
     }
 
