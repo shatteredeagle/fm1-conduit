@@ -31,6 +31,7 @@ android {
 }
 kotlin { jvmToolchain(21) }
 dependencies {
+    debugImplementation("androidx.webkit:webkit:1.12.1")   // editor-in-app spike (debug builds only)
     implementation(project(":core"))
     implementation(platform("androidx.compose:compose-bom:2025.10.01"))
     implementation("androidx.compose.material3:material3")
