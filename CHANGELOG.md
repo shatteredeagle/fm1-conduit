@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.3
 - New app icon, "Keys & Pins" (a chip with piano keys): adaptive icon with a monochrome layer for Android's themed icons, a matching notification icon, and a 512 px store image in `assets/icon/`.
 
 ## 0.1.2
