@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+- **Restore factory voices** (stock V15 only): rewrites the unit's four voice banks with M-VAVE's factory voices. Fixes scrambled preset names after leaving a custom firmware, which the unit's own Reset Patches does not. Offered on Home when the unit runs stock V15, and after Return to stock. The data is checked against M-VAVE's published SHA-256 before anything is written, and nothing is written unless the unit reports stock V15.
+- Test builds (`debug`) now install next to the real app.
+
 ## 0.3.0
 - Graphite theme to match the icon (no more beige). Redesigned layout: three tabs (Home, Browse, Library) with Settings behind the gear. Home shows the unit's state with one main action, quick switch between firmware you've used, and recent activity. Browse has Popular and New shelves, slim list rows, and a sort/filter sheet. Firmware pages have a coloured header and a fixed install bar. Installs are now full-screen (Review, Install, Done) instead of dialogs.
 

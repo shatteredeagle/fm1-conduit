@@ -33,6 +33,10 @@ sealed interface Flow {
         /** Set when the stock hop did not finish: resuming reruns the whole switch. */ val plan: SwitchPlan? = null,
         /** Stock V15 is installed and verified but the target is not. */ val onStock: Boolean = false) : Flow
     data class Error(val message: String) : Flow
+    /** Restoring the stock firmware's factory voice banks. */
+    data class RestoreConfirm(val problems: List<Problem>) : Flow
+    data class Restoring(val frac: Float, val text: String) : Flow
+    data class RestoreDone(val ok: Boolean, val message: String) : Flow
 }
 
 class ConduitViewModel(app: Application) : AndroidViewModel(app) {
@@ -356,5 +360,32 @@ class ConduitViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Cancel is only offered before the unit commits (while checking or staging). */
     fun cancel() { val r = flow as? Flow.Running; if (r != null && r.hop == 1 && r.phase in listOf(Phase.CHECKING, Phase.STAGING) && (r.frac ?: 0f) < 0.98f) job?.cancel() }
-    fun dismiss() { if (flow !is Flow.Running) flow = null }
+    fun dismiss() { if (flow !is Flow.Running && flow !is Flow.Restoring) flow = null }
+
+    // ---- restore the stock factory voices ----
+    fun startRestore() {
+        flow = Flow.RestoreConfirm(listOf(Problem(Severity.INFO, "restore",
+            "This rewrites the unit's four voice banks (128 voices) with M-VAVE's factory voices, about 15 seconds. Voices you saved or edited in banks A to D are replaced. Firmware and settings are not touched.")) + batteryProblems())
+    }
+    fun confirmRestore() {
+        if (flow !is Flow.RestoreConfirm) return
+        flow = Flow.Restoring(0f, "Starting")
+        val wl = (ctx.getSystemService(Context.POWER_SERVICE) as PowerManager).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "conduit:restore")
+        job = AppScope.scope.launch {
+            try {
+                wl.acquire(5 * 60 * 1000L)
+                InstallService.start(ctx)
+                val data = withContext(Dispatchers.IO) { ctx.assets.open("v15_factory_voices.bin").use { it.readBytes() } }
+                val r = FactoryVoices.restore(transport, data) { f -> flow = Flow.Restoring(f, "Writing voice banks ${(f * 100).toInt()}%"); InstallService.update(ctx, "Restoring factory voices", f) }
+                flow = when (r) {
+                    FactoryVoices.Result.Done -> Flow.RestoreDone(true, "The factory voices are back. Scroll the PRESETS knob on the FM-1: the names should look normal.")
+                    is FactoryVoices.Result.Refused -> Flow.RestoreDone(false, r.message)
+                    is FactoryVoices.Result.Failed -> Flow.RestoreDone(false, r.message)
+                }
+                probe = null
+            } catch (e: CancellationException) { throw e
+            } catch (e: Exception) { flow = Flow.RestoreDone(false, "Unexpected error: ${e.message}")
+            } finally { InstallService.stop(ctx); if (wl.isHeld) wl.release() }
+        }
+    }
 }

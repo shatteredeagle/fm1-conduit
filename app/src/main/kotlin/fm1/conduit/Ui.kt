@@ -43,10 +43,11 @@ fun ConduitApp(vm: ConduitViewModel) {
     var tab by rememberSaveable { mutableIntStateOf(0) }
     var settings by rememberSaveable { mutableStateOf(false) }
     val flow = vm.flow
-    val inInstall = flow is Flow.Preparing || flow is Flow.Confirm || flow is Flow.Running || flow is Flow.Finished
+    val inInstall = flow is Flow.Preparing || flow is Flow.Confirm || flow is Flow.Running || flow is Flow.Finished ||
+        flow is Flow.RestoreConfirm || flow is Flow.Restoring || flow is Flow.RestoreDone
     // Leaving the app screen must not interrupt a write: swallow Back while one is running.
-    BackHandler(enabled = flow is Flow.Running) { }
-    BackHandler(enabled = inInstall && flow !is Flow.Running) { vm.dismiss() }
+    BackHandler(enabled = flow is Flow.Running || flow is Flow.Restoring) { }
+    BackHandler(enabled = inInstall && flow !is Flow.Running && flow !is Flow.Restoring) { vm.dismiss() }
     BackHandler(enabled = !inInstall && settings) { settings = false }
     BackHandler(enabled = !inInstall && !settings && tab == 1 && vm.selected != null) { vm.selected = null }
     val notifPerm = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
@@ -197,6 +198,15 @@ private fun HomeScreen(vm: ConduitViewModel, goBrowse: () -> Unit) {
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 if (cat?.stock != null) QuickChip("Stock V15", "factory", Brand.Ok, enabled = p is Probe.Running || p is Probe.InUpdateMode) { vm.returnToStock() }
                 recent.forEach { e -> QuickChip(e.name, e.version ?: e.kind, kindColor(e.kind), enabled = p is Probe.Running) { vm.installEntry(e) } }
+            }
+        }
+        if (p is Probe.Running && p.identity.text == FactoryVoices.STOCK_IDENTITY) {
+            SectionTitle("Maintenance")
+            Surface(onClick = { vm.startRestore() }, color = cs.surfaceContainer, shape = MaterialTheme.shapes.large) {
+                Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text("Restore factory voices", style = MaterialTheme.typography.titleMedium)
+                    Text("Use this if the preset names look scrambled after leaving a custom firmware.", style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
+                }
             }
         }
         if (vm.historyList.isNotEmpty()) {
@@ -566,7 +576,7 @@ private fun SettingsScreen(vm: ConduitViewModel) {
 @Composable
 private fun InstallScreen(vm: ConduitViewModel, f: Flow) {
     val cs = MaterialTheme.colorScheme
-    val stepNow = when (f) { is Flow.Preparing, is Flow.Confirm -> 0; is Flow.Running -> 1; else -> 2 }
+    val stepNow = when (f) { is Flow.Preparing, is Flow.Confirm, is Flow.RestoreConfirm -> 0; is Flow.Running, is Flow.Restoring -> 1; else -> 2 }
     Surface(Modifier.fillMaxSize(), color = cs.background) {
         Column(Modifier.fillMaxSize().safeDrawingPadding().padding(horizontal = 20.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -583,6 +593,9 @@ private fun InstallScreen(vm: ConduitViewModel, f: Flow) {
                 is Flow.Confirm -> ConfirmPane(vm, f)
                 is Flow.Running -> RunningPane(vm, f)
                 is Flow.Finished -> FinishedPane(vm, f)
+                is Flow.RestoreConfirm -> RestoreConfirmPane(vm, f)
+                is Flow.Restoring -> RestoringPane(f)
+                is Flow.RestoreDone -> RestoreDonePane(vm, f)
                 else -> {}
             }
         }
@@ -700,6 +713,7 @@ private fun ColumnScope.FinishedPane(vm: ConduitViewModel, f: Flow.Finished) {
         if (r is UpdateResult.Failed) Recovery.forFailure(r).forEach { NoteRow(it, Severity.INFO) }
         TextButton({ ctx.startActivity(vm.shareReport()) }) { Icon(Icons.Filled.Share, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text("Share report") }
     }
+    if (ok && f.pkg.sha256 == STOCK_V15_SHA) TextButton({ vm.startRestore() }, Modifier.align(Alignment.CenterHorizontally)) { Text("Presets look scrambled? Restore factory voices") }
     if (canRetry) Button({ vm.resume() }, Modifier.fillMaxWidth().height(54.dp), shape = MaterialTheme.shapes.large) { Text(if (f.onStock) "Retry ${f.title}" else "Resume", style = MaterialTheme.typography.titleSmall) }
     if (canRetry) TextButton({ vm.dismiss() }, Modifier.align(Alignment.CenterHorizontally)) { Text(if (f.onStock) "Stay on stock" else "Close") }
     else Button({ vm.dismiss() }, Modifier.fillMaxWidth().height(54.dp), shape = MaterialTheme.shapes.large) { Text("Done", style = MaterialTheme.typography.titleSmall) }
@@ -731,4 +745,51 @@ private fun AddSourceDialog(vm: ConduitViewModel) {
         confirmButton = {},
         dismissButton = { TextButton({ vm.showAdd = false }) { Text("Close") } },
     )
+}
+
+@Composable
+private fun ColumnScope.RestoreConfirmPane(vm: ConduitViewModel, f: Flow.RestoreConfirm) {
+    val cs = MaterialTheme.colorScheme
+    val blocked = Preflight.blocked(f.problems)
+    var ack by remember { mutableStateOf(false) }
+    Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text("Restore factory voices", style = MaterialTheme.typography.headlineSmall)
+        Text("Stock V15 only · M-VAVE's own voice data, checked against its published checksum", style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant)
+        f.problems.forEach { NoteRow(it.message, it.severity) }
+        if (!blocked) Row(Modifier.clickable { ack = !ack }, verticalAlignment = Alignment.CenterVertically) {
+            Checkbox(ack, { ack = it })
+            Text("The FM-1 is on stock V15, the cable is secure, and I understand the four voice banks will be replaced.", style = MaterialTheme.typography.bodySmall)
+        }
+    }
+    Button({ vm.confirmRestore() }, Modifier.fillMaxWidth().height(54.dp), enabled = !blocked && ack, shape = MaterialTheme.shapes.large) { Text("Restore voices", style = MaterialTheme.typography.titleSmall) }
+    TextButton({ vm.dismiss() }, Modifier.align(Alignment.CenterHorizontally)) { Text("Cancel") }
+}
+
+@Composable
+private fun ColumnScope.RestoringPane(f: Flow.Restoring) {
+    val view = LocalView.current
+    DisposableEffect(Unit) { view.keepScreenOn = true; onDispose { view.keepScreenOn = false } }
+    Column(Modifier.weight(1f).fillMaxWidth(), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
+        ChipGlyph(96.dp, Brand.Amber)
+        Spacer(Modifier.height(20.dp))
+        Text("Restoring factory voices", style = MaterialTheme.typography.titleLarge)
+        Text(f.text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Spacer(Modifier.height(16.dp))
+        LinearProgressIndicator(progress = { f.frac }, Modifier.fillMaxWidth())
+        Spacer(Modifier.height(16.dp))
+        NoteRow("Do not unplug the FM-1 and keep this screen open.", Severity.WARN)
+    }
+}
+
+@Composable
+private fun ColumnScope.RestoreDonePane(vm: ConduitViewModel, f: Flow.RestoreDone) {
+    val cs = MaterialTheme.colorScheme
+    Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Spacer(Modifier.height(24.dp))
+        if (f.ok) SuccessIcon(72.dp) else Icon(Icons.Filled.Warning, null, tint = Brand.Amber, modifier = Modifier.size(72.dp))
+        Text(if (f.ok) "Voices restored" else "Not restored", style = MaterialTheme.typography.headlineSmall)
+        Text(f.message, style = MaterialTheme.typography.bodyLarge, color = cs.onSurfaceVariant)
+    }
+    if (!f.ok) Button({ vm.startRestore() }, Modifier.fillMaxWidth().height(54.dp), shape = MaterialTheme.shapes.large) { Text("Try again", style = MaterialTheme.typography.titleSmall) }
+    TextButton({ vm.dismiss() }, Modifier.align(Alignment.CenterHorizontally)) { Text(if (f.ok) "Done" else "Close") }
 }

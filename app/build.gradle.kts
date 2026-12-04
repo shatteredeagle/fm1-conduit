@@ -20,6 +20,8 @@ android {
         }
     }
     buildTypes {
+        // Test builds install next to the real app instead of replacing it (different signature).
+        debug { applicationIdSuffix = ".debug" }
         release {
             isMinifyEnabled = false
             if (ksPath != null) signingConfig = signingConfigs.getByName("release")

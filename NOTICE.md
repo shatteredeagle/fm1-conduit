@@ -18,3 +18,6 @@ AndroidX (Jetpack Compose, WorkManager, Lifecycle, Activity), Kotlin and kotlinx
 
 ## Fonts
 Space Grotesk (c) 2020 The Space Grotesk Project Authors, SIL Open Font License 1.1 (`third_party/OFL-SpaceGrotesk.txt`), bundled for headings.
+
+## Factory voices
+`app/src/main/assets/v15_factory_voices.bin` is the 128 factory voices of M-VAVE's official V15 firmware (16 KiB, SHA-256 `ecad0b86...`), taken from the official package that M-VAVE redistributes in its open FM1 Open project. The restore procedure (flash region and commands) follows M-VAVE's FM1 Open workbench (GPL-3.0 with SDK linking exception); no code was copied.
