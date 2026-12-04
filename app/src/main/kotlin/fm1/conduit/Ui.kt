@@ -267,16 +267,19 @@ private fun BrowseScreen(vm: ConduitViewModel) {
     val kinds = all.map { it.kind }.filter { it.isNotEmpty() }.groupingBy { it }.eachCount().entries.sortedByDescending { it.value }.map { it.key }.take(10)
     val filtering = q.isNotBlank() || kind != null
     // Name matches first (exact, prefix, substring), then author, then description; the chosen sort order breaks ties.
+    // Punctuation and case are ignored, so "grimm" finds GR!MM and "x0x" finds X0X.
+    fun norm(t: String) = t.lowercase().filter { it.isLetterOrDigit() }
+    val nq = norm(q)
     fun rank(e: CatalogEntry) = when {
-        q.isBlank() -> 0
-        e.name.equals(q, true) -> 0
-        e.name.startsWith(q, true) -> 1
-        e.name.contains(q, true) -> 2
-        e.author.contains(q, true) -> 3
+        nq.isEmpty() -> 0
+        norm(e.name) == nq -> 0
+        norm(e.name).startsWith(nq) -> 1
+        norm(e.name).contains(nq) -> 2
+        norm(e.author).contains(nq) -> 3
         else -> 4
     }
     val results = vm.sortOrder.apply(visible.filter { (kind == null || it.kind == kind) &&
-        (q.isBlank() || it.name.contains(q, true) || it.author.contains(q, true) || it.what.contains(q, true)) }).sortedBy { rank(it) }
+        (nq.isEmpty() || norm(it.name).contains(nq) || norm(it.author).contains(nq) || it.what.contains(q.trim(), true)) }).sortedBy { rank(it) }
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.padding(start = 16.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             Text("Browse", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
