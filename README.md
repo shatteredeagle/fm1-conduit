@@ -1,5 +1,7 @@
 # FM-1 Conduit
 
+<img src="assets/icon/conduit-icon-512.png" alt="FM-1 Conduit icon" width="96" align="right">
+
 [![license](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
 
 Independent Android firmware manager for the M-VAVE FM-1 synthesizer. Not affiliated with M-VAVE.

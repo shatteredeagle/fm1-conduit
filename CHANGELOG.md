@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- New app icon, "Keys & Pins" (a chip with piano keys): adaptive icon with a monochrome layer for Android's themed icons, a matching notification icon, and a 512 px store image in `assets/icon/`.
+
 ## 0.1.2
 - First public release. Removed a personal home-network hostname that was a built-in default and replaced a real-looking test address with a neutral one. No functional changes.
 

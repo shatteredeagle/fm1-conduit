@@ -24,7 +24,7 @@ object Notifications {
         ensureChannels(c)
         runCatching {
             c.getSystemService(NotificationManager::class.java).notify(id, android.app.Notification.Builder(c, channel)
-                .setSmallIcon(android.R.drawable.stat_sys_upload_done).setContentTitle(title).setContentText(text)
+                .setSmallIcon(R.drawable.ic_stat_conduit).setContentTitle(title).setContentText(text)
                 .setStyle(android.app.Notification.BigTextStyle().bigText(text)).setAutoCancel(true).setContentIntent(open(c)).build())
         }
     }

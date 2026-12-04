@@ -33,7 +33,7 @@ class InstallService : Service() {
 
         private fun build(c: Context, title: String, text: String, frac: Float?): Notification {
             val open = android.app.PendingIntent.getActivity(c, 0, Intent(c, MainActivity::class.java), android.app.PendingIntent.FLAG_IMMUTABLE)
-            return Notification.Builder(c, CHANNEL).setSmallIcon(android.R.drawable.stat_sys_upload).setContentTitle(title).setContentText(text)
+            return Notification.Builder(c, CHANNEL).setSmallIcon(R.drawable.ic_stat_conduit).setContentTitle(title).setContentText(text)
                 .setOngoing(true).setOnlyAlertOnce(true).setContentIntent(open)
                 .apply { if (frac != null) setProgress(1000, (frac * 1000).toInt(), false) else setProgress(0, 0, true) }.build()
         }

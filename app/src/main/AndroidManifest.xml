@@ -8,7 +8,7 @@
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
     <uses-feature android:name="android.software.midi" android:required="true"/>
     <uses-feature android:name="android.hardware.usb.host" android:required="true"/>
-    <application android:label="FM-1 Conduit" android:theme="@android:style/Theme.Material.NoActionBar" android:allowBackup="false" android:networkSecurityConfig="@xml/network_security_config">
+    <application android:label="FM-1 Conduit" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round" android:theme="@android:style/Theme.Material.NoActionBar" android:allowBackup="false" android:networkSecurityConfig="@xml/network_security_config">
         <service android:name=".InstallService" android:exported="false" android:foregroundServiceType="specialUse">
             <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Writing firmware to a connected USB MIDI device; must not be interrupted"/>
         </service>
