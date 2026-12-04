@@ -1,7 +1,7 @@
 # Changelog
 
 ## Unreleased
-- Redesigned layout: three tabs (Home, Browse, Library) with Settings behind the gear. Home shows the unit's state with one main action, quick switch between firmware you've used, and recent activity. Browse has Popular and New shelves, slim list rows, and a sort/filter sheet. Firmware pages have a coloured header and a fixed install bar. Installs are now full-screen (Review, Install, Done) instead of dialogs.
+- Graphite theme to match the icon (no more beige). Redesigned layout: three tabs (Home, Browse, Library) with Settings behind the gear. Home shows the unit's state with one main action, quick switch between firmware you've used, and recent activity. Browse has Popular and New shelves, slim list rows, and a sort/filter sheet. Firmware pages have a coloured header and a fixed install bar. Installs are now full-screen (Review, Install, Done) instead of dialogs.
 
 ## 0.2.0
 - **Switching between custom firmwares is now automatic and safe.** A direct custom-to-custom install can leave the unit unresponsive, so Conduit installs stock V15 first, waits until the unit answers as stock, then installs your choice. Both packages are downloaded and verified before anything is written. If the second write fails it retries twice, then stops on working stock firmware with Retry / Stay on stock. An interrupted switch resumes from the hop it was on.

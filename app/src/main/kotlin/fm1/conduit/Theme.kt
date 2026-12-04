@@ -1,6 +1,5 @@
 package fm1.conduit
 
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -38,18 +37,6 @@ private val Dark = darkColorScheme(
     error = Color(0xFFFF7A6B), onError = Color(0xFF3A0905), errorContainer = Color(0xFF4A1612), onErrorContainer = Color(0xFFFFD6D0),
     outline = Color(0xFF4A4F57), outlineVariant = Color(0xFF33373D),
 )
-private val Light = lightColorScheme(
-    background = Color(0xFFF5F2EA), onBackground = Color(0xFF1D2025),
-    surface = Color(0xFFFBF9F4), onSurface = Color(0xFF1D2025), surfaceVariant = Color(0xFFEAE5D8), onSurfaceVariant = Color(0xFF5B5E63),
-    surfaceContainerLowest = Color(0xFFFFFFFF), surfaceContainerLow = Color(0xFFF9F7F0), surfaceContainer = Color(0xFFF1EDE2),
-    surfaceContainerHigh = Color(0xFFEBE6D9), surfaceContainerHighest = Color(0xFFE4DECF),
-    primary = Brand.Graphite, onPrimary = Color(0xFFF5F2EA), primaryContainer = Color(0xFFFCE3B0), onPrimaryContainer = Color(0xFF3B2A00),
-    secondary = Color(0xFF6B665A), onSecondary = Color.White, secondaryContainer = Color(0xFFE4DECF), onSecondaryContainer = Color(0xFF2B2A25),
-    tertiary = Color(0xFF1F6F57), onTertiary = Color.White, tertiaryContainer = Color(0xFFC9EEDC), onTertiaryContainer = Color(0xFF0A3A2B),
-    error = Color(0xFFB3261E), onError = Color.White, errorContainer = Color(0xFFF9DEDA), onErrorContainer = Color(0xFF410E0B),
-    outline = Color(0xFF8A877F), outlineVariant = Color(0xFFD6D0C2),
-)
-
 private val Type = Typography(
     headlineMedium = TextStyle(fontFamily = SpaceGrotesk, fontWeight = FontWeight.Bold, fontSize = 30.sp, lineHeight = 34.sp, letterSpacing = (-0.4).sp),
     headlineSmall = TextStyle(fontFamily = SpaceGrotesk, fontWeight = FontWeight.Bold, fontSize = 24.sp, lineHeight = 28.sp, letterSpacing = (-0.2).sp),
@@ -69,6 +56,7 @@ private val Shape = Shapes(
     large = RoundedCornerShape(22.dp), extraLarge = RoundedCornerShape(30.dp),
 )
 
+/** Always the graphite scheme: it is the icon's own background, and the chip glyph is drawn for it. */
 @Composable
-fun ConduitTheme(dark: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) =
-    MaterialTheme(colorScheme = if (dark) Dark else Light, typography = Type, shapes = Shape, content = content)
+fun ConduitTheme(content: @Composable () -> Unit) =
+    MaterialTheme(colorScheme = Dark, typography = Type, shapes = Shape, content = content)
