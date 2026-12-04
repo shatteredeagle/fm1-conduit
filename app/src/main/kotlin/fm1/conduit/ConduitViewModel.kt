@@ -1,0 +1,293 @@
+package fm1.conduit
+
+import android.app.Application
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.hardware.usb.UsbManager
+import android.os.BatteryManager
+import android.net.Uri
+import android.os.PowerManager
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import fm1.core.*
+import kotlinx.coroutines.*
+import java.io.File
+
+/** SHA-256 of M-VAVE's stock V15 package. "Return to stock" accepts only this file, whatever the catalog says. */
+const val STOCK_V15_SHA = "db1642b2b6fa5c2cccb11ffd13878068bb28601678d3644049f99dc40e7edb8a"
+
+data class InstallMeta(val entryId: String?, val version: String?, val source: String)
+
+sealed interface Flow {
+    data class Preparing(val title: String, val text: String, val frac: Float?) : Flow
+    data class Confirm(val title: String, val pkg: FirmwarePackage, val problems: List<Problem>, val chip: String, val meta: InstallMeta) : Flow
+    data class Running(val title: String, val phase: Phase, val text: String, val frac: Float?, val log: List<String>) : Flow
+    data class Finished(val title: String, val result: UpdateResult, val log: List<String>, val pkg: FirmwarePackage, val chip: String, val meta: InstallMeta) : Flow
+    data class Error(val message: String) : Flow
+}
+
+class ConduitViewModel(app: Application) : AndroidViewModel(app) {
+    private val ctx: Context = app
+    private val prefs = app.getSharedPreferences("conduit", Context.MODE_PRIVATE)
+    val transport = MidiTransport(app) { prefs.getStringSet("fm1_aliases", emptySet()) ?: emptySet() }
+    private val journal = InstallJournal(File(app.filesDir, "install-journal.json"))
+    val store = PackageStore(File(app.filesDir, "packages"))
+    private val repo = CatalogRepository(File(app.filesDir, "catalog.json"))
+
+    var catalog by mutableStateOf<Catalog?>(null); private set
+    var catalogStatus by mutableStateOf("Loading firmware list…"); private set
+    var probe by mutableStateOf<Probe?>(null); private set
+    var probing by mutableStateOf(false); private set
+    var romDownload by mutableStateOf(false); private set
+    var lastReport by mutableStateOf(""); private set
+    var flow by mutableStateOf<Flow?>(null); private set
+    var selected by mutableStateOf<CatalogEntry?>(null)
+    var library by mutableStateOf<List<Pair<File, FirmwarePackage?>>>(emptyList()); private set
+    private var job: Job? = null
+    @Volatile var appVisible = true
+
+    val history = InstallHistory(File(app.filesDir, "history.json"))
+    var historyList by mutableStateOf<List<InstalledRecord>>(emptyList()); private set
+    var alertsEnabled by mutableStateOf(prefs.getBoolean("alerts", true)); private set
+    var feedUrl by mutableStateOf(prefs.getString("feed_url", "") ?: ""); private set
+    var appUpdate by mutableStateOf<AppFeed?>(null); private set
+    var appUpdateMsg by mutableStateOf(""); private set
+    var showAdd by mutableStateOf(false)
+    var githubAssets by mutableStateOf<List<ReleaseAsset>>(emptyList()); private set
+    var addMsg by mutableStateOf(""); private set
+    var hideBeta by mutableStateOf(true)
+    /** Alerts for the firmware currently on the unit (a newer package for the same catalog entry, or one that was dropped). */
+    val updates: List<UpdateInfo> get() = catalog?.let { UpdateCheck.available(historyList, it) } ?: emptyList()
+    fun installedSha(): String? = historyList.lastOrNull()?.sha256
+
+    private var prepGen = 0
+    init {
+        UrlPolicy.extraPrivateSuffixes = (prefs.getStringSet("private_suffixes", null) ?: setOf(".lan.birbhub.com"))
+        loadCatalog(); refreshLibrary(); historyList = history.all(); UpdateWorker.schedule(app, alertsEnabled)
+    }
+
+    // ---- settings, alerts, self-update ----
+    fun setAlerts(on: Boolean) { alertsEnabled = on; prefs.edit().putBoolean("alerts", on).apply(); UpdateWorker.schedule(ctx, on) }
+    fun setFeed(url: String) { feedUrl = url.trim(); prefs.edit().putString("feed_url", feedUrl).apply(); appUpdate = null; appUpdateMsg = "" }
+
+    fun checkAppUpdate() {
+        if (feedUrl.isBlank()) { appUpdateMsg = "Enter an update feed address first."; return }
+        if (!SelfUpdate.validFeedUrl(feedUrl)) { appUpdateMsg = "The feed must be an https address (or on your home network)."; return }
+        appUpdateMsg = "Checking…"
+        viewModelScope.launch {
+            val r = withContext(Dispatchers.IO) { runCatching { SelfUpdate.parse(Http.getText(feedUrl)) } }
+            r.onSuccess { f ->
+                val cur = SelfUpdater.currentVersionCode(ctx)
+                if (SelfUpdate.isNewer(cur, f)) { appUpdate = f; appUpdateMsg = "Version ${f.version} is available." } else { appUpdate = null; appUpdateMsg = "FM-1 Conduit is up to date." }
+            }.onFailure { appUpdateMsg = "Could not read the feed: ${it.message}" }
+        }
+    }
+
+    fun installAppUpdate() {
+        val f = appUpdate ?: return
+        appUpdateMsg = "Downloading ${f.version}…"
+        viewModelScope.launch {
+            val r = withContext(Dispatchers.IO) { runCatching {
+                val url = SelfUpdate.apkUrl(feedUrl, f)
+                downloadVerified(url, f.sha256, f.size, File(ctx.cacheDir, "updates/conduit-${f.version.filter { c -> c.isLetterOrDigit() || c in ".-_" }.ifEmpty { "new" }}.apk"), maxBytes = MAX_APK_BYTES)
+            } }
+            r.onSuccess { apk -> appUpdateMsg = withContext(Dispatchers.IO) { SelfUpdater.install(ctx, apk) } ?: "Confirm the update in the system screen." }
+             .onFailure { appUpdateMsg = "Update not installed: ${it.message}" }
+        }
+    }
+
+    // ---- direct sources: URL and GitHub release ----
+    fun lookupGithub(input: String) {
+        val repoName = GithubRelease.repoOf(input)
+        if (repoName == null) { addMsg = "Enter owner/repo or a github.com link."; return }
+        addMsg = "Looking up $repoName…"; githubAssets = emptyList()
+        viewModelScope.launch {
+            val r = withContext(Dispatchers.IO) { runCatching { GithubRelease.parse(Http.getText(GithubRelease.latestUrl(repoName))) } }
+            r.onSuccess { a -> githubAssets = a; addMsg = if (a.isEmpty()) "The latest release has no .fwsc files." else "Pick a package:" }
+             .onFailure { addMsg = "Could not read the release: ${it.message}" }
+        }
+    }
+    fun installAsset(a: ReleaseAsset) = installFromUrl(a.url, a.sha256, a.name, a.tag)
+
+    /** Install from a link. With a SHA-256 it is verified; without one it is flagged as unverified in the confirmation. */
+    fun installFromUrl(url: String, sha256: String?, name: String = "Package from link", version: String? = null) {
+        showAdd = false
+        val meta = InstallMeta(null, version, if (sha256 != null) "url-verified" else "url")
+        prepareWith(name, "any", meta) { progress ->
+            if (sha256 != null) store.download(url, sha256.lowercase(), null, progress) else store.downloadUnverified(url, progress).first
+        }
+    }
+
+
+    // ---- catalog ----
+    fun loadCatalog() {
+        viewModelScope.launch {
+            val c = withContext(Dispatchers.IO) { runCatching { repo.load() } }
+            c.onSuccess { catalog = it; catalogStatus = "Firmware list updated ${it.updated}" + if (!repo.mayRefresh()) " (refreshed at most once a day)" else "" }
+             .onFailure { catalogStatus = catalog?.let { "Offline: showing the saved list" } ?: "Could not load the firmware list: ${it.message}" }
+        }
+    }
+
+    // ---- device ----
+    fun readDevice() {
+        if (probing || flow is Flow.Running) return   // never open a second link to the unit during a write
+        probing = true
+        viewModelScope.launch {
+            try {
+                romDownload = detectRomDownload()
+                probe = probeDevice(transport)
+                (probe as? Probe.Running)?.let { r ->
+                    journal.clear()   // a running unit is not waiting for a resume
+                    if (history.reconcile(r.identity.text)) historyList = history.all()   // firmware changed outside Conduit
+                }
+            } finally { probing = false }
+        }
+    }
+
+    /** The chip's ROM download mode shows up as a USB mass-storage disk (4C4A:8057), not as MIDI. */
+    private fun detectRomDownload(): Boolean = runCatching {
+        (ctx.getSystemService(Context.USB_SERVICE) as UsbManager).deviceList.values.any { it.vendorId == 0x4C4A && it.productId == 0x8057 }
+    }.getOrDefault(false)
+
+    fun advice(): List<String> = Recovery.forProbe(probe, romDownload, pendingResume() != null)
+
+    /** Treat a MIDI device with this name as an FM-1 (for units that enumerate under another name). */
+    fun treatAsFm1(name: String) {
+        prefs.edit().putStringSet("fm1_aliases", (prefs.getStringSet("fm1_aliases", emptySet()) ?: emptySet()) + name).apply()
+        transport.refresh(); readDevice()
+    }
+
+    private fun batteryProblems(): List<Problem> {
+        val i = ctx.registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED)) ?: return emptyList()
+        val level = i.getIntExtra(BatteryManager.EXTRA_LEVEL, 100) * 100 / i.getIntExtra(BatteryManager.EXTRA_SCALE, 100).coerceAtLeast(1)
+        val plugged = i.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) != 0
+        return PhonePower.check(level, plugged)
+    }
+
+    fun shareReport(): Intent = Intent.createChooser(Intent(Intent.ACTION_SEND).apply {
+        type = "text/plain"; putExtra(Intent.EXTRA_SUBJECT, "FM-1 Conduit install report"); putExtra(Intent.EXTRA_TEXT, lastReport)
+    }, "Share install report")
+
+    // ---- library ----
+    fun refreshLibrary() {
+        library = store.all().map { f -> f to runCatching { FirmwarePackage.parse(f.readBytes()) }.getOrNull() }
+    }
+    fun importFile(uri: Uri) {
+        viewModelScope.launch {
+            val r = withContext(Dispatchers.IO) { runCatching {
+                val bytes = ctx.contentResolver.openInputStream(uri)!!.use { it.readBytes() }
+                store.import(bytes)
+            } }
+            r.onFailure { flow = Flow.Error("That file is not a valid FM-1 firmware package (.fwsc): ${it.message}") }
+            refreshLibrary()
+        }
+    }
+    fun deleteFromLibrary(f: File) { f.delete(); refreshLibrary() }
+
+    // ---- install flow ----
+    fun installEntry(e: CatalogEntry) = prepare(e.name, e.packageUrl, e.sha256, e.size, e.chip, null, InstallMeta(e.id, e.version, "catalog"))
+    fun installFile(f: File) {
+        val e = catalog?.entries?.firstOrNull { it.sha256 == f.name.removeSuffix(".fwsc") }
+        prepare(e?.name ?: f.name.take(12), null, null, null, e?.chip ?: "any", f, InstallMeta(e?.id, e?.version, if (e != null) "catalog" else "file"))
+    }
+    fun returnToStock() {
+        val s = catalog?.stock
+        if (s?.packageUrl == null) { flow = Flow.Error("The stock firmware entry is not in the firmware list yet."); return }
+        if (s.sha256 != STOCK_V15_SHA) { flow = Flow.Error("The firmware list's stock package does not match the known V15 checksum. Not installing."); return }
+        prepare("Stock firmware V15", s.packageUrl, STOCK_V15_SHA, s.size, "any", null, InstallMeta("stock-v15", "15", "catalog"))
+    }
+    /** Resume an interrupted install: the unit is in update mode and needs the same package again. */
+    fun pendingResume(): Pair<String, File>? {
+        val j = journal.pending() ?: return null
+        val f = store.fileFor(j.sha256)
+        return if (f.exists()) j.title to f else null
+    }
+
+    private fun prepare(title: String, url: String?, sha: String?, size: Long?, chip: String, file: File?, meta: InstallMeta) =
+        prepareWith(title, chip, meta) { progress -> file ?: store.download(url!!, sha!!, size, progress) }
+
+    private fun prepareWith(title: String, chip: String, meta: InstallMeta, get: (progress: (Long, Long?) -> Unit) -> File) {
+        job?.cancel()
+        val gen = ++prepGen
+        job = viewModelScope.launch {
+            try {
+                flow = Flow.Preparing(title, "Downloading…", 0f)
+                // A superseded download aborts itself instead of overwriting a newer screen.
+                val f = withContext(Dispatchers.IO) { get { n, total ->
+                    if (gen != prepGen) throw CancellationException("superseded")
+                    flow = Flow.Preparing(title, "Downloading…", total?.let { n.toFloat() / it }) } }
+                refreshLibrary()
+                val pkg = withContext(Dispatchers.IO) { FirmwarePackage.parse(f.readBytes()) }
+                flow = Flow.Preparing(title, "Checking the FM-1…", null)
+                val p = probeDevice(transport).also { probe = it }
+                val id = when (p) { is Probe.Running -> p.identity; is Probe.InUpdateMode -> Identity(p.identity ?: "ota-unknown"); else -> null }
+                val known = pkg.sha256 == STOCK_V15_SHA || catalog?.entries?.any { it.sha256 == pkg.sha256 } == true || meta.source == "url-verified"
+                val extra = if (known) emptyList() else listOf(Problem(Severity.WARN, "unverified",
+                    "This package is not on the verified firmware list (SHA-256 ${pkg.sha256.take(16)}…). Only install firmware you trust: it runs on your FM-1."))
+                flow = Flow.Confirm(title, pkg, Preflight.check(id, pkg, chip) + extra + batteryProblems(), chip, meta)
+            } catch (e: CancellationException) { throw e
+            } catch (e: Exception) { flow = Flow.Error(e.message ?: e.toString()) }
+        }
+    }
+
+    fun confirm() {
+        val c = flow as? Flow.Confirm ?: return
+        if (Preflight.blocked(c.problems)) return
+        run(c.title, c.pkg, c.chip, c.meta)
+    }
+    fun resume() { val f = flow as? Flow.Finished ?: return; run(f.title, f.pkg, f.chip, f.meta) }
+
+    private fun run(title: String, pkg: FirmwarePackage, chip: String, meta: InstallMeta) {
+        job?.cancel(); prepGen++
+        val log = ArrayList<String>()
+        flow = Flow.Running(title, Phase.CHECKING, "Starting", null, log)
+        val wl = (ctx.getSystemService(Context.POWER_SERVICE) as PowerManager).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "conduit:update")
+        job = AppScope.scope.launch {
+            var phase = Phase.CHECKING
+            try {
+                wl.acquire(20 * 60 * 1000L)
+                InstallService.start(ctx)
+                // Keep the package so Resume works even for imported files, and journal the install so it survives a restart.
+                withContext(Dispatchers.IO) { store.import(pkg.raw); journal.begin(pkg, title) }
+                var text = "Starting"; var frac: Float? = null
+                fun push() { flow = Flow.Running(title, phase, text, frac, log.takeLast(200)); InstallService.update(ctx, text, frac) }
+                val session = UpdateSession(transport, pkg, chip) { ev ->
+                    android.util.Log.i("conduit", ev.toString().take(300))
+                    when (ev) {
+                        is UpdateEvent.PhaseChanged -> { phase = ev.phase; text = ev.text; frac = null; log += ev.text; journal.update(ev.phase, log, ev.text) }
+                        is UpdateEvent.Progress -> frac = ev.done.toFloat() / ev.total
+                        is UpdateEvent.Log -> { log += ev.line; journal.update(phase, log, text) }
+                    }
+                    push()
+                }
+                val result = session.run()
+                lastReport = journal.report(journal.pending(), listOf("result: $result", "device: " + transport.describeAll().joinToString { it.name }))
+                // Keep the journal only if the unit is (or should be) waiting in update mode.
+                if (!(result is UpdateResult.Failed && result.resumable)) journal.clear()
+                // Only a verified result is recorded: an unexpected identity means we do not know what is on the unit.
+                if (result is UpdateResult.Success && result.verified) {
+                    withContext(Dispatchers.IO) { history.add(InstalledRecord(meta.entryId, title, meta.version, pkg.product, pkg.sha256, System.currentTimeMillis(), meta.source)) }
+                    historyList = history.all()
+                }
+                if (!appVisible) Notifications.installResult(ctx,
+                    when (result) { is UpdateResult.Success -> "Install finished"; is UpdateResult.Failed -> if (result.resumable) "Install interrupted: action needed" else "Install failed"; else -> "Install" },
+                    when (result) { is UpdateResult.Success -> "$title: the FM-1 now reports ${result.identity}."; is UpdateResult.Failed -> result.message; else -> title })
+                flow = Flow.Finished(title, result, log.takeLast(200), pkg, chip, meta)
+                refreshLibrary(); probe = null
+            } catch (e: CancellationException) {
+                // Only a cancel before the unit committed discards the journal; after that Resume must stay available.
+                if (phase == Phase.CHECKING || phase == Phase.STAGING) journal.clear()
+                flow = null; throw e
+            } catch (e: Exception) { flow = Flow.Error("Unexpected error: ${e.message}")
+            } finally { InstallService.stop(ctx); if (wl.isHeld) wl.release() }
+        }
+    }
+
+    /** Cancel is only offered before the unit commits (while checking or staging). */
+    fun cancel() { val r = flow as? Flow.Running; if (r != null && r.phase in listOf(Phase.CHECKING, Phase.STAGING) && (r.frac ?: 0f) < 0.98f) job?.cancel() }
+    fun dismiss() { if (flow !is Flow.Running) flow = null }
+}

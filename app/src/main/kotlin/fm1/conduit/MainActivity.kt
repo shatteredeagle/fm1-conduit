@@ -1,0 +1,28 @@
+package fm1.conduit
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.*
+import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.activity.viewModels
+
+class MainActivity : ComponentActivity() {
+    private val vm: ConduitViewModel by viewModels()
+    override fun onStart() { super.onStart(); vm.appVisible = true }
+    override fun onStop() { super.onStop(); vm.appVisible = false }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContent {
+            MaterialTheme(colorScheme = if (isSystemInDarkTheme()) darkColorScheme() else lightColorScheme()) {
+                Surface(Modifier.fillMaxSize().safeDrawingPadding()) {
+                    ConduitApp(vm)
+                }
+            }
+        }
+    }
+}

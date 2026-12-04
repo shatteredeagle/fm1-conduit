@@ -1,0 +1,153 @@
+{
+ "license": {
+  "license": "CC-BY-4.0",
+  "url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Firmware list: The Firmware Hub \u2013 https://thefirmwarehub.com",
+  "terms": "Name The Firmware Hub with its address: a working link to https://thefirmwarehub.com where links work; on a device without a browser the address written out where people see it (the list's title or info screen, About). Card texts and pictures belong to their makers (their fmhub.json and repositories), not under this licence: name each maker and link its repository. Read this file at most once a day; rules: https://thefirmwarehub.com/kb/#catalog"
+ },
+ "updated": "2026-12-04 17:20 UTC",
+ "stock": {
+  "pkg": "fw/mvave/FM-1_015.fwsc",
+  "sha256": "db1642b2b6fa5c2cccb11ffd13878068bb28601678d3644049f99dc40e7edb8a",
+  "size": 699956,
+  "product": "FM-1_015",
+  "license": "fw/mvave/LICENSE-Apache-2.0.txt",
+  "notice": "fw/mvave/NOTICE.txt",
+  "terms": "fw/mvave/THIRD_PARTY.md",
+  "source": "https://github.com/m-vave/fm1_open/blob/b178ac43c25f010c60a878056fb5331fe693fd62/sdk/firmware/FM-1_015.fwsc"
+ },
+ "firmwares": [
+  {
+   "id": "zp12",
+   "kind": "drums",
+   "name": "zp12",
+   "author": "zvenson",
+   "repo": "zvenson/zp12",
+   "ident": "FM-1_97[0-689]",
+   "what": "A 12-bit sampler after the E-mu SP-1200: sample on the FM-1 itself (a computer or phone plays into it over USB) or in the browser (mic, line-in or a file), and it plays on its own. Gritty and unsmoothed, with loops and songs.",
+   "devices": [
+    "m-vave-fm-1"
+   ],
+   "editor": "https://zp12.designburgapps.com/editor/",
+   "play": "https://play.thefirmwarehub.com/?fw=zp12n",
+   "install": null,
+   "lic": "GPL-3.0",
+   "version": "3.0",
+   "date": "2026-11-27",
+   "pkg": "fw/zp12-3.0.fwsc",
+   "product": "FM-1_970",
+   "size": 612919,
+   "sha256": "3e37b14b43566baf3e0bf18e31266a504b63ec3b1e4d127e1138c5ec9ed4a386",
+   "release": "https://zp12.designburgapps.com",
+   "chip": "new",
+   "beta": false,
+   "site": "https://zp12.designburgapps.com"
+  },
+  {
+   "id": "hortator",
+   "kind": "drums",
+   "name": "Hortator",
+   "author": "DEADACTIVE",
+   "repo": "deadactive/hortator",
+   "ident": "FM-1_\\d{3,8}",
+   "what": "A drum machine: eight tracks of drums, a step sequencer, Grids, a pumping compressor, LFOs, resonators and live effects. Play it in the browser first.",
+   "devices": [
+    "m-vave-fm-1"
+   ],
+   "editor": null,
+   "play": "https://deadactive.github.io/hortator/",
+   "install": null,
+   "lic": "GPL-3.0",
+   "version": "1.0.1",
+   "date": "2026-11-03",
+   "pkg": "fw/hortator-1.0.1.fwsc",
+   "product": "FM-1_900",
+   "size": 609649,
+   "sha256": "ac81af292e035ee0c4b8b7ab3a78b942e4f03deee31ae213a2613c743cd9110f",
+   "release": "https://github.com/deadactive/hortator/releases/tag/drum-v1.0.1",
+   "chip": "new",
+   "beta": false,
+   "site": "https://deadactive.github.io/hortator/"
+  },
+  {
+   "id": "hortator-bt",
+   "kind": "drums",
+   "name": "Hortator (Bluetooth)",
+   "author": "DEADACTIVE",
+   "repo": "deadactive/hortator",
+   "ident": "FM-1_\\d{3,8}",
+   "what": "Hortator's Bluetooth build: the same eight-track drum machine, plus Bluetooth MIDI for a BLE keyboard or clock, or the M-VAVE SMC-Mixer as a mixer for the eight tracks. Reads the plain version's projects.",
+   "devices": [
+    "m-vave-fm-1"
+   ],
+   "editor": null,
+   "play": "https://deadactive.github.io/hortator/",
+   "install": null,
+   "lic": "GPL-3.0",
+   "version": "1.0.1",
+   "date": "2026-11-03",
+   "pkg": "fw/hortator-bt-1.0.1.fwsc",
+   "product": "FM-1_900",
+   "size": 609649,
+   "sha256": "3d5fc15367945576cc590dac20269b108658fd592200b9e4c3626f9b7c8aab61",
+   "release": "https://github.com/deadactive/hortator/releases/tag/drum-v1.0.1",
+   "chip": "new",
+   "beta": false,
+   "site": "https://deadactive.github.io/hortator/"
+  },
+  {
+   "id": "melodee",
+   "kind": "groove",
+   "name": "Melodee",
+   "author": "keremimo",
+   "repo": "keremimo/melodee",
+   "ident": "FM-1_\\d{3,8}",
+   "what": "Total playing pleasure, far beyond Felucca: recording without quantize, microtonal scales, a Casio CZ-1, a bit-by-bit Dexed, scale modes made for an MPC Sample as its companion.",
+   "devices": [
+    "m-vave-fm-1"
+   ],
+   "editor": "https://keremimo.github.io/melodee/webapp/editor/",
+   "play": null,
+   "install": "https://keremimo.github.io/melodee/",
+   "lic": "GPL-3.0",
+   "version": "1.6.1",
+   "date": "2026-11-02",
+   "pkg": "fw/melodee-1.6.1.fwsc",
+   "product": "FM-1_91061",
+   "size": 668948,
+   "sha256": "8555dc54670a9e39b352e228cf5fb5ecc877fc2b702f19631f155dd85e58ba66",
+   "release": "https://github.com/keremimo/melodee/releases/tag/v1.6.1",
+   "chip": "new",
+   "beta": false,
+   "externalInstall": true,
+   "site": "https://github.com/keremimo/melodee"
+  },
+  {
+   "id": "fmdj",
+   "kind": "tracker",
+   "name": "FMDj",
+   "author": "DEADACTIVE",
+   "repo": "DeadActive/FMDj",
+   "ident": "FM-1_900",
+   "what": "Game Boy music programs on the FM-1: LSDj, the tracker, and DMGo!, the drum machine, in a Game Boy emulator on its screen, keys and knobs. Bring your own ROM: the install page puts it in, in your browser.",
+   "devices": [
+    "m-vave-fm-1"
+   ],
+   "editor": null,
+   "play": null,
+   "install": "https://deadactive.github.io/FMDj/webapp/lsdj-install/",
+   "lic": "GPL-3.0",
+   "version": "2026.10.22",
+   "date": "2026-10-22",
+   "pkg": "fw/fmdj-2026.10.22.fwsc",
+   "product": "FM-1_900",
+   "size": 609849,
+   "sha256": "857bd4fafca1fb78ac47386b5c02ab58acd8c72ca69ce341461f188c49b68342",
+   "release": "https://deadactive.github.io/FMDj/",
+   "chip": "old",
+   "beta": false,
+   "externalInstall": true,
+   "site": "https://deadactive.github.io/FMDj/"
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+# Notices
+
+FM-1 Conduit is Copyright (C) 2026 shatteredeagle and licensed under the GNU General Public License v3.0 (see `LICENSE`).
+
+It is an independent project and is **not affiliated with or endorsed by M-VAVE**. "FM-1" and "M-VAVE" are used only to name the hardware this app works with.
+
+## Clean-room
+The code was written from public protocol descriptions (the community FM-1 wiki) and captures taken from a real unit.
+It contains no source code from FM-1 Hub, Felucca's installers or other GPL projects.
+
+## Data and content it uses at runtime (not bundled)
+- **Firmware list:** The Firmware Hub, https://thefirmwarehub.com, licensed CC BY 4.0. The app shows this attribution (About tab, firmware list) and fetches the list at most once a day. Card texts and pictures belong to their makers.
+- **Firmware packages** are downloaded from their makers' releases and checked against the SHA-256 in the list. Each keeps its own license.
+- **Stock firmware V15** is (C) M-VAVE and redistributed by M-VAVE's FM1 Open project under Apache-2.0; it is downloaded, not bundled.
+
+## Libraries
+AndroidX (Jetpack Compose, WorkManager, Lifecycle, Activity), Kotlin and kotlinx.coroutines / kotlinx.serialization: Apache-2.0.

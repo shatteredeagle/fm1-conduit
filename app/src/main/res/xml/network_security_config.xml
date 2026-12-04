@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android cannot express "private network only" here, so cleartext is permitted at the OS level and the app enforces
+     the real rule itself: every download goes through UrlPolicy (https anywhere, plain http only for home-network hosts)
+     and every redirect hop is re-checked. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true"/>
+</network-security-config>

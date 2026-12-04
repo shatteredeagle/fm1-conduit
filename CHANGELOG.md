@@ -1,0 +1,23 @@
+# Changelog
+
+## 0.1.1
+- **Update alerts:** daily check (respects the catalog's once-a-day rule) tells you when a newer build of the firmware you installed is listed, or when it was dropped from the list. History is checked against the unit's reported identity, so installs made with other tools never cause false alerts.
+- **Self-update:** Conduit can update itself from a small JSON feed (`scripts/make-release.sh` writes it). Downloads are size-capped and SHA-256 verified; Android's installer asks for confirmation. Verified on a real phone.
+- **More sources:** add a package from an https link (optionally with its SHA-256) or from a GitHub release; GitHub's published digest is used when present. Anything not on the verified list is flagged before install.
+- Firmware pages: Hide-beta filter, "Installed" / "Update available" badges, links to cheat sheet, browser demo and video; search ranks name matches first.
+- Result notification when an install finishes or needs attention while the app is in the background.
+- Hardening from an independent code review: installs run in an app-wide scope and Back is blocked during a write, so leaving the screen can never cancel a committed write; the device probe pauses during installs; a lost final reply no longer fails a finished install; unrelated MIDI gear that appears mid-install is never given firmware; URL policy only trusts real private IPv4 literals; redirects are re-checked and https never downgrades; downloads are size-capped and use unique temp files; stale progress can't overwrite a newer screen.
+- Power advice: the FM-1 warning now says it can be on its own power and connected to the phone at the same time. The phone's charge is checked: warning below 20%, stop below 10% when not charging.
+- Fixed: About showed a hardcoded version; plain-http feeds on the home network were blocked by Android's default network policy.
+
+## 0.1.0 (unreleased)
+First working version, tested on an FM-1 running stock V15 with a Galaxy S26 Ultra.
+- Reads the FM-1's identity over USB-MIDI; finds and resumes units parked in update mode.
+- Firmware catalog from The Firmware Hub with search, filters, details and links to each maker.
+- Hash-verified downloads, local library, `.fwsc` import.
+- Full two-step install with preflight checks, progress, resume, and one-tap return to stock V15.
+- Verified on hardware: installing stock V15 onto a unit parked in another firmware's update loader.
+- Recovery: automatic reconnect and re-serve (up to 3 tries) if the link drops or the loader stalls; install journal that survives an app restart; state-specific advice for every failure; ROM download mode detection; device picker for units that appear under another name; phone battery/charging check; foreground service while writing; shareable install report.
+- Recognises units that rename themselves after install (custom firmwares), without probing unrelated MIDI gear.
+- Verified on hardware: SLOOP, AMB-1 and OberVave each installed and returned to stock V15.
+- Known gaps: no editor-data backup, flash-chip detection on stock units, foreground service for background installs.
