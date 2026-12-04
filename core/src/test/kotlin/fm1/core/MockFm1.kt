@@ -17,7 +17,7 @@ fun makePackage(product: String, size: Int = 5000, seed: Int = 7): FirmwarePacka
  * Simulated FM-1 following the documented update flow, strict about what it accepts:
  * answers must be valid frames echoing the request header with exactly the requested data.
  */
-class MockFm1(private val scope: CoroutineScope, private val image: FirmwarePackage, initialIdentity: String = "FM-1_015") : Transport {
+class MockFm1(private val scope: CoroutineScope, private var image: FirmwarePackage, initialIdentity: String = "FM-1_015") : Transport {
     class Enum(val desc: DeviceDesc, val isLoader: Boolean = false) {
         val toDevice = Channel<ByteArray>(Channel.UNLIMITED)
         val toHost = Channel<ByteArray>(Channel.UNLIMITED)
@@ -53,6 +53,9 @@ class MockFm1(private val scope: CoroutineScope, private val image: FirmwarePack
     var dieBeforeFinalAnswer = false
     private var nextId = 1
     var normalDesc = DeviceDesc("FM-1", 0x4C4A, 0xC755)
+
+    /** Switch which package the simulated unit expects (for tests that install more than one). */
+    fun useImage(p: FirmwarePackage) { image = p; newIdentity = p.product }
 
     fun start(inLoader: Boolean = false) {
         scope.launch { if (inLoader) loaderMode(rebootDelay = 0) else normalMode() }

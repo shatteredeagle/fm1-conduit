@@ -5,6 +5,10 @@ import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import java.io.File
 
+/** The firmware to install after the journaled one (a custom-to-custom switch goes through stock first). */
+@Serializable
+data class JournalNext(val sha256: String, val title: String, val chip: String, val entryId: String?, val version: String?, val source: String)
+
 /** What the app was doing when it last wrote the journal; survives an app restart so Resume can be offered. */
 @Serializable
 data class JournalEntry(
@@ -15,6 +19,7 @@ data class JournalEntry(
     val phase: String,
     val note: String = "",
     val log: List<String> = emptyList(),
+    val next: JournalNext? = null,
 )
 
 class InstallJournal(private val file: File, private val now: () -> Long = System::currentTimeMillis) {
@@ -22,7 +27,8 @@ class InstallJournal(private val file: File, private val now: () -> Long = Syste
 
     fun pending(): JournalEntry? = runCatching { json.decodeFromString<JournalEntry>(file.readText()) }.getOrNull()
 
-    fun begin(pkg: FirmwarePackage, title: String) = write(JournalEntry(pkg.sha256, title, pkg.product, now(), Phase.CHECKING.name))
+    fun begin(pkg: FirmwarePackage, title: String, next: JournalNext? = null) =
+        write(JournalEntry(pkg.sha256, title, pkg.product, now(), Phase.CHECKING.name, next = next))
 
     fun update(phase: Phase, log: List<String>, note: String = "") {
         val cur = pending() ?: return

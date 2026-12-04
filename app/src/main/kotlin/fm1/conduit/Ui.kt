@@ -151,7 +151,7 @@ private fun DeviceScreen(vm: ConduitViewModel) {
         }
         val pending = vm.pendingResume()
         if (pending != null && p is Probe.InUpdateMode) {
-            Button(onClick = { vm.installFile(pending.second) }, Modifier.fillMaxWidth().height(52.dp)) { Text("Resume: ${pending.first}") }
+            Button(onClick = { vm.resumePending() }, Modifier.fillMaxWidth().height(52.dp)) { Text("Resume: ${pending.first}") }
         }
         vm.advice().forEach { NoteRow(it, Severity.INFO) }
         if (others.isNotEmpty() && p !is Probe.Running) {
@@ -475,16 +475,23 @@ private fun ConfirmDialog(vm: ConduitViewModel, f: Flow.Confirm) {
     var ack by remember { mutableStateOf(false) }
     AlertDialog(
         onDismissRequest = { vm.dismiss() }, containerColor = cs.surfaceContainerHigh,
-        title = { Text("Install ${f.title}?") },
+        title = { Text(if (f.plan != null) "Switch to ${f.title}?" else "Install ${f.title}?") },
         text = { Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text("Package ${f.pkg.product} · ${f.pkg.raw.size / 1024} KB", style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant)
+            if (f.plan != null) Surface(color = cs.surfaceContainer, shape = MaterialTheme.shapes.medium) {
+                Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text("1  Stock V15  (safe hop)", style = MaterialTheme.typography.titleSmall)
+                    Text("2  ${f.title}", style = MaterialTheme.typography.titleSmall)
+                    Text("Both packages are downloaded and verified before anything is written.", style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant)
+                }
+            }
             f.problems.forEach { NoteRow(it.message, it.severity) }
             if (!blocked) Row(Modifier.clickable { ack = !ack }, verticalAlignment = Alignment.CenterVertically) {
                 Checkbox(ack, { ack = it })
                 Text("The FM-1 is charged or on its own power, the cable is secure, and I understand a failed write can leave it unresponsive.", style = MaterialTheme.typography.bodySmall)
             }
         } },
-        confirmButton = { Button({ vm.confirm() }, enabled = !blocked && ack) { Text("Install") } },
+        confirmButton = { Button({ vm.confirm() }, enabled = !blocked && ack) { Text(if (f.plan != null) "Start" else "Install") } },
         dismissButton = { TextButton({ vm.dismiss() }) { Text(if (blocked) "Close" else "Cancel") } },
     )
 }
@@ -499,7 +506,8 @@ private fun RunningDialog(vm: ConduitViewModel, f: Flow.Running) {
     Dialog(onDismissRequest = {}) {
         Surface(shape = MaterialTheme.shapes.extraLarge, color = cs.surfaceContainerHigh) {
             Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                Text(f.title, style = MaterialTheme.typography.titleLarge)
+                Text(if (f.hops > 1) "Switching to ${f.title}" else f.title, style = MaterialTheme.typography.titleLarge)
+                if (f.hops > 1) Text("Step ${f.hop} of ${f.hops}: " + if (f.hop == 1) "stock V15 (safe hop)" else f.title, style = MaterialTheme.typography.labelLarge, color = cs.primary)
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     labels.forEachIndexed { i, l ->
                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
@@ -517,7 +525,7 @@ private fun RunningDialog(vm: ConduitViewModel, f: Flow.Running) {
                 if (f.phase in listOf(Phase.STAGING, Phase.WAIT_LOADER, Phase.WRITING, Phase.WAIT_RETURN))
                     NoteRow("Do not unplug the FM-1 and keep this screen open.", Severity.WARN)
                 SelectionContainer { Text(f.log.takeLast(4).joinToString("\n"), fontFamily = FontFamily.Monospace, style = MaterialTheme.typography.labelSmall, color = cs.onSurfaceVariant) }
-                val canCancel = f.phase in listOf(Phase.CHECKING, Phase.STAGING) && (f.frac ?: 0f) < 0.98f
+                val canCancel = f.hop == 1 && f.phase in listOf(Phase.CHECKING, Phase.STAGING) && (f.frac ?: 0f) < 0.98f
                 if (canCancel) TextButton({ vm.cancel() }, Modifier.align(Alignment.End)) { Text("Cancel") }
             }
         }
@@ -529,7 +537,8 @@ private fun FinishedDialog(vm: ConduitViewModel, f: Flow.Finished) {
     val cs = MaterialTheme.colorScheme
     val r = f.result
     val ok = r is UpdateResult.Success && r.verified
-    val (title, body) = when (r) {
+    val (title, body) = if (f.onStock && r is UpdateResult.Failed) "Stopped on stock V15" to
+        "Stock V15 is installed and the FM-1 works. ${f.title} was not installed: ${r.message}" else when (r) {
         is UpdateResult.Success -> (if (r.verified) "All done" else "Finished") to
             (if (r.verified) "The FM-1 now reports ${r.identity}." else "The install finished, but the unit reports ${r.identity ?: "nothing"} instead of ${f.pkg.product}. It may use a different identity scheme; check the FM-1.")
         is UpdateResult.DryRunOk -> "Finished" to "Unexpected result: ${r.identity}"
@@ -545,8 +554,8 @@ private fun FinishedDialog(vm: ConduitViewModel, f: Flow.Finished) {
             if (r is UpdateResult.Failed) Recovery.forFailure(r).forEach { NoteRow(it, Severity.INFO) }
             TextButton({ ctx.startActivity(vm.shareReport()) }) { Icon(Icons.Filled.Share, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text("Share report") }
         } },
-        confirmButton = { if (r is UpdateResult.Failed && r.resumable) Button({ vm.resume() }) { Text("Resume") } else TextButton({ vm.dismiss() }) { Text("OK") } },
-        dismissButton = { if (r is UpdateResult.Failed && r.resumable) TextButton({ vm.dismiss() }) { Text("Close") } })
+        confirmButton = { if (r is UpdateResult.Failed && (r.resumable || f.onStock)) Button({ vm.resume() }) { Text(if (f.onStock) "Retry ${f.title}" else "Resume") } else TextButton({ vm.dismiss() }) { Text("OK") } },
+        dismissButton = { if (r is UpdateResult.Failed && (r.resumable || f.onStock)) TextButton({ vm.dismiss() }) { Text(if (f.onStock) "Stay on stock" else "Close") } })
 }
 
 @Composable

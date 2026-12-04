@@ -22,11 +22,16 @@ const val STOCK_V15_SHA = "db1642b2b6fa5c2cccb11ffd13878068bb28601678d3644049f99
 
 data class InstallMeta(val entryId: String?, val version: String?, val source: String)
 
+/** Custom -> stock V15 -> custom: a direct custom-to-custom install can leave the unit unresponsive. */
+data class SwitchPlan(val stock: FirmwarePackage, val target: FirmwarePackage, val title: String, val chip: String, val meta: InstallMeta)
+
 sealed interface Flow {
     data class Preparing(val title: String, val text: String, val frac: Float?) : Flow
-    data class Confirm(val title: String, val pkg: FirmwarePackage, val problems: List<Problem>, val chip: String, val meta: InstallMeta) : Flow
-    data class Running(val title: String, val phase: Phase, val text: String, val frac: Float?, val log: List<String>) : Flow
-    data class Finished(val title: String, val result: UpdateResult, val log: List<String>, val pkg: FirmwarePackage, val chip: String, val meta: InstallMeta) : Flow
+    data class Confirm(val title: String, val pkg: FirmwarePackage, val problems: List<Problem>, val chip: String, val meta: InstallMeta, val plan: SwitchPlan? = null) : Flow
+    data class Running(val title: String, val phase: Phase, val text: String, val frac: Float?, val log: List<String>, val hop: Int = 1, val hops: Int = 1) : Flow
+    data class Finished(val title: String, val result: UpdateResult, val log: List<String>, val pkg: FirmwarePackage, val chip: String, val meta: InstallMeta,
+        /** Set when the stock hop did not finish: resuming reruns the whole switch. */ val plan: SwitchPlan? = null,
+        /** Stock V15 is installed and verified but the target is not. */ val onStock: Boolean = false) : Flow
     data class Error(val message: String) : Flow
 }
 
@@ -209,6 +214,20 @@ class ConduitViewModel(app: Application) : AndroidViewModel(app) {
         return if (f.exists()) j.title to f else null
     }
 
+    /** Resume whatever the journal says was interrupted (a switch resumes from its current hop). */
+    fun resumePending() {
+        val j = journal.pending() ?: return
+        val f = store.fileFor(j.sha256)
+        if (!f.exists()) { flow = Flow.Error("The interrupted package is no longer stored."); return }
+        val n = j.next
+        if (n == null) { installFile(f); return }
+        val nf = store.fileFor(n.sha256)
+        if (!nf.exists()) { flow = Flow.Error("The package to install after stock is no longer stored."); return }
+        prepareWith(n.title, n.chip, InstallMeta(n.entryId, n.version, n.source)) { _ -> f }
+        resumeSwitchTarget = nf
+    }
+    private var resumeSwitchTarget: File? = null
+
     private fun prepare(title: String, url: String?, sha: String?, size: Long?, chip: String, file: File?, meta: InstallMeta) =
         prepareWith(title, chip, meta) { progress -> file ?: store.download(url!!, sha!!, size, progress) }
 
@@ -227,10 +246,23 @@ class ConduitViewModel(app: Application) : AndroidViewModel(app) {
                 flow = Flow.Preparing(title, "Checking the FM-1…", null)
                 val p = probeDevice(transport).also { probe = it }
                 val id = when (p) { is Probe.Running -> p.identity; is Probe.InUpdateMode -> Identity(p.identity ?: "ota-unknown"); else -> null }
+                val customToCustom = p is Probe.Running && !p.identity.isStock && !Preflight.isStockProduct(pkg.product)
+                var plan: SwitchPlan? = null
+                if (customToCustom) {
+                    flow = Flow.Preparing(title, "Getting stock V15 for the safe switch…", null)
+                    val st = catalog?.stock
+                    val stUrl = st?.packageUrl
+                    if (st == null || stUrl == null || st.sha256 != STOCK_V15_SHA) throw IllegalStateException("Switching between custom firmwares goes through stock V15, but the stock package is not available in the firmware list.")
+                    val sf = withContext(Dispatchers.IO) { store.download(stUrl, STOCK_V15_SHA, st.size) { _, _ -> } }
+                    plan = SwitchPlan(withContext(Dispatchers.IO) { FirmwarePackage.parse(sf.readBytes()) }, pkg, title, chip, meta)
+                }
                 val known = pkg.sha256 == STOCK_V15_SHA || catalog?.entries?.any { it.sha256 == pkg.sha256 } == true || meta.source == "url-verified"
                 val extra = if (known) emptyList() else listOf(Problem(Severity.WARN, "unverified",
                     "This package is not on the verified firmware list (SHA-256 ${pkg.sha256.take(16)}…). Only install firmware you trust: it runs on your FM-1."))
-                flow = Flow.Confirm(title, pkg, Preflight.check(id, pkg, chip) + extra + batteryProblems(), chip, meta)
+                val base = if (plan != null) Preflight.check(Identity("FM-1_015"), pkg, chip) + Problem(Severity.INFO, "via-stock",
+                    "Switching from ${id?.text} to $title goes through stock V15 first: two writes, about two minutes. If the second write fails, the unit stays on working stock firmware.")
+                    else Preflight.check(id, pkg, chip)
+                flow = Flow.Confirm(title, pkg, base + extra + batteryProblems(), chip, meta, plan)
             } catch (e: CancellationException) { throw e
             } catch (e: Exception) { flow = Flow.Error(e.message ?: e.toString()) }
         }
@@ -239,25 +271,36 @@ class ConduitViewModel(app: Application) : AndroidViewModel(app) {
     fun confirm() {
         val c = flow as? Flow.Confirm ?: return
         if (Preflight.blocked(c.problems)) return
-        run(c.title, c.pkg, c.chip, c.meta)
+        val resumed = resumeSwitchTarget; resumeSwitchTarget = null
+        val plan = c.plan ?: resumed?.let { SwitchPlan(c.pkg, FirmwarePackage.parse(it.readBytes()), c.title, c.chip, c.meta) }
+        if (resumed != null && plan != null) run(c.title, plan.target, c.chip, c.meta, plan) else run(c.title, c.pkg, c.chip, c.meta, c.plan)
     }
-    fun resume() { val f = flow as? Flow.Finished ?: return; run(f.title, f.pkg, f.chip, f.meta) }
+    fun resume() { val f = flow as? Flow.Finished ?: return; run(f.title, f.pkg, f.chip, f.meta, f.plan) }
 
-    private fun run(title: String, pkg: FirmwarePackage, chip: String, meta: InstallMeta) {
+    private fun run(title: String, pkg: FirmwarePackage, chip: String, meta: InstallMeta, plan: SwitchPlan? = null) {
         job?.cancel(); prepGen++
         val log = ArrayList<String>()
-        flow = Flow.Running(title, Phase.CHECKING, "Starting", null, log)
+        val hops = if (plan != null) 2 else 1
+        var hop = 1
+        flow = Flow.Running(title, Phase.CHECKING, "Starting", null, log, hop, hops)
         val wl = (ctx.getSystemService(Context.POWER_SERVICE) as PowerManager).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "conduit:update")
         job = AppScope.scope.launch {
             var phase = Phase.CHECKING
             try {
-                wl.acquire(20 * 60 * 1000L)
+                wl.acquire(25 * 60 * 1000L)
                 InstallService.start(ctx)
-                // Keep the package so Resume works even for imported files, and journal the install so it survives a restart.
-                withContext(Dispatchers.IO) { store.import(pkg.raw); journal.begin(pkg, title) }
+                // Keep the packages so Resume works even for imported files, and journal the install so it survives a restart.
+                val first = plan?.stock ?: pkg
+                withContext(Dispatchers.IO) {
+                    store.import(first.raw)
+                    if (plan != null) {
+                        store.import(plan.target.raw)
+                        journal.begin(first, "Stock V15 (before $title)", JournalNext(plan.target.sha256, title, chip, meta.entryId, meta.version, meta.source))
+                    } else journal.begin(pkg, title)
+                }
                 var text = "Starting"; var frac: Float? = null
-                fun push() { flow = Flow.Running(title, phase, text, frac, log.takeLast(200)); InstallService.update(ctx, text, frac) }
-                val session = UpdateSession(transport, pkg, chip) { ev ->
+                fun push() { flow = Flow.Running(title, phase, text, frac, log.takeLast(200), hop, hops); InstallService.update(ctx, (if (hops > 1) "Step $hop of $hops: " else "") + text, frac) }
+                val onEvent: (UpdateEvent) -> Unit = { ev ->
                     android.util.Log.i("conduit", ev.toString().take(300))
                     when (ev) {
                         is UpdateEvent.PhaseChanged -> { phase = ev.phase; text = ev.text; frac = null; log += ev.text; journal.update(ev.phase, log, ev.text) }
@@ -266,8 +309,27 @@ class ConduitViewModel(app: Application) : AndroidViewModel(app) {
                     }
                     push()
                 }
-                val result = session.run()
-                lastReport = journal.report(journal.pending(), listOf("result: $result", "device: " + transport.describeAll().joinToString { it.name }))
+                var onStock = false
+                val result: UpdateResult = if (plan == null) UpdateSession(transport, pkg, chip, onEvent = onEvent).run() else {
+                    val sr = Switcher(transport, plan.stock, plan.target, plan.chip,
+                        onHop = { h, p ->
+                            hop = h
+                            if (h == 2) {
+                                // Stock is on the unit and verified: record it, and journal the target alone so a resume installs only that.
+                                history.add(InstalledRecord("stock-v15", "Stock firmware V15", "15", p0(plan.stock), plan.stock.sha256, System.currentTimeMillis(), "catalog"))
+                                historyList = history.all()
+                                journal.begin(p, title); log += "Stock V15 installed and verified. Installing $title."
+                            }
+                            phase = Phase.CHECKING; text = if (h == 1) "Step 1 of 2: stock V15" else "Step 2 of 2: $title"; frac = null; push()
+                        },
+                        onEvent = { _, ev -> onEvent(ev) }).run()
+                    when (sr) {
+                        is SwitchResult.Done -> UpdateResult.Success(sr.identity, sr.verified)
+                        is SwitchResult.StockFailed -> sr.result
+                        is SwitchResult.StoppedOnStock -> { onStock = true; log += "Stopped on stock V15 after ${sr.attempts} attempt(s)."; sr.result }
+                    }
+                }
+                lastReport = journal.report(journal.pending(), listOf("result: $result", "switch: ${plan != null}, on stock: $onStock", "device: " + transport.describeAll().joinToString { it.name }))
                 // Keep the journal only if the unit is (or should be) waiting in update mode.
                 if (!(result is UpdateResult.Failed && result.resumable)) journal.clear()
                 // Only a verified result is recorded: an unexpected identity means we do not know what is on the unit.
@@ -276,20 +338,23 @@ class ConduitViewModel(app: Application) : AndroidViewModel(app) {
                     historyList = history.all()
                 }
                 if (!appVisible) Notifications.installResult(ctx,
-                    when (result) { is UpdateResult.Success -> "Install finished"; is UpdateResult.Failed -> if (result.resumable) "Install interrupted: action needed" else "Install failed"; else -> "Install" },
+                    when (result) { is UpdateResult.Success -> "Install finished"; is UpdateResult.Failed -> if (onStock) "Stopped on stock firmware" else if (result.resumable) "Install interrupted: action needed" else "Install failed"; else -> "Install" },
                     when (result) { is UpdateResult.Success -> "$title: the FM-1 now reports ${result.identity}."; is UpdateResult.Failed -> result.message; else -> title })
-                flow = Flow.Finished(title, result, log.takeLast(200), pkg, chip, meta)
+                // A failed first hop keeps the plan so Resume reruns the whole switch; once stock is on the unit, retry installs the target alone.
+                val keepPlan = if (plan != null && hop == 1 && result !is UpdateResult.Success) plan else null
+                flow = Flow.Finished(title, result, log.takeLast(200), pkg, chip, meta, keepPlan, onStock)
                 refreshLibrary(); probe = null
             } catch (e: CancellationException) {
                 // Only a cancel before the unit committed discards the journal; after that Resume must stay available.
-                if (phase == Phase.CHECKING || phase == Phase.STAGING) journal.clear()
+                if ((phase == Phase.CHECKING || phase == Phase.STAGING) && hop == 1) journal.clear()
                 flow = null; throw e
             } catch (e: Exception) { flow = Flow.Error("Unexpected error: ${e.message}")
             } finally { InstallService.stop(ctx); if (wl.isHeld) wl.release() }
         }
     }
+    private fun p0(p: FirmwarePackage) = p.product
 
     /** Cancel is only offered before the unit commits (while checking or staging). */
-    fun cancel() { val r = flow as? Flow.Running; if (r != null && r.phase in listOf(Phase.CHECKING, Phase.STAGING) && (r.frac ?: 0f) < 0.98f) job?.cancel() }
+    fun cancel() { val r = flow as? Flow.Running; if (r != null && r.hop == 1 && r.phase in listOf(Phase.CHECKING, Phase.STAGING) && (r.frac ?: 0f) < 0.98f) job?.cancel() }
     fun dismiss() { if (flow !is Flow.Running) flow = null }
 }

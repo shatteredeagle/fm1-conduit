@@ -1,7 +1,7 @@
 # Changelog
 
-## Unreleased
-
+## 0.2.0
+- **Switching between custom firmwares is now automatic and safe.** A direct custom-to-custom install can leave the unit unresponsive, so Conduit installs stock V15 first, waits until the unit answers as stock, then installs your choice. Both packages are downloaded and verified before anything is written. If the second write fails it retries twice, then stops on working stock firmware with Retry / Stay on stock. An interrupted switch resumes from the hop it was on.
 - Firmware list can be sorted: most popular, newest, recently updated, A to Z (remembered).
 - New look: colours from the app icon, Space Grotesk headings, device status card with a live LED, status pill on every tab, redesigned firmware cards and detail page, install dialog with Check / Stage / Write / Verify steps.
 
