@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- **Firmware editors inside Conduit.** Home shows "Open the <firmware> editor" for the firmware on the unit (116 firmwares in the list have one). The maker's own web editor opens full-screen with the unit's USB-MIDI port handed to it, only that page may use it, and exports and imports work through the system file picker. Tested with GR!MM, SLOOP and JIANT. For GR!MM, Conduit makes a read-only backup first. Installs, backups and restores are blocked while an editor is open.
 - **Restore factory voices** (stock V15 only): rewrites the unit's four voice banks with M-VAVE's factory voices. Fixes scrambled preset names after leaving a custom firmware, which the unit's own Reset Patches does not. Offered on Home when the unit runs stock V15, and after Return to stock. The data is checked against M-VAVE's published SHA-256 before anything is written, and nothing is written unless the unit reports stock V15.
 - **Back up this unit** (GR!MM): reads the unit's settings, slots A to D, 64 sounds and sample slots over USB and saves them as a checkable file under Library, Backups, with Export. Read-only: nothing on the unit changes. Every item is read twice and must match. SLOOP and JIANT backups and any restore are planned, not built.
 - Firmware search ignores punctuation and case ("grimm" finds GR!MM).

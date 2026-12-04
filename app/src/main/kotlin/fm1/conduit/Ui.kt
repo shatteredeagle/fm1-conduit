@@ -83,6 +83,7 @@ fun ConduitApp(vm: ConduitViewModel) {
             }
         }
         if (inInstall) InstallScreen(vm, flow!!)
+        vm.editor?.let { EditorScreen(vm, it) }
     }
     (flow as? Flow.Error)?.let { f ->
         AlertDialog(onDismissRequest = { vm.dismiss() }, containerColor = cs.surfaceContainerHigh,
@@ -207,6 +208,21 @@ private fun HomeScreen(vm: ConduitViewModel, goBrowse: () -> Unit) {
                 Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text("Restore factory voices", style = MaterialTheme.typography.titleMedium)
                     Text("Use this if the preset names look scrambled after leaving a custom firmware.", style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
+                }
+            }
+        }
+        if (p is Probe.Running) {
+            val eds = vm.editorCandidates(p.identity.text)
+            if (eds.isNotEmpty()) {
+                SectionTitle("Editor")
+                eds.take(3).forEach { e ->
+                    Surface(onClick = { vm.openEditorSafely(e) }, color = cs.surfaceContainer, shape = MaterialTheme.shapes.large) {
+                        Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            Text("Open the ${e.name} editor", style = MaterialTheme.typography.titleMedium)
+                            Text(if (e.product == GrimmBackup.IDENTITY) "The maker's own editor, inside Conduit. Conduit makes a read-only backup first." else "The maker's own editor, inside Conduit. Its own Backup tab can save your work; Conduit's backup for this firmware is not built yet.",
+                                style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
+                        }
+                    }
                 }
             }
         }
@@ -852,6 +868,8 @@ private fun ColumnScope.BackupDonePane(vm: ConduitViewModel, f: Flow.BackupDone)
         Text(if (f.ok) "Backup saved" else "No backup made", style = MaterialTheme.typography.headlineSmall)
         Text(f.message, style = MaterialTheme.typography.bodyLarge, color = cs.onSurfaceVariant)
     }
+    val waiting = vm.pendingEditor
+    if (waiting != null) Button({ vm.dismiss(); vm.openEditor(waiting) }, Modifier.fillMaxWidth().height(54.dp), shape = MaterialTheme.shapes.large) { Text(if (f.ok) "Open ${waiting.name} editor" else "Open the editor anyway", style = MaterialTheme.typography.titleSmall) }
     if (!f.ok) Button({ vm.dismiss(); vm.backupNow() }, Modifier.fillMaxWidth().height(54.dp), shape = MaterialTheme.shapes.large) { Text("Try again", style = MaterialTheme.typography.titleSmall) }
     TextButton({ vm.dismiss() }, Modifier.align(Alignment.CenterHorizontally)) { Text(if (f.ok) "Done" else "Close") }
 }

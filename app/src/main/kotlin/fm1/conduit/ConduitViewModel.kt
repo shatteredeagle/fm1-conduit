@@ -56,6 +56,9 @@ class ConduitViewModel(app: Application) : AndroidViewModel(app) {
     var probe by mutableStateOf<Probe?>(null); private set
     var probing by mutableStateOf(false); private set
     var romDownload by mutableStateOf(false); private set
+    /** The firmware's own web editor, open full-screen. While it is open nothing else may use the unit's MIDI port. */
+    var editor by mutableStateOf<CatalogEntry?>(null); private set
+    var pendingEditor by mutableStateOf<CatalogEntry?>(null)
     var lastReport by mutableStateOf(""); private set
     var flow by mutableStateOf<Flow?>(null); private set
     var selected by mutableStateOf<CatalogEntry?>(null)
@@ -151,7 +154,7 @@ class ConduitViewModel(app: Application) : AndroidViewModel(app) {
 
     // ---- device ----
     fun readDevice() {
-        if (probing || flow is Flow.Running) return   // never open a second link to the unit during a write
+        if (probing || flow is Flow.Running || editor != null) return   // never open a second link to the unit during a write or an editor session
         probing = true
         viewModelScope.launch {
             try {
@@ -242,6 +245,7 @@ class ConduitViewModel(app: Application) : AndroidViewModel(app) {
         prepareWith(title, chip, meta) { progress -> file ?: store.download(url!!, sha!!, size, progress) }
 
     private fun prepareWith(title: String, chip: String, meta: InstallMeta, get: (progress: (Long, Long?) -> Unit) -> File) {
+        if (editor != null) { flow = Flow.Error("Close the editor first: it is using the FM-1's USB port."); return }
         job?.cancel()
         val gen = ++prepGen
         job = viewModelScope.launch {
@@ -366,7 +370,23 @@ class ConduitViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Cancel is only offered before the unit commits (while checking or staging). */
     fun cancel() { val r = flow as? Flow.Running; if (r != null && r.hop == 1 && r.phase in listOf(Phase.CHECKING, Phase.STAGING) && (r.frac ?: 0f) < 0.98f) job?.cancel() }
-    fun dismiss() { if (flow !is Flow.Running && flow !is Flow.Restoring && flow !is Flow.BackingUp) flow = null }
+    fun dismiss() { if (flow !is Flow.Running && flow !is Flow.Restoring && flow !is Flow.BackingUp) { flow = null; pendingEditor = null } }
+
+    // ---- the firmware makers' web editors, inside Conduit ----
+    /** Editors for what is on the unit now: catalog entries with this product id and an editor page. */
+    fun editorCandidates(identity: String): List<CatalogEntry> {
+        val list = catalog?.fm1?.filter { it.product == identity && !it.editor.isNullOrBlank() && it.editor!!.startsWith("https://") } ?: emptyList()
+        val installed = historyList.lastOrNull()?.entryId
+        return list.sortedByDescending { it.id == installed }
+    }
+    /** GR!MM: a read-only backup first when there is none from the last half hour; other firmwares open straight away. */
+    fun openEditorSafely(e: CatalogEntry) {
+        if (editor != null || flow != null) return
+        val fresh = backups.any { (f, b) -> b?.family == "grimm" && System.currentTimeMillis() - f.lastModified() < 30 * 60_000 }
+        if (e.product == GrimmBackup.IDENTITY && !fresh) { pendingEditor = e; backupNow() } else openEditor(e)
+    }
+    fun openEditor(e: CatalogEntry) { if (flow == null) { pendingEditor = null; editor = e } }
+    fun closeEditor() { editor = null; readDevice() }
 
     // ---- backups of the unit's own data (read-only on the unit) ----
     fun refreshBackups() {
@@ -378,7 +398,7 @@ class ConduitViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch(Dispatchers.IO) { runCatching { ctx.contentResolver.openOutputStream(uri)!!.use { o -> f.inputStream().use { it.copyTo(o) } } } }
     }
     fun backupNow() {
-        if (flow != null) return
+        if (flow != null || editor != null) return
         flow = Flow.BackingUp(0f, "Starting")
         val wl = (ctx.getSystemService(Context.POWER_SERVICE) as PowerManager).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "conduit:backup")
         job = AppScope.scope.launch {
@@ -405,6 +425,7 @@ class ConduitViewModel(app: Application) : AndroidViewModel(app) {
 
     // ---- restore the stock factory voices ----
     fun startRestore() {
+        if (editor != null) { flow = Flow.Error("Close the editor first: it is using the FM-1's USB port."); return }
         flow = Flow.RestoreConfirm(listOf(Problem(Severity.INFO, "restore",
             "This rewrites the unit's four voice banks (128 voices) with M-VAVE's factory voices, about 15 seconds. Voices you saved or edited in banks A to D are replaced. Firmware and settings are not touched.")) + batteryProblems())
     }
