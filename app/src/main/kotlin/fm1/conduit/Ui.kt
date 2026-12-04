@@ -34,6 +34,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import fm1.core.*
+import fm1.core.backup.GrimmBackup
 
 private data class Tab(val label: String, val icon: androidx.compose.ui.graphics.vector.ImageVector)
 private val Tabs = listOf(Tab("Home", Icons.Filled.Home), Tab("Browse", Icons.Filled.Star), Tab("Library", Icons.AutoMirrored.Filled.List))
@@ -44,10 +45,10 @@ fun ConduitApp(vm: ConduitViewModel) {
     var settings by rememberSaveable { mutableStateOf(false) }
     val flow = vm.flow
     val inInstall = flow is Flow.Preparing || flow is Flow.Confirm || flow is Flow.Running || flow is Flow.Finished ||
-        flow is Flow.RestoreConfirm || flow is Flow.Restoring || flow is Flow.RestoreDone
+        flow is Flow.RestoreConfirm || flow is Flow.Restoring || flow is Flow.RestoreDone || flow is Flow.BackingUp || flow is Flow.BackupDone
     // Leaving the app screen must not interrupt a write: swallow Back while one is running.
-    BackHandler(enabled = flow is Flow.Running || flow is Flow.Restoring) { }
-    BackHandler(enabled = inInstall && flow !is Flow.Running && flow !is Flow.Restoring) { vm.dismiss() }
+    BackHandler(enabled = flow is Flow.Running || flow is Flow.Restoring || flow is Flow.BackingUp) { }
+    BackHandler(enabled = inInstall && flow !is Flow.Running && flow !is Flow.Restoring && flow !is Flow.BackingUp) { vm.dismiss() }
     BackHandler(enabled = !inInstall && settings) { settings = false }
     BackHandler(enabled = !inInstall && !settings && tab == 1 && vm.selected != null) { vm.selected = null }
     val notifPerm = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
@@ -206,6 +207,15 @@ private fun HomeScreen(vm: ConduitViewModel, goBrowse: () -> Unit) {
                 Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text("Restore factory voices", style = MaterialTheme.typography.titleMedium)
                     Text("Use this if the preset names look scrambled after leaving a custom firmware.", style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
+                }
+            }
+        }
+        if (p is Probe.Running && p.identity.text == GrimmBackup.IDENTITY) {
+            SectionTitle("Maintenance")
+            Surface(onClick = { vm.backupNow() }, color = cs.surfaceContainer, shape = MaterialTheme.shapes.large) {
+                Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text("Back up this unit", style = MaterialTheme.typography.titleMedium)
+                    Text("Saves your GR!MM sounds, slots, settings and samples. Read-only: nothing on the unit changes.", style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
                 }
             }
         }
@@ -481,6 +491,24 @@ private fun LibraryScreen(vm: ConduitViewModel) {
                 }
             }
         }
+        if (vm.backups.isNotEmpty()) {
+            SectionTitle("Backups")
+            vm.backups.forEach { (f, b) ->
+                var pending by remember { mutableStateOf<java.io.File?>(null) }
+                val save = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { u -> if (u != null) vm.exportBackup(f, u) }
+                Surface(color = cs.surfaceContainer, shape = MaterialTheme.shapes.large) {
+                    Row(Modifier.fillMaxWidth().padding(start = 16.dp, top = 8.dp, bottom = 8.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text(if (b != null) "${b.family.uppercase()} ${b.firmware}" else "Unreadable backup", style = MaterialTheme.typography.titleSmall)
+                            Text(if (b != null) "${b.created.take(16).replace('T', ' ')} UTC · ${b.objects.size} items, ${b.samples.size} samples · ${f.length() / 1024} KB" else f.name,
+                                style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant)
+                        }
+                        FilledTonalButton({ save.launch(f.name) }) { Text("Export") }
+                        IconButton({ vm.deleteBackup(f) }) { Icon(Icons.Filled.Delete, "Delete") }
+                    }
+                }
+            }
+        }
         SectionTitle("Stored packages")
         if (vm.library.isEmpty()) Text("Nothing here yet. Downloaded and imported packages appear in this list so you can go back to them.",
             style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant)
@@ -576,7 +604,7 @@ private fun SettingsScreen(vm: ConduitViewModel) {
 @Composable
 private fun InstallScreen(vm: ConduitViewModel, f: Flow) {
     val cs = MaterialTheme.colorScheme
-    val stepNow = when (f) { is Flow.Preparing, is Flow.Confirm, is Flow.RestoreConfirm -> 0; is Flow.Running, is Flow.Restoring -> 1; else -> 2 }
+    val stepNow = when (f) { is Flow.Preparing, is Flow.Confirm, is Flow.RestoreConfirm -> 0; is Flow.Running, is Flow.Restoring, is Flow.BackingUp -> 1; else -> 2 }
     Surface(Modifier.fillMaxSize(), color = cs.background) {
         Column(Modifier.fillMaxSize().safeDrawingPadding().padding(horizontal = 20.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -596,6 +624,8 @@ private fun InstallScreen(vm: ConduitViewModel, f: Flow) {
                 is Flow.RestoreConfirm -> RestoreConfirmPane(vm, f)
                 is Flow.Restoring -> RestoringPane(f)
                 is Flow.RestoreDone -> RestoreDonePane(vm, f)
+                is Flow.BackingUp -> BackingUpPane(f)
+                is Flow.BackupDone -> BackupDonePane(vm, f)
                 else -> {}
             }
         }
@@ -791,5 +821,34 @@ private fun ColumnScope.RestoreDonePane(vm: ConduitViewModel, f: Flow.RestoreDon
         Text(f.message, style = MaterialTheme.typography.bodyLarge, color = cs.onSurfaceVariant)
     }
     if (!f.ok) Button({ vm.startRestore() }, Modifier.fillMaxWidth().height(54.dp), shape = MaterialTheme.shapes.large) { Text("Try again", style = MaterialTheme.typography.titleSmall) }
+    TextButton({ vm.dismiss() }, Modifier.align(Alignment.CenterHorizontally)) { Text(if (f.ok) "Done" else "Close") }
+}
+
+@Composable
+private fun ColumnScope.BackingUpPane(f: Flow.BackingUp) {
+    val view = LocalView.current
+    DisposableEffect(Unit) { view.keepScreenOn = true; onDispose { view.keepScreenOn = false } }
+    Column(Modifier.weight(1f).fillMaxWidth(), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
+        ChipGlyph(96.dp, Brand.Amber)
+        Spacer(Modifier.height(20.dp))
+        Text("Backing up", style = MaterialTheme.typography.titleLarge)
+        Text(f.text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Spacer(Modifier.height(16.dp))
+        LinearProgressIndicator(progress = { f.frac }, Modifier.fillMaxWidth())
+        Spacer(Modifier.height(16.dp))
+        NoteRow("This only reads from the FM-1. Keep it connected and stop any playback.", Severity.INFO)
+    }
+}
+
+@Composable
+private fun ColumnScope.BackupDonePane(vm: ConduitViewModel, f: Flow.BackupDone) {
+    val cs = MaterialTheme.colorScheme
+    Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Spacer(Modifier.height(24.dp))
+        if (f.ok) SuccessIcon(72.dp) else Icon(Icons.Filled.Warning, null, tint = Brand.Amber, modifier = Modifier.size(72.dp))
+        Text(if (f.ok) "Backup saved" else "No backup made", style = MaterialTheme.typography.headlineSmall)
+        Text(f.message, style = MaterialTheme.typography.bodyLarge, color = cs.onSurfaceVariant)
+    }
+    if (!f.ok) Button({ vm.dismiss(); vm.backupNow() }, Modifier.fillMaxWidth().height(54.dp), shape = MaterialTheme.shapes.large) { Text("Try again", style = MaterialTheme.typography.titleSmall) }
     TextButton({ vm.dismiss() }, Modifier.align(Alignment.CenterHorizontally)) { Text(if (f.ok) "Done" else "Close") }
 }

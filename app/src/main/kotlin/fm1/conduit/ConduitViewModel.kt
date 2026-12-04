@@ -14,6 +14,7 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import fm1.core.*
+import fm1.core.backup.*
 import kotlinx.coroutines.*
 import java.io.File
 
@@ -37,6 +38,9 @@ sealed interface Flow {
     data class RestoreConfirm(val problems: List<Problem>) : Flow
     data class Restoring(val frac: Float, val text: String) : Flow
     data class RestoreDone(val ok: Boolean, val message: String) : Flow
+    /** Reading a backup from the unit (never writes to it). */
+    data class BackingUp(val frac: Float, val text: String) : Flow
+    data class BackupDone(val ok: Boolean, val message: String) : Flow
 }
 
 class ConduitViewModel(app: Application) : AndroidViewModel(app) {
@@ -56,6 +60,8 @@ class ConduitViewModel(app: Application) : AndroidViewModel(app) {
     var flow by mutableStateOf<Flow?>(null); private set
     var selected by mutableStateOf<CatalogEntry?>(null)
     var library by mutableStateOf<List<Pair<File, FirmwarePackage?>>>(emptyList()); private set
+    private val backupDir = File(app.filesDir, "backups")
+    var backups by mutableStateOf<List<Pair<File, BackupFile?>>>(emptyList()); private set
     private var job: Job? = null
     @Volatile var appVisible = true
 
@@ -78,7 +84,7 @@ class ConduitViewModel(app: Application) : AndroidViewModel(app) {
     private var prepGen = 0
     init {
         UrlPolicy.extraPrivateSuffixes = (prefs.getStringSet("private_suffixes", null) ?: emptySet())
-        loadCatalog(); refreshLibrary(); historyList = history.all(); UpdateWorker.schedule(app, alertsEnabled)
+        loadCatalog(); refreshLibrary(); refreshBackups(); historyList = history.all(); UpdateWorker.schedule(app, alertsEnabled)
     }
 
     // ---- settings, alerts, self-update ----
@@ -360,7 +366,42 @@ class ConduitViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Cancel is only offered before the unit commits (while checking or staging). */
     fun cancel() { val r = flow as? Flow.Running; if (r != null && r.hop == 1 && r.phase in listOf(Phase.CHECKING, Phase.STAGING) && (r.frac ?: 0f) < 0.98f) job?.cancel() }
-    fun dismiss() { if (flow !is Flow.Running && flow !is Flow.Restoring) flow = null }
+    fun dismiss() { if (flow !is Flow.Running && flow !is Flow.Restoring && flow !is Flow.BackingUp) flow = null }
+
+    // ---- backups of the unit's own data (read-only on the unit) ----
+    fun refreshBackups() {
+        backups = (backupDir.listFiles { f -> f.name.endsWith(".conduit-backup.json") }?.sortedByDescending { it.lastModified() } ?: emptyList())
+            .map { f -> f to runCatching { BackupFile.fromJson(f.readText()) }.getOrNull() }
+    }
+    fun deleteBackup(f: File) { f.delete(); refreshBackups() }
+    fun exportBackup(f: File, uri: Uri) {
+        viewModelScope.launch(Dispatchers.IO) { runCatching { ctx.contentResolver.openOutputStream(uri)!!.use { o -> f.inputStream().use { it.copyTo(o) } } } }
+    }
+    fun backupNow() {
+        if (flow != null) return
+        flow = Flow.BackingUp(0f, "Starting")
+        val wl = (ctx.getSystemService(Context.POWER_SERVICE) as PowerManager).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "conduit:backup")
+        job = AppScope.scope.launch {
+            try {
+                wl.acquire(5 * 60 * 1000L)
+                InstallService.start(ctx)
+                val r = GrimmBackup.take(transport, onProgress = { f, t -> flow = Flow.BackingUp(f, t); InstallService.update(ctx, "Backing up: $t", f) })
+                flow = when (r) {
+                    is BackupResult.Done -> {
+                        val name = "grimm-" + java.text.SimpleDateFormat("yyyyMMdd-HHmmss", java.util.Locale.US).format(java.util.Date()) + ".conduit-backup.json"
+                        withContext(Dispatchers.IO) { backupDir.mkdirs(); File(backupDir, name).writeText(r.file.toJson()) }
+                        refreshBackups()
+                        Flow.BackupDone(true, "Saved ${r.file.objects.size} items and ${r.file.samples.size} sample(s) from GR!MM ${r.file.firmware}. Find it under Library, Backups.")
+                    }
+                    is BackupResult.Refused -> Flow.BackupDone(false, r.message)
+                    is BackupResult.Failed -> Flow.BackupDone(false, r.message)
+                }
+                probe = null
+            } catch (e: CancellationException) { throw e
+            } catch (e: Exception) { flow = Flow.BackupDone(false, "Unexpected error: ${e.message}")
+            } finally { InstallService.stop(ctx); if (wl.isHeld) wl.release() }
+        }
+    }
 
     // ---- restore the stock factory voices ----
     fun startRestore() {
