@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.2
+- First public release. Removed a personal home-network hostname that was a built-in default and replaced a real-looking test address with a neutral one. No functional changes.
+
 ## 0.1.1
 - **Update alerts:** daily check (respects the catalog's once-a-day rule) tells you when a newer build of the firmware you installed is listed, or when it was dropped from the list. History is checked against the unit's reported identity, so installs made with other tools never cause false alerts.
 - **Self-update:** Conduit can update itself from a small JSON feed (`scripts/make-release.sh` writes it). Downloads are size-capped and SHA-256 verified; Android's installer asks for confirmation. Verified on a real phone.

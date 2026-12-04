@@ -66,7 +66,7 @@ class ConduitViewModel(app: Application) : AndroidViewModel(app) {
 
     private var prepGen = 0
     init {
-        UrlPolicy.extraPrivateSuffixes = (prefs.getStringSet("private_suffixes", null) ?: setOf(".lan.birbhub.com"))
+        UrlPolicy.extraPrivateSuffixes = (prefs.getStringSet("private_suffixes", null) ?: emptySet())
         loadCatalog(); refreshLibrary(); historyList = history.all(); UpdateWorker.schedule(app, alertsEnabled)
     }
 

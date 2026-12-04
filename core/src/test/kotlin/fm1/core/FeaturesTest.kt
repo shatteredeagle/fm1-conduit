@@ -70,7 +70,7 @@ class FeaturesTest {
         UrlPolicy.extraPrivateSuffixes = setOf(".lan.example.test")
         try {
             assertTrue(UrlPolicy.allowed("https://example.com/a.fwsc"))
-            assertTrue(UrlPolicy.allowed("http://192.168.1.10:3030/x")); assertTrue(UrlPolicy.allowed("http://host.lan.example.test/x"))
+            assertTrue(UrlPolicy.allowed("http://192.168.0.20:8080/x")); assertTrue(UrlPolicy.allowed("http://host.lan.example.test/x"))
             assertTrue(UrlPolicy.allowed("http://172.16.0.5/x")); assertTrue(UrlPolicy.allowed("http://10.0.0.1/x")); assertTrue(UrlPolicy.allowed("http://127.0.0.1:8/x"))
             assertFalse(UrlPolicy.allowed("http://example.com/a.fwsc")); assertFalse(UrlPolicy.allowed("ftp://x/y")); assertFalse(UrlPolicy.allowed("file:///etc/passwd"))
             assertFalse(UrlPolicy.allowed("http://8.8.8.8/x")); assertFalse(UrlPolicy.allowed("not a url")); assertFalse(UrlPolicy.allowed("http://172.32.0.1/x"))
@@ -108,7 +108,7 @@ class FeaturesTest {
     @Test fun selfUpdateFeed() {
         val feed = SelfUpdate.parse("""{"version":"0.2.0","versionCode":2,"url":"conduit-0.2.0.apk","sha256":"${"c".repeat(64)}","notes":"x","extra":1}""")
         assertTrue(SelfUpdate.isNewer(1, feed)); assertFalse(SelfUpdate.isNewer(2, feed))
-        assertEquals("http://192.168.1.10:3030/r/conduit-0.2.0.apk", SelfUpdate.apkUrl("http://192.168.1.10:3030/r/latest.json", feed))
+        assertEquals("http://192.168.0.20:8080/r/conduit-0.2.0.apk", SelfUpdate.apkUrl("http://192.168.0.20:8080/r/latest.json", feed))
         assertEquals("https://x.test/a.apk", SelfUpdate.apkUrl("https://h/r/latest.json", feed.copy(url = "https://x.test/a.apk")))
     }
 
