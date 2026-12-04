@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.0
 - Graphite theme to match the icon (no more beige). Redesigned layout: three tabs (Home, Browse, Library) with Settings behind the gear. Home shows the unit's state with one main action, quick switch between firmware you've used, and recent activity. Browse has Popular and New shelves, slim list rows, and a sort/filter sheet. Firmware pages have a coloured header and a fixed install bar. Installs are now full-screen (Review, Install, Done) instead of dialogs.
 
 ## 0.2.0
