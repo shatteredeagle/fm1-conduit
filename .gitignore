@@ -8,3 +8,4 @@ dist/
 *.apk
 *.keystore
 *.jks
+.claude/

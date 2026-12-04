@@ -8,6 +8,23 @@ android {
     compileSdk = 36
     defaultConfig { applicationId = "fm1.conduit"; minSdk = 29; targetSdk = 36; versionCode = 2; versionName = "0.1.1" }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_21; targetCompatibility = JavaVersion.VERSION_21 }
+    // Release signing comes from the environment (CI secrets, or ~/.config/fm1-conduit/signing.env locally). Without it a
+    // release build is simply left unsigned; debug builds are unaffected.
+    val ksPath = System.getenv("CONDUIT_KEYSTORE")
+    signingConfigs {
+        if (ksPath != null) create("release") {
+            storeFile = file(ksPath)
+            storePassword = System.getenv("CONDUIT_KEYSTORE_PASSWORD")
+            keyAlias = System.getenv("CONDUIT_KEY_ALIAS")
+            keyPassword = System.getenv("CONDUIT_KEY_PASSWORD")
+        }
+    }
+    buildTypes {
+        release {
+            isMinifyEnabled = false
+            if (ksPath != null) signingConfig = signingConfigs.getByName("release")
+        }
+    }
     buildFeatures { compose = true }
 }
 kotlin { jvmToolchain(21) }
