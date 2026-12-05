@@ -3,62 +3,61 @@
   "title": "FM synthesis in plain words",
   "minutes": 6,
   "track": "synth",
-  "goal": "Learn how FM synthesis builds rich tones when a modulator oscillator varies a carrier's frequency, and what ratio and modulation amount do.",
+  "goal": "Learn that FM synthesis makes rich tones by letting one oscillator (the modulator) vary the frequency of another (the carrier), and what ratio and modulation amount do.",
   "terms": [
     {
       "term": "Carrier",
-      "def": "The oscillator you mainly hear, whose frequency is varied."
+      "def": "the oscillator you mainly hear; its frequency is being varied."
     },
     {
       "term": "Modulator",
-      "def": "The oscillator that varies the carrier's frequency."
+      "def": "the oscillator that varies the carrier's frequency."
     },
     {
       "term": "Frequency modulation (FM)",
-      "def": "Varying one oscillator's frequency with another signal."
+      "def": "varying one oscillator's frequency with another signal."
     },
     {
       "term": "Ratio",
-      "def": "The modulator's frequency compared with the carrier's, written modulator:carrier. Example: 2:1 is twice the carrier's frequency. Some sources, such as Sound On Sound, write carrier:modulator, so their 1:2 is our 2:1. Check which way each synth or article writes it."
+      "def": "in this lesson, the modulator's frequency compared with the carrier's, written modulator:carrier (2:1 = modulator at twice the carrier's frequency). Some sources, such as Sound On Sound, write it the other way round (carrier:modulator), so their 1:2 is our 2:1. Always check which way a synth or article writes it."
     },
     {
       "term": "Modulation index (depth)",
-      "def": "How far the modulator swings the carrier's frequency, relative to the modulator's frequency. Many instruments label it level or depth."
+      "def": "how far the modulator swings the carrier's frequency, relative to the modulator's frequency. Many instruments simply label it \"level\" or \"depth\"."
     },
     {
       "term": "Operator",
-      "def": "One oscillator with its own envelope and level, the building block of FM synths."
+      "def": "one oscillator plus its own envelope (and level); the building block of FM synths."
     },
     {
       "term": "Algorithm",
-      "def": "A fixed arrangement of which operators modulate which."
+      "def": "a fixed arrangement saying which operators modulate which."
     }
   ],
   "sections": [
     {
       "heading": "",
       "paragraphs": [
-        "A given instrument can combine FM with other methods.",
-        "Start with one sine wave, the carrier. A second oscillator, the modulator, pushes the carrier's frequency up and down.",
-        "A slow modulator gives vibrato. At audio speed, you hear a new, richer tone instead. New frequencies, called sidebands, appear above and below the carrier, spaced by the modulator's frequency.",
-        "When the modulator's frequency is a whole-number multiple of the carrier's (1:1, 2:1, 3:1), the tone is harmonic. That means a normal pitched tone, with its pitch at the carrier frequency. Other ratios give inharmonic (enharmonic) sounds, which can be clangy or bell-like.",
-        "Written modulator:carrier, 1:1 gives all harmonics, like a softened sawtooth. 2:1 gives only odd harmonics, like a softened square. Sound On Sound writes these as C:M 1:1 and 1:2."
+        "A modulator pushes a sine-wave carrier's frequency up and down. A given instrument can combine FM with other methods.",
+        "When the modulator is slow, you hear vibrato. When it runs at audio speed, you hear a new, richer tone instead of a wobble. New frequencies (sidebands) appear above and below the carrier, spaced by the modulator's frequency.",
+        "When the modulator's frequency is a whole-number multiple of the carrier's (1:1, 2:1, 3:1...), the result is harmonic: a normal-sounding pitched tone, with its pitch at the carrier frequency. Ratios that are not whole numbers give inharmonic (\"enharmonic\") sounds, which can be clangy or bell-like.",
+        "Two simple cases, written modulator:carrier. 1:1 produces all harmonics and sounds like a softened sawtooth. 2:1 produces only odd harmonics and sounds like a softened square."
       ]
     },
     {
       "heading": "",
       "paragraphs": [
-        "A higher modulation index adds sidebands, so the tone gets brighter and more complex. A lower one moves toward a plain sine. A filter removes harmonics, but FM adds them.",
-        "An FM instrument has several operators. An algorithm decides which ones modulate which, and which you hear directly. Those are the carriers.",
-        "John Chowning developed FM synthesis at Stanford University from the late 1960s and published his paper in 1973. Yamaha licensed it. Its DX7 (1983) popularised FM in the 1980s, with six operators and 32 preset algorithms."
+        "Turning the modulation index up adds more sidebands, so the tone gets brighter and more complex. Turning it down returns toward a plain sine. A filter removes harmonics; FM adds them.",
+        "The algorithm decides which operators modulate which, and which are heard directly (the carriers). The Yamaha DX7 popularised this with six operators and 32 preset algorithms.",
+        "John Chowning developed FM synthesis at Stanford University from the late 1960s, and his paper was published in 1973. Yamaha licensed it, and the DX7 (1983) made FM popular in the 1980s."
       ]
     },
     {
-      "heading": "Still being checked",
+      "heading": "What is not verified",
       "paragraphs": [
-        "Explaining a slow modulator as vibrato and an audio-speed one as a new tone is our own framing.",
-        "We could not read Chowning's paper, only its CCRMA bibliographic record and abstract.",
-        "Operator definitions vary. LANDR says operators typically use a sine. We define an operator as an oscillator plus an envelope, as Sound On Sound does."
+        "The bridge \"slow modulator = vibrato, audio-rate modulator = new tone\" is our own framing.",
+        "Chowning's paper itself was not read, only its library record and abstract.",
+        "Operator definitions vary. LANDR says operators typically use a sine. This lesson defines an operator as an oscillator plus its envelope."
       ]
     }
   ],
@@ -67,7 +66,7 @@
       "at": 0,
       "until": 5,
       "kind": "wave",
-      "caption": "A sine carrier and its spectrum: one bar at the carrier frequency.",
+      "caption": "A sine carrier: one bar at the carrier frequency",
       "data": {
         "shape": "sine",
         "cycles": 3,
@@ -81,7 +80,7 @@
       "at": 5,
       "until": 11,
       "kind": "lfo",
-      "caption": "A slow 1 Hz modulator bunches and stretches the wave: vibrato.",
+      "caption": "A slow 1 Hz modulator: the carrier wave bunches and stretches: vibrato",
       "data": {
         "target": "pitch",
         "rate": 1.0,
@@ -92,7 +91,7 @@
       "at": 11,
       "until": 17,
       "kind": "wave",
-      "caption": "At audio speed, side bars appear, spaced by the modulator's frequency.",
+      "caption": "Audio-speed modulator: evenly spaced side bars; spacing equals modulator frequency",
       "data": {
         "shape": "sine",
         "cycles": 3,
@@ -104,7 +103,7 @@
       "at": 17,
       "until": 23,
       "kind": "wave",
-      "caption": "Modulation index up: more bars spread outward and the sound brightens.",
+      "caption": "Index up: more bars, reaching outward; the sound grows brighter",
       "data": {
         "shape": "sine",
         "cycles": 3,
@@ -117,7 +116,7 @@
       "at": 23,
       "until": 28,
       "kind": "text",
-      "caption": "Ratios 1:1 and 2:1 line up on whole multiples; 1.4:1 sounds clangy.",
+      "caption": "Ratio (modulator:carrier) 1:1, 2:1, 1.4:1: whole multiples, then off-grid",
       "data": {
         "ratios": [
           "1:1",
@@ -130,7 +129,7 @@
       "at": 28,
       "until": 34,
       "kind": "text",
-      "caption": "Four operator boxes joined by arrows. The wiring is the algorithm.",
+      "caption": "Four operators wired by arrows: the wiring is the algorithm",
       "data": {
         "operators": 4
       }
@@ -139,7 +138,7 @@
   "demos": [
     {
       "id": "S7-a",
-      "label": "One note held 6 beats. Raise the modulation level during it; the MIDI does not do that.",
+      "label": "Generic pattern: one note held 6 beats; turn the modulation level up from low to high meanwhile (not part of the MIDI)",
       "tempoBpm": 120,
       "events": [
         {
@@ -154,10 +153,10 @@
       "needs": "notes"
     }
   ],
-  "tryIt": "If your instrument has FM, turn the modulator level slowly up from zero on a held note and listen for the brightening. Then switch the ratio between whole numbers and in-between values. Whole numbers sound like normal notes.",
+  "tryIt": "- If your instrument has FM, find the modulator level and turn it up slowly from zero on a held note. Listen for the brightening.\n- Change the ratio between whole numbers and in-between values. Whole numbers sound like normal notes.",
   "check": {
     "q": "What does turning up the modulation amount do to the sound?",
-    "a": "It adds more harmonics (sidebands), so the sound gets brighter and more complex."
+    "a": "It adds more harmonics (sidebands), making it brighter and more complex."
   },
   "sources": [
     {

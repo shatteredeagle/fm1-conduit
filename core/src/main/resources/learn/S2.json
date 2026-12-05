@@ -3,50 +3,44 @@
   "title": "Waveforms",
   "minutes": 6,
   "track": "synth",
-  "goal": "Know the four basic waveforms (sine, triangle, sawtooth, square) and pulse width, and why they sound different.",
+  "goal": "Learn the four basic synth waveforms (sine, triangle, sawtooth, square) and pulse width, how each sounds, and why they differ.",
   "terms": [
     {
       "term": "Waveform",
-      "def": "The shape of one cycle of the vibration."
+      "def": "the shape of one cycle of the vibration."
     },
     {
       "term": "Fundamental",
-      "def": "The lowest, main frequency of a tone. It gives the pitch you hear."
+      "def": "the lowest, main frequency of a tone; it gives the pitch you hear."
     },
     {
       "term": "Harmonic",
-      "def": "An extra sine wave in a tone, at a whole-number multiple of the fundamental (2x, 3x, 4x and so on)."
+      "def": "an extra sine wave inside a tone whose frequency is a whole-number multiple of the fundamental (2x, 3x, 4x...)."
     },
     {
       "term": "Timbre",
-      "def": "The tone colour that makes two instruments sound different on the same note."
+      "def": "the tone colour that makes two instruments playing the same note sound different."
     },
     {
       "term": "Pulse width",
-      "def": "How long each cycle of a square-like wave stays high, compared with the whole cycle."
+      "def": "for a square-ish wave, how long each cycle stays \"high\" compared with the whole cycle."
     }
   ],
   "sections": [
     {
       "heading": "",
       "paragraphs": [
-        "A sine wave is one smooth vibration with only the fundamental. It sounds pure and plain, and many find it dull after a while.",
-        "You can picture any steady, pitched tone as a sine at the fundamental plus extra sines at 2x, 3x, 4x and so on. These are the harmonics. Some sounds, such as bells, also contain frequencies that are not whole-number multiples, and those are not harmonics.",
-        "Many strong high harmonics make a tone bright or buzzy. Few make it soft or mellow. The pitch stays the same and the timbre changes.",
-        "- Sine: the fundamental only.\n- Triangle: the fundamental plus odd harmonics only (3x, 5x, 7x). They fade very fast, as 1 over the harmonic number squared (1/9, 1/25). Softer than a square and closer to a sine.\n- Square: the fundamental plus odd harmonics only, fading as 1 over the harmonic number (1/3, 1/5). That is slower than a triangle. Hollow and reedy, often compared to a clarinet.\n- Sawtooth: every harmonic, fading as 1 over the harmonic number. Bright, which one source calls harsh and clear. A common starting point for subtractive synthesis.\n- Pulse: a square wave is a pulse wave at 50% width. Other widths, such as 10% or 25%, change which harmonics are strong. The timbre moves from hollow to thin and nasal. Moving the width automatically is called pulse width modulation (PWM)."
+        "A pure sine wave is one smooth vibration with only the fundamental. It sounds plain, and many people find it dull.",
+        "Any steady, pitched tone is a fundamental sine plus extra sines at 2x, 3x, 4x its frequency. These are the harmonics. Many strong high harmonics make a tone bright or buzzy. Few make it soft or mellow.",
+        "Some sounds, such as bells, also contain frequencies that are not whole-number multiples, and those are not harmonics.",
+        "- Sine: the fundamental only.\n- Triangle: the fundamental plus odd harmonics only (3x, 5x, 7x...). They fade very fast, as 1 divided by the harmonic number squared (1/9, 1/25...). It sounds softer than a square, closer to a sine.\n- Square: the fundamental plus odd harmonics only, fading as 1 divided by the harmonic number (1/3, 1/5...). The sound is hollow and \"reedy\", often compared to a clarinet.\n- Sawtooth: every harmonic, fading as 1 divided by the harmonic number. This richness sounds bright, \"harsh and clear\". It is a common starting point for subtractive synthesis.\n- Pulse: a square wave is the 50% pulse wave. Changing the width (for example 10% or 25%) changes which harmonics are strong. The timbre moves from hollow to thin and nasal. Moving the width automatically is called pulse width modulation (PWM)."
       ]
     },
     {
-      "heading": "",
+      "heading": "What is not verified",
       "paragraphs": [
-        "Brightness comes from strong harmonics well above the fundamental. A sine has none. A saw has all of them."
-      ]
-    },
-    {
-      "heading": "Still being checked",
-      "paragraphs": [
-        "We have not checked which harmonics vanish at a given pulse width, such as 25%, so we make no claim about it.",
-        "SOS Synth School 1 describes the triangle as the fundamental and a few high harmonics, which is vaguer than odd only. Wikipedia and SOS sound-synthesis-part-1 both say odd only."
+        "Which harmonics vanish at a given pulse width, such as 25%, is not checked, so the lesson makes no claim.",
+        "One source describes the triangle vaguely as \"the fundamental and a few high harmonics\". Two others say odd harmonics only."
       ]
     }
   ],
@@ -55,7 +49,7 @@
       "at": 0,
       "until": 5,
       "kind": "wave",
-      "caption": "One sine cycle: the fundamental only, one tall bar.",
+      "caption": "One sine cycle: the fundamental only (one tall bar)",
       "data": {
         "shape": "sine",
         "cycles": 1,
@@ -70,7 +64,7 @@
       "at": 5,
       "until": 12,
       "kind": "wave",
-      "caption": "Triangle: odd harmonics (1, 3, 5), quiet and dropping very fast.",
+      "caption": "Triangle: odd harmonics 1, 3, 5, dropping very fast",
       "data": {
         "shape": "triangle",
         "cycles": 1,
@@ -87,7 +81,7 @@
       "at": 12,
       "until": 19,
       "kind": "wave",
-      "caption": "Square: odd harmonics only (1, 3, 5, 7), dropping more slowly.",
+      "caption": "Square: odd harmonics 1, 3, 5, 7, dropping more slowly",
       "data": {
         "shape": "square",
         "cycles": 1,
@@ -105,7 +99,7 @@
       "at": 19,
       "until": 27,
       "kind": "wave",
-      "caption": "Saw: all harmonics, with heights 1, 1/2, 1/3 and so on.",
+      "caption": "Saw: all harmonics, heights 1, 1/2, 1/3...",
       "data": {
         "shape": "saw",
         "cycles": 1,
@@ -124,7 +118,7 @@
       "at": 27,
       "until": 35,
       "kind": "wave",
-      "caption": "Pulse width shrinks from 50% to 25% to 10%.",
+      "caption": "Pulse wave: the high part goes from 50% to 25% to 10%",
       "data": {
         "shape": "square",
         "cycles": 1,
@@ -141,7 +135,7 @@
   "demos": [
     {
       "id": "S2-a",
-      "label": "One low note (C3) per waveform: sine, triangle, saw, square. Pick the waveform on your instrument.",
+      "label": "Generic plan: one low note (C3) per waveform block; choose the waveform on the instrument (sine, triangle, saw, square)",
       "tempoBpm": 120,
       "events": [
         {
@@ -180,7 +174,7 @@
       "needs": "notes"
     }
   ],
-  "tryIt": "Hold one note and switch through your instrument's waveforms. Describe each in your own words. If it has a pulse width control, turn it slowly.",
+  "tryIt": "- If your instrument has a waveform selector, hold one note and switch through the choices. Describe each in your own words.\n- If there is a pulse width control, hold a note and turn it slowly.",
   "check": {
     "q": "Which of these waveforms has only the fundamental and no harmonics?",
     "a": "The sine wave."
