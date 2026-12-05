@@ -37,7 +37,7 @@ import fm1.core.*
 import fm1.core.backup.Backups
 
 private data class Tab(val label: String, val icon: androidx.compose.ui.graphics.vector.ImageVector)
-private val Tabs = listOf(Tab("Home", Icons.Filled.Home), Tab("Browse", Icons.Filled.Star), Tab("Library", Icons.AutoMirrored.Filled.List))
+private val Tabs = listOf(Tab("Home", Icons.Filled.Home), Tab("Browse", Icons.Filled.Star), Tab("Library", Icons.AutoMirrored.Filled.List), Tab("Learn", Icons.Filled.Info))
 
 @Composable
 fun ConduitApp(vm: ConduitViewModel) {
@@ -78,7 +78,8 @@ fun ConduitApp(vm: ConduitViewModel) {
                     tab == 1 && sel != null -> DetailScreen(vm, sel)
                     tab == 0 -> HomeScreen(vm, goBrowse = { tab = 1 })
                     tab == 1 -> BrowseScreen(vm)
-                    else -> LibraryScreen(vm)
+                    tab == 2 -> LibraryScreen(vm)
+                    else -> LearnScreen(vm)
                 }
             }
         }
