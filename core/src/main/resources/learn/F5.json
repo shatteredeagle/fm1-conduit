@@ -3,59 +3,59 @@
   "title": "Note lengths and rests",
   "minutes": 6,
   "track": "fundamentals",
-  "goal": "Learn the five basic note lengths (whole, half, quarter, eighth, sixteenth), how many of each fit in one measure of 4/4, and what a rest is.",
+  "goal": "Learn the five basic note lengths (whole, half, quarter, eighth and sixteenth), how many of each fit in one measure of 4/4, and what a rest is.",
   "terms": [
     {
       "term": "Note value (note length)",
-      "def": "the name for how long a written note lasts, measured relative to the beat and to other note values. Example: a quarter note."
+      "def": "How long a written note lasts, relative to the beat and other note values. Example: a quarter note."
     },
     {
       "term": "Whole note",
-      "def": "the longest of the five basic lengths here. In 4/4 it lasts 4 beats, one full measure. Example: one note held for a whole measure."
+      "def": "The longest of the five basic lengths here. In 4/4 it lasts 4 beats, a full measure. Example: one note held for a whole measure."
     },
     {
       "term": "Half note",
-      "def": "half as long as a whole note: 2 beats in 4/4. Example: two of them fill a measure."
+      "def": "Half as long as a whole note, so 2 beats in 4/4. Example: two of them fill a measure."
     },
     {
       "term": "Quarter note",
-      "def": "one quarter of a whole note: 1 beat in 4/4. Example: four of them fill a measure."
+      "def": "One quarter of a whole note, so 1 beat in 4/4. Example: four of them fill a measure."
     },
     {
       "term": "Eighth note",
-      "def": "one eighth of a whole note: half a beat in 4/4. Example: eight of them fill a measure."
+      "def": "One eighth of a whole note, so half a beat in 4/4. Example: eight of them fill a measure."
     },
     {
       "term": "Sixteenth note",
-      "def": "one sixteenth of a whole note: a quarter of a beat in 4/4. Example: sixteen of them fill a measure."
+      "def": "One sixteenth of a whole note, so a quarter of a beat in 4/4. Example: sixteen of them fill a measure."
     },
     {
       "term": "Rest",
-      "def": "a written silence with a specific length. Example: a quarter rest is one beat of silence."
+      "def": "A written silence with a set length. Example: a quarter rest is one beat of silence."
     }
   ],
   "sections": [
     {
       "heading": "",
       "paragraphs": [
-        "In the last lesson we learned that in 4/4 a quarter note gets one beat. Every other note length is defined in relation to the others. Each length is half of the one before it.",
-        "The whole note is the starting point. A half note is half as long as a whole note. A quarter note is half as long as a half note, which makes it a quarter of the whole. An eighth is half of a quarter, and a sixteenth is half of an eighth.",
-        "Put numbers on this in 4/4, where the quarter note is one beat:\n- whole note = 4 beats (fills the measure alone),\n- half note = 2 beats,\n- quarter note = 1 beat,\n- eighth note = half a beat,\n- sixteenth note = a quarter of a beat."
+        "In 4/4, a quarter note gets one beat. Every note length is defined relative to the others, and each is half of the one before it.",
+        "Start with the whole note. A half note is half as long. A quarter note is half a half note, so a quarter of the whole. An eighth is half a quarter, and a sixteenth is half an eighth.",
+        "In 4/4, with the quarter note as one beat:\n- whole note = 4 beats (fills the measure alone)\n- half note = 2 beats\n- quarter note = 1 beat\n- eighth note = half a beat\n- sixteenth note = a quarter of a beat"
       ]
     },
     {
       "heading": "",
       "paragraphs": [
-        "So in one 4/4 measure (4 beats) you can fit 1 whole note, or 2 half notes, or 4 quarter notes, or 8 eighth notes, or 16 sixteenth notes. You can also mix lengths as long as they add up to 4 beats: for example one half note plus two quarter notes (2 + 1 + 1 = 4).",
-        "A rest is a silence, and it has its own length, just like notes. Every note length has a matching rest of the same length: a quarter rest is one beat of silence, an eighth rest is half a beat of silence, and so on. Rests count towards the measure exactly like notes do. A measure of 4/4 might have two quarter notes and a half rest (1 + 1 + 2 = 4).",
-        "These lengths are relative. A quarter note is not a fixed number of seconds; how long it takes depends on the tempo. At 60 BPM a quarter note lasts 1 second; at 120 BPM it lasts half a second. We will skip the dotted notes and ties (note lengths that add half again, or join two notes) for now."
+        "One 4/4 measure has 4 beats. It holds 1 whole note, 2 half notes, 4 quarter notes, 8 eighth notes or 16 sixteenth notes. You can mix lengths that add up to 4 beats, such as a half note and two quarter notes (2 + 1 + 1 = 4).",
+        "Every note length has a matching rest, with the same length. A quarter rest is one beat of silence, and an eighth rest is half a beat. Rests count toward the measure like notes. Two quarter notes and a half rest fill a 4/4 measure (1 + 1 + 2 = 4).",
+        "Note lengths are relative. A quarter note is not a fixed number of seconds. It lasts 1 second at 60 BPM and half a second at 120 BPM. We skip dotted notes, which add half again, and ties, which join two notes."
       ]
     },
     {
-      "heading": "What is not verified",
+      "heading": "Still being checked",
       "paragraphs": [
-        "Note: The rule \"rests count towards the measure like notes\" is standard but no exact quote was captured; the OMT text says rests are durations of silence.",
-        "Note: Second sources for the halving chain are the same OMT family (PGCC course is an OMT adaptation) plus arithmetic; no independent textbook was read for it. This is standard notation and not in real doubt."
+        "That rests count toward the measure like notes is standard, but our source only says rests are durations of silence.",
+        "The halving chain rests on one textbook family plus arithmetic, but it is standard notation and not in real doubt."
       ]
     }
   ],
@@ -64,7 +64,7 @@
       "at": 0,
       "until": 3,
       "kind": "beats",
-      "caption": "1 measure = 4 beats",
+      "caption": "One measure is 4 beats",
       "data": {
         "bpm": 60,
         "signature": [
@@ -80,7 +80,7 @@
       "at": 3,
       "until": 7,
       "kind": "beats",
-      "caption": "whole note = 4 beats",
+      "caption": "A whole note is 4 beats",
       "data": {
         "bpm": 60,
         "signature": [
@@ -99,7 +99,7 @@
       "at": 7,
       "until": 11,
       "kind": "beats",
-      "caption": "half note = 2 beats (2 blocks)",
+      "caption": "A half note is 2 beats",
       "data": {
         "bpm": 60,
         "signature": [
@@ -119,7 +119,7 @@
       "at": 11,
       "until": 15,
       "kind": "beats",
-      "caption": "quarter note = 1 beat (4 blocks)",
+      "caption": "A quarter note is 1 beat",
       "data": {
         "bpm": 60,
         "signature": [
@@ -141,7 +141,7 @@
       "at": 15,
       "until": 19,
       "kind": "beats",
-      "caption": "eighth note = 1/2 beat (8 blocks)",
+      "caption": "An eighth note is half a beat",
       "data": {
         "bpm": 60,
         "signature": [
@@ -167,7 +167,7 @@
       "at": 19,
       "until": 23,
       "kind": "beats",
-      "caption": "sixteenth note = 1/4 beat (16 blocks)",
+      "caption": "A sixteenth note is a quarter of a beat",
       "data": {
         "bpm": 60,
         "signature": [
@@ -231,7 +231,7 @@
       "at": 28,
       "until": 34,
       "kind": "beats",
-      "caption": "rest = silence: tick, tick, silence, silence (4 s)",
+      "caption": "A rest is silence: tick, tick, then two silent beats",
       "data": {
         "bpm": 60,
         "signature": [
@@ -254,7 +254,7 @@
   "demos": [
     {
       "id": "F5-a",
-      "label": "Whole, half, quarter, eighth and sixteenth notes, then a half rest (notes at 90 percent of their length)",
+      "label": "Whole, half, quarter, eighth and sixteenth notes, then a half rest. Notes sound for 90 percent of their length.",
       "tempoBpm": 60,
       "events": [
         {
@@ -525,10 +525,10 @@
       "needs": "notes"
     }
   ],
-  "tryIt": "Set the app's tempo to 60 BPM. Tap one key once per beat with the click: those are quarter notes, four per measure. Then play twice as many taps, two per beat: eighth notes, eight per measure. Try leaving out beat 3 and 4 on purpose: that is a half rest.",
+  "tryIt": "Set the tempo to 60 BPM and tap one key once per beat with the click. Those are quarter notes, four per measure. Tap twice per beat for eighth notes, eight per measure, then leave out beats 3 and 4 on purpose for a half rest.",
   "check": {
     "q": "In 4/4, how many eighth notes fit in one measure, and how many beats is each?",
-    "a": "Eight eighth notes fit; each lasts half a beat."
+    "a": "Eight eighth notes fit. Each lasts half a beat."
   },
   "sources": [
     {
