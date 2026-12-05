@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+- **Restore a GR!MM backup** (Library, Backups, Restore): replaces the unit's settings, slots A to D and 64 sounds from a Conduit backup. Conduit first saves a safety copy of what is on the unit, writes each object, reads it back and compares, and offers to restore the safety copy if anything fails. Samples are never touched. Verified on a real unit: after a restore, a fresh backup was identical to the one restored.
+- **Learn tab**: 17 short lessons (music basics and how a synth works) with animated diagrams and demos played on the FM-1 over MIDI.
+- Search treats "!" as "i", so "grimm" finds GR!MM.
+- The leaving-a-custom-firmware warning no longer names the wrong firmware when several share one identity (SLOOP, Hortator, FMDj).
+- Home re-checks the unit after a backup or restore instead of saying "waiting for it to answer".
+
 ## 0.4.2
 - **Back up this unit** now covers GR!MM, JIANT and SLOOP (read-only; each object is read twice and checked against the unit's own checksum). The editors take a backup first for all three.
 - Warning before leaving a custom firmware: says what will be lost or look scrambled, offers **Back up first** when Conduit can read that firmware, and points to Restore factory voices.

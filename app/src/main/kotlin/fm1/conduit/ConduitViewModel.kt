@@ -296,7 +296,7 @@ class ConduitViewModel(app: Application) : AndroidViewModel(app) {
                     "Switching from ${id?.text} to $title goes through stock V15 first: two writes, about two minutes. If the second write fails, the unit stays on working stock firmware.")
                     else Preflight.check(id, pkg, chip)
                 val leaving = (p as? Probe.Running)?.identity?.takeIf { LeavingCustom.applies(it) }
-                val warn = listOfNotNull(LeavingCustom.problem(leaving, catalog?.entries ?: emptyList()))
+                val warn = listOfNotNull(LeavingCustom.problem(leaving, catalog?.entries ?: emptyList(), historyList.lastOrNull()?.entryId))
                 flow = Flow.Confirm(title, pkg, base + warn + extra + batteryProblems(), chip, meta, plan, leaving)
             } catch (e: CancellationException) { throw e
             } catch (e: Exception) { flow = Flow.Error(e.message ?: e.toString()) }

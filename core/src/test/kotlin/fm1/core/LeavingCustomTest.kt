@@ -29,4 +29,11 @@ class LeavingCustomTest {
         assertTrue(LeavingCustom.hasConduitBackup(Identity("FM-1_909")))
         assertFalse(LeavingCustom.hasConduitBackup(Identity("FM-1_910")))
     }
+
+    @Test fun aSharedIdentityIsNeverNamedAfterTheWrongFirmware() {
+        val shared = listOf(entry("FM-1_900", "Hortator").copy(id = "hortator"), entry("FM-1_900", "SLOOP").copy(id = "sloop"))
+        val generic = LeavingCustom.problem(Identity("FM-1_900"), shared)!!.message
+        assertTrue("a custom firmware (FM-1_900)" in generic && "Hortator" !in generic)
+        assertTrue("SLOOP" in LeavingCustom.problem(Identity("FM-1_900"), shared, installedEntryId = "sloop")!!.message)
+    }
 }

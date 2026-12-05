@@ -134,7 +134,8 @@ private data class DevState(val label: String, val title: String, val sub: Strin
 @Composable
 private fun HomeScreen(vm: ConduitViewModel, goBrowse: () -> Unit) {
     val devices by vm.transport.devices.collectAsState()
-    LaunchedEffect(devices.size) { vm.readDevice() }
+    // Re-check when the unit appears or disappears, and after any operation cleared the last result (it would otherwise say "waiting for it to answer").
+    LaunchedEffect(devices.size, vm.probe == null, vm.flow == null) { vm.readDevice() }
     val cs = MaterialTheme.colorScheme
     val p = vm.probe
     val fm = devices.map { it.second }.filter { it.looksLikeFm1() }
@@ -291,8 +292,8 @@ private fun BrowseScreen(vm: ConduitViewModel) {
     val kinds = all.map { it.kind }.filter { it.isNotEmpty() }.groupingBy { it }.eachCount().entries.sortedByDescending { it.value }.map { it.key }.take(10)
     val filtering = q.isNotBlank() || kind != null
     // Name matches first (exact, prefix, substring), then author, then description; the chosen sort order breaks ties.
-    // Punctuation and case are ignored, so "grimm" finds GR!MM and "x0x" finds X0X.
-    fun norm(t: String) = t.lowercase().filter { it.isLetterOrDigit() }
+    // Punctuation and case are ignored and "!" reads as "i", so "grimm" finds GR!MM and "x0x" finds X0X.
+    fun norm(t: String) = t.lowercase().replace('!', 'i').filter { it.isLetterOrDigit() }
     val nq = norm(q)
     fun rank(e: CatalogEntry) = when {
         nq.isEmpty() -> 0

@@ -13,13 +13,20 @@ object LeavingCustom {
     /** Conduit can read GR!MM, JIANT and SLOOP data off the unit; for the other firmwares the maker's editor is the only backup. */
     fun hasConduitBackup(current: Identity?): Boolean = Backups.supports(current?.text)
 
-    /** The name of the firmware the unit runs: the catalog entry whose product matches, else the raw identity. */
-    fun firmwareName(identity: String, entries: List<CatalogEntry>): String =
-        entries.firstOrNull { it.product == identity }?.name ?: identity
+    /**
+     * The name of the firmware the unit runs. Several firmwares can share one base identity (SLOOP, Hortator, FMDj all report FM-1_900),
+     * so a name is only used when it is unambiguous: exactly one catalog entry has this product, or the one Conduit installed last does.
+     */
+    fun firmwareName(identity: String, entries: List<CatalogEntry>, installedEntryId: String? = null): String {
+        val matches = entries.filter { it.product == identity }
+        matches.singleOrNull()?.let { return it.name }
+        matches.firstOrNull { it.id == installedEntryId }?.let { return it.name }
+        return if (matches.size > 1) "a custom firmware ($identity)" else identity
+    }
 
-    fun problem(current: Identity?, entries: List<CatalogEntry>): Problem? {
+    fun problem(current: Identity?, entries: List<CatalogEntry>, installedEntryId: String? = null): Problem? {
         if (current == null || !applies(current)) return null
-        val name = firmwareName(current.text, entries)
+        val name = firmwareName(current.text, entries, installedEntryId)
         val backup = if (hasConduitBackup(current)) "Use Back up first below to save a copy before you go."
             else "Use the Backup tab in the maker's own editor (Open the editor, on Home) to save your work first."
         return Problem(Severity.WARN, CODE,
