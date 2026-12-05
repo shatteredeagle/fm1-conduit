@@ -28,7 +28,7 @@ data class SwitchPlan(val stock: FirmwarePackage, val target: FirmwarePackage, v
 
 sealed interface Flow {
     data class Preparing(val title: String, val text: String, val frac: Float?) : Flow
-    data class Confirm(val title: String, val pkg: FirmwarePackage, val problems: List<Problem>, val chip: String, val meta: InstallMeta, val plan: SwitchPlan? = null) : Flow
+    data class Confirm(val title: String, val pkg: FirmwarePackage, val problems: List<Problem>, val chip: String, val meta: InstallMeta, val plan: SwitchPlan? = null, val leaving: Identity? = null) : Flow
     data class Running(val title: String, val phase: Phase, val text: String, val frac: Float?, val log: List<String>, val hop: Int = 1, val hops: Int = 1) : Flow
     data class Finished(val title: String, val result: UpdateResult, val log: List<String>, val pkg: FirmwarePackage, val chip: String, val meta: InstallMeta,
         /** Set when the stock hop did not finish: resuming reruns the whole switch. */ val plan: SwitchPlan? = null,
@@ -237,6 +237,18 @@ class ConduitViewModel(app: Application) : AndroidViewModel(app) {
     }
     private var resumeSwitchTarget: File? = null
 
+    /** Re-runs the last prepare (probe, checks, review screen); set by prepareWith. */
+    private var reviewAgain: (() -> Unit)? = null
+    var reviewPending by mutableStateOf(false); private set
+    /** "Back up first" on the review screen: take the read-only backup, then offer to return to the review. */
+    fun backupFirst() {
+        if (flow !is Flow.Confirm) return
+        reviewPending = true; flow = null; backupNow()
+    }
+    fun retryBackupFirst() { flow = null; backupNow() }
+    /** Back on the review step: prepare again (re-probes the unit and rebuilds the checks). */
+    fun backToReview() { val r = reviewAgain; reviewPending = false; flow = null; r?.invoke() }
+
     private fun prepare(title: String, url: String?, sha: String?, size: Long?, chip: String, file: File?, meta: InstallMeta) =
         prepareWith(title, chip, meta) { progress -> file ?: store.download(url!!, sha!!, size, progress) }
 
@@ -244,6 +256,7 @@ class ConduitViewModel(app: Application) : AndroidViewModel(app) {
         if (editor != null) { flow = Flow.Error("Close the editor first: it is using the FM-1's USB port."); return }
         job?.cancel()
         val gen = ++prepGen
+        reviewAgain = { prepareWith(title, chip, meta, get) }
         job = viewModelScope.launch {
             try {
                 flow = Flow.Preparing(title, "Downloading…", 0f)
@@ -272,7 +285,9 @@ class ConduitViewModel(app: Application) : AndroidViewModel(app) {
                 val base = if (plan != null) Preflight.check(Identity("FM-1_015"), pkg, chip) + Problem(Severity.INFO, "via-stock",
                     "Switching from ${id?.text} to $title goes through stock V15 first: two writes, about two minutes. If the second write fails, the unit stays on working stock firmware.")
                     else Preflight.check(id, pkg, chip)
-                flow = Flow.Confirm(title, pkg, base + extra + batteryProblems(), chip, meta, plan)
+                val leaving = (p as? Probe.Running)?.identity?.takeIf { LeavingCustom.applies(it) }
+                val warn = listOfNotNull(LeavingCustom.problem(leaving, catalog?.entries ?: emptyList()))
+                flow = Flow.Confirm(title, pkg, base + warn + extra + batteryProblems(), chip, meta, plan, leaving)
             } catch (e: CancellationException) { throw e
             } catch (e: Exception) { flow = Flow.Error(e.message ?: e.toString()) }
         }
@@ -366,7 +381,7 @@ class ConduitViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Cancel is only offered before the unit commits (while checking or staging). */
     fun cancel() { val r = flow as? Flow.Running; if (r != null && r.hop == 1 && r.phase in listOf(Phase.CHECKING, Phase.STAGING) && (r.frac ?: 0f) < 0.98f) job?.cancel() }
-    fun dismiss() { if (flow !is Flow.Running && flow !is Flow.Restoring && flow !is Flow.BackingUp) { flow = null; pendingEditor = null } }
+    fun dismiss() { if (flow !is Flow.Running && flow !is Flow.Restoring && flow !is Flow.BackingUp) { flow = null; pendingEditor = null; reviewPending = false } }
 
     // ---- the firmware makers' web editors, inside Conduit ----
     /** Editors for what is on the unit now: catalog entries with this product id and an editor page. */
