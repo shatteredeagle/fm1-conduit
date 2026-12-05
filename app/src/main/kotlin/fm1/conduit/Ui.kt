@@ -591,7 +591,7 @@ private fun SettingsScreen(vm: ConduitViewModel) {
                 vm.appUpdate?.let { f -> Button({ vm.installAppUpdate() }, Modifier.fillMaxWidth()) { Text("Install version ${f.version}") } }
                 if (vm.appUpdateMsg.isNotEmpty()) Text(vm.appUpdateMsg, style = MaterialTheme.typography.bodySmall)
                 vm.appUpdate?.notes?.takeIf { it.isNotBlank() }?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant) }
-                Text("The first time, Android may ask you to allow installs from this app, and Google Play Protect may ask to scan the update. Samsung's Auto Blocker, if on, blocks updates like this.",
+                Text("Updating here has up to three Android steps. First time only: allow installs from this app. Then tap Update on Android's screen. If Google Play Protect says \"Harmful app blocked\", tap More details, then Install anyway, and confirm with your fingerprint or PIN (the big Got it button cancels the update). Samsung's Auto Blocker, if on, blocks updates like this. Open GitHub is the fallback.",
                     style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant)
             }
         }

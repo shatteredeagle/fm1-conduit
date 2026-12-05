@@ -119,7 +119,7 @@ class ConduitViewModel(app: Application) : AndroidViewModel(app) {
                 val url = SelfUpdate.apkUrl(Links.FEED, f)
                 downloadVerified(url, f.sha256, f.size, File(ctx.cacheDir, "updates/conduit-${f.version.filter { c -> c.isLetterOrDigit() || c in ".-_" }.ifEmpty { "new" }}.apk"), maxBytes = MAX_APK_BYTES)
             } }
-            r.onSuccess { apk -> appUpdateMsg = withContext(Dispatchers.IO) { SelfUpdater.install(ctx, apk) } ?: "Confirm the update in the system screen." }
+            r.onSuccess { apk -> appUpdateMsg = withContext(Dispatchers.IO) { SelfUpdater.install(ctx, apk) } ?: "Confirm the update on Android's screen. If Google Play Protect says Harmful app blocked, tap More details, then Install anyway (Got it cancels the update)." }
              .onFailure { appUpdateMsg = "Update not installed: ${it.message}" }
         }
     }

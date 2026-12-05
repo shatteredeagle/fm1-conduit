@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+## 0.5.5
+- Updating from inside the app: the screen and the message now explain Google Play Protect's "Harmful app blocked" step. Install anyway is hidden under More details (the big Got it button cancels), and Android then asks for your fingerprint or PIN. Found by running the updater on a real phone: the update only stalled at that step.
+
 ## 0.5.4
 - Switching between custom firmwares: if you installed m-bootloader with Conduit, the review screen now says how to skip the stock V15 step (PLAY at power-on, MIDI mode, then install again: one write). Tested on a real FM-1: Mutable Dreams 2.4 to Felucca 1.8.4 in one write from MIDI mode, and m-bootloader stayed.
 
