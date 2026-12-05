@@ -39,6 +39,12 @@
       ]
     },
     {
+      "heading": "On the FM-1",
+      "paragraphs": [
+        "On the FM-1 (stock firmware): a voice isn't one oscillator feeding a filter. It uses six sine wave operators, chosen with the ALGORITHM encoder and the EDIT button. The filter is one of six effects, found with the FX button."
+      ]
+    },
+    {
       "heading": "Still being checked",
       "paragraphs": [
         "The order oscillator, filter, amplifier is the classic one. Not every synth uses this order or these parts.",

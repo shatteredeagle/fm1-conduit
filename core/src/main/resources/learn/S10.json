@@ -61,6 +61,13 @@
       ]
     },
     {
+      "heading": "On the FM-1",
+      "paragraphs": [
+        "On the FM-1 (stock firmware): USB-C is a class-compliant MIDI device, and Bluetooth LE MIDI works. The 3.5 mm MIDI IN needs an adapter that isn't included. There's no MIDI OUT jack.",
+        "It sends notes with velocity on the Note Channel, 1 to 16, set in GLO. It receives notes with velocity and pitch bend."
+      ]
+    },
+    {
       "heading": "Still being checked",
       "paragraphs": [
         "The raw status byte values (0x90 = Note On channel 1, 0x80 = Note Off, 0xB0 = CC) weren't verified, so they aren't stated here."

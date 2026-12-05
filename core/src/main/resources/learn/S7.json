@@ -52,6 +52,12 @@
       ]
     },
     {
+      "heading": "On the FM-1",
+      "paragraphs": [
+        "On the FM-1 (stock firmware): it has six operators, each a sine wave oscillator, and 32 algorithms. Turn the ALGORITHM encoder to choose one and see its diagram. Press EDIT for detail on each operator."
+      ]
+    },
+    {
       "heading": "Still being checked",
       "paragraphs": [
         "The bridge \"slow modulator = vibrato, audio-rate modulator = new tone\" is our own framing.",

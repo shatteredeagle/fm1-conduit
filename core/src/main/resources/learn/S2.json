@@ -36,6 +36,12 @@
       ]
     },
     {
+      "heading": "On the FM-1",
+      "paragraphs": [
+        "On the FM-1 (stock firmware): each of the six operators is a sine wave oscillator. Other wave shapes appear in the LFO instead. Press LFO to choose Triangle, Saw Down, Saw Up, Square, Sine or Sample & Hold."
+      ]
+    },
+    {
       "heading": "Still being checked",
       "paragraphs": [
         "We haven't checked which harmonics vanish at a given pulse width, such as 25%, so we make no claim about it.",
