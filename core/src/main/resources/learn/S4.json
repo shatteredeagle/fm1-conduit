@@ -3,49 +3,48 @@
   "title": "The envelope: ADSR",
   "minutes": 5,
   "track": "synth",
-  "goal": "Learn Attack, Decay, Sustain and Release, and that sustain is a level while the other three are times.",
+  "goal": "Learn Attack, Decay, Sustain and Release, and that sustain is a level.",
   "terms": [
     {
       "term": "Envelope",
-      "def": "how a sound's level changes over time from key press to silence."
+      "def": "how a sound's level changes from key press to silence."
     },
     {
       "term": "Attack",
-      "def": "the time the level takes to rise from silence to its peak after the key goes down."
+      "def": "the time to rise from silence to the peak."
     },
     {
       "term": "Decay",
-      "def": "the time the level takes to fall from the peak to the sustain level."
+      "def": "the time to fall from the peak to the sustain level."
     },
     {
       "term": "Sustain",
-      "def": "the LEVEL held while the key stays down. It is a level, not a time."
+      "def": "the LEVEL held while the key stays down. A level, not a time."
     },
     {
       "term": "Release",
-      "def": "the time the level takes to fade to silence once you let go of the key."
+      "def": "the time to fade to silence after you let go."
     }
   ],
   "sections": [
     {
       "heading": "",
       "paragraphs": [
-        "Attack, Decay and Release are times. Sustain is a level (a height, such as 0 to 100%).",
-        "What happens on one note:\n1. You press the key. The level climbs from silence to its peak. Attack is how long that takes.\n2. The level falls from the peak to the sustain level over the decay time.\n3. While you hold the key, the level stays at the sustain level, however long you hold it. Sustain has no length of its own; your finger sets it.\n4. When you let go, the level falls to silence over the release time.",
-        "If sustain is at maximum, the level never drops after the peak, so decay has nothing to do. If sustain is at zero, the sound dies away after the decay even while you hold the key. That gives a piano-like envelope."
+        "Attack, decay and release are times. Sustain is a level.",
+        "On one note:\n1. You press the key: the level rises to a peak over the attack time.\n2. It falls to the sustain level over the decay time.\n3. It stays there as long as you hold the key; sustain has no length of its own.\n4. You let go: it falls to silence over the release time.",
+        "With sustain at zero, the sound dies away even while you hold the key, like a piano."
       ]
     },
     {
       "heading": "",
       "paragraphs": [
-        "A pluck uses a short attack, a medium decay and minimal sustain. A pad (a slow, floating sound) uses a long attack and a long release. One example pad used about 500 ms attack, 5 s decay, 9 s release and maximum sustain. These numbers are one example, not a rule.",
-        "Envelopes most often shape volume but can also shape other things, such as filter cutoff."
+        "A pluck has a short attack and zero sustain. A pad (a slow, floating sound) has a long attack and a long release."
       ]
     },
     {
       "heading": "On the FM-1",
       "paragraphs": [
-        "On the FM-1 (stock firmware): press ENV, and Attack, Decay, Sustain and Release sit on Knobs 1 to 4, in that order. The bottom bar of the screen names each knob."
+        "On the FM-1 (stock firmware): press ENV. Attack, Decay, Sustain and Release sit on Knobs 1 to 4, in that order."
       ]
     },
     {
@@ -63,7 +62,7 @@
       "at": 0,
       "until": 3,
       "kind": "adsr",
-      "caption": "Time across, level up; a keyboard icon below shows the key",
+      "caption": "Time across, level up; keyboard below",
       "data": {
         "stage": "axes",
         "a": 0.1,
@@ -77,7 +76,7 @@
       "at": 3,
       "until": 6,
       "kind": "adsr",
-      "caption": "Key goes down; the line rises to a peak: Attack (time)",
+      "caption": "Key down: level rises to a peak (Attack)",
       "data": {
         "stage": "attack",
         "a": 0.1,
@@ -91,7 +90,7 @@
       "at": 6,
       "until": 9,
       "kind": "adsr",
-      "caption": "The line falls to a dashed line: Decay (time) to Sustain (level)",
+      "caption": "Falls to the dashed Sustain level (Decay)",
       "data": {
         "stage": "decay",
         "a": 0.1,
@@ -184,7 +183,7 @@
       "needs": "notes"
     }
   ],
-  "tryIt": "- Hold a key a long time, then tap it. Notice which sounds carry on and which die away.\n- If your synth has four envelope knobs, set a pluck: short attack, short or medium decay, sustain at zero. Then set a pad: long attack, high sustain, long release.",
+  "tryIt": "- Hold a key a long time, then tap it. Notice which sounds carry on and which die away.\n- On four envelope knobs, set a pluck (short attack, zero sustain), then a pad (long attack, high sustain, long release).",
   "check": {
     "q": "Which ADSR stage is a level, not a time?",
     "a": "Sustain."

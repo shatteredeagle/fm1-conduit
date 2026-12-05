@@ -3,11 +3,11 @@
   "title": "FM synthesis in plain words",
   "minutes": 6,
   "track": "synth",
-  "goal": "Learn how a modulator oscillator varies a carrier's frequency to make rich FM tones, and what ratio and modulation amount do.",
+  "goal": "Learn how a modulator varies a carrier's frequency to make FM tones.",
   "terms": [
     {
       "term": "Carrier",
-      "def": "the oscillator you mainly hear; its frequency is being varied."
+      "def": "the oscillator you mainly hear."
     },
     {
       "term": "Modulator",
@@ -19,42 +19,39 @@
     },
     {
       "term": "Ratio",
-      "def": "in this lesson, the modulator's frequency compared with the carrier's, written modulator:carrier (2:1 = modulator at twice the carrier's frequency)."
+      "def": "modulator frequency compared with carrier frequency, written modulator:carrier here (2:1 = twice)."
     },
     {
       "term": "Modulation index (depth)",
-      "def": "how far the modulator swings the carrier's frequency, relative to the modulator's frequency. Many instruments simply label it \"level\" or \"depth\"."
+      "def": "how far the modulator swings the carrier's frequency. Often labeled \"level\" or \"depth\"."
     },
     {
       "term": "Operator",
-      "def": "one oscillator plus its own envelope (and level); the building block of FM synths."
+      "def": "one oscillator plus its own envelope and level."
     },
     {
       "term": "Algorithm",
-      "def": "a fixed arrangement saying which operators modulate which."
+      "def": "a fixed arrangement of which operators modulate which."
     }
   ],
   "sections": [
     {
       "heading": "",
       "paragraphs": [
-        "In FM, a second oscillator (the modulator) pushes the frequency of a sine wave (the carrier) up and down. A given instrument can combine FM with other methods.",
-        "When the modulator is slow, you hear vibrato. When it runs at audio speed, you hear a new, richer tone instead of a wobble. New frequencies (sidebands) appear above and below the carrier, spaced by the modulator's frequency.",
-        "The result is harmonic when the modulator's frequency is a whole-number multiple of the carrier's (1:1, 2:1, 3:1...). That's a normal-sounding pitched tone, with its pitch at the carrier frequency. Other ratios, such as 1.4:1, often give inharmonic (\"enharmonic\") sounds, which can be clangy or bell-like.",
-        "Take two simple cases, written modulator:carrier. A 1:1 ratio gives all harmonics, like a softened sawtooth. A 2:1 ratio gives only odd harmonics, like a softened square."
+        "In FM, one oscillator (the modulator) pushes another's frequency (the carrier) up and down. Slowly, that's vibrato. At audio speed, new frequencies (sidebands) appear and the tone gets richer.",
+        "The tone is harmonic when the ratio is a whole number (1:1, 2:1, 3:1). Other ratios, such as 1.4:1, often sound inharmonic: clangy or bell-like."
       ]
     },
     {
       "heading": "",
       "paragraphs": [
-        "Turn the modulation index up and more sidebands appear, so the tone gets brighter and more complex. Turn it down and the tone returns toward a plain sine. A filter removes harmonics; FM adds them.",
-        "An FM instrument has several operators, each an oscillator with its own envelope. The algorithm decides which operators modulate which, and which are heard directly (the carriers)."
+        "Turn the modulation index up and the tone gets brighter; turn it down and it returns toward a sine. A filter removes harmonics; FM adds them."
       ]
     },
     {
       "heading": "On the FM-1",
       "paragraphs": [
-        "On the FM-1 (stock firmware): it has six operators, each a sine wave oscillator, and 32 algorithms. Turn the ALGORITHM encoder to choose one and see its diagram, then press EDIT for detail on each operator."
+        "On the FM-1 (stock firmware): six sine wave operators and 32 algorithms. Turn the ALGORITHM encoder to choose one, then press EDIT for each operator."
       ]
     },
     {
@@ -84,7 +81,7 @@
       "at": 5,
       "until": 11,
       "kind": "lfo",
-      "caption": "A slow 1 Hz modulator makes the carrier wave bunch and stretch: vibrato",
+      "caption": "A slow 1 Hz modulator: vibrato",
       "data": {
         "target": "pitch",
         "rate": 1.0,
@@ -157,7 +154,7 @@
       "needs": "notes"
     }
   ],
-  "tryIt": "- If your instrument has FM, find the modulator level and turn it up slowly from zero on a held note. Listen for the brightening.\n- Change the ratio between whole numbers and in-between values. Whole numbers sound like normal notes.",
+  "tryIt": "- Turn the modulator level up slowly from zero on a held note. Listen for the brightening.\n- Change the ratio between whole numbers and in-between values. Whole numbers sound like normal notes.",
   "check": {
     "q": "What does turning up the modulation amount do to the sound?",
     "a": "It adds more harmonics (sidebands), making it brighter and more complex."

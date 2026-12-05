@@ -3,15 +3,15 @@
   "title": "The oscillator and a voice",
   "minutes": 4,
   "track": "synth",
-  "goal": "Follow the classic subtractive path: a key sets an oscillator's pitch, a filter shapes the colour, and an envelope-driven amplifier shapes the volume over time.",
+  "goal": "Learn the classic path: oscillator, filter, amplifier.",
   "terms": [
     {
       "term": "Oscillator",
-      "def": "generates a repeating waveform; it's the raw sound source."
+      "def": "makes a repeating waveform; the raw sound source."
     },
     {
       "term": "Filter",
-      "def": "removes (or reduces) some frequencies from a sound."
+      "def": "removes some frequencies from a sound."
     },
     {
       "term": "Amplifier",
@@ -19,29 +19,29 @@
     },
     {
       "term": "Envelope",
-      "def": "how something (usually loudness) changes over time after a key is pressed."
+      "def": "how loudness (usually) changes over time after a key press."
     },
     {
       "term": "Voice",
-      "def": "one complete signal path (oscillator, filter, amplifier) playing one note."
+      "def": "one signal path (oscillator, filter, amplifier) playing one note."
     },
     {
       "term": "Subtractive synthesis",
-      "def": "starting with a harmonically rich tone and cutting parts away with a filter."
+      "def": "starting with a rich tone and cutting parts away with a filter."
     }
   ],
   "sections": [
     {
       "heading": "",
       "paragraphs": [
-        "Think of one note as a short assembly line.\n1. Oscillator: makes the raw tone, such as a sawtooth. The key you press sets its frequency, which is the pitch.\n2. Filter: cuts away frequencies you don't want, which changes the brightness (next lessons).\n3. Amplifier: sets the volume. An envelope generator drives it, so the volume rises and falls over time the way a real instrument's does.",
-        "Because the filter removes (\"subtracts\") parts of a rich tone, this design is called subtractive synthesis. Most synthesizers follow a broadly similar design, but others, such as FM (covered later), build sound differently."
+        "A note passes through three parts:\n1. Oscillator: makes the raw tone. The key sets its pitch.\n2. Filter: cuts frequencies to change the brightness.\n3. Amplifier: sets the volume, driven by an envelope.",
+        "A filter that subtracts from a rich tone is subtractive synthesis. FM builds sound differently."
       ]
     },
     {
       "heading": "On the FM-1",
       "paragraphs": [
-        "On the FM-1 (stock firmware): a voice has six sine wave operators, not one oscillator feeding a filter. The ALGORITHM encoder sets how they connect, and EDIT shapes each one. The filter is one of six effects, which you find with the FX button."
+        "On the FM-1 (stock firmware): a voice has six sine wave operators, not an oscillator and a filter. The ALGORITHM encoder sets how they connect, and EDIT shapes each one. The filter is one of six effects (FX button)."
       ]
     },
     {
@@ -57,7 +57,7 @@
       "at": 0,
       "until": 4,
       "kind": "keyboard",
-      "caption": "A key lights up; a pitch arrow goes to the oscillator",
+      "caption": "A key sets the oscillator's pitch",
       "data": {
         "from": 48,
         "to": 72,
@@ -93,7 +93,7 @@
       "at": 14,
       "until": 20,
       "kind": "adsr",
-      "caption": "Amplifier: an envelope curve drives volume; the wave grows, then shrinks",
+      "caption": "Amplifier: an envelope makes volume grow, then shrink",
       "data": {
         "a": 0.1,
         "d": 0.2,
@@ -152,7 +152,7 @@
       "needs": "notes"
     }
   ],
-  "tryIt": "- Play three different keys. Only the pitch changes.\n- If your synth has a waveform choice, a filter cutoff and envelope knobs, name where each sits in the chain.",
+  "tryIt": "- Play three different keys. Only the pitch changes.\n- On a synth, name where the waveform choice, filter cutoff and envelope knobs sit in the chain.",
   "check": {
     "q": "In the classic chain, which part decides the pitch you hear and which part decides how the volume changes over time?",
     "a": "The oscillator (driven by the key) sets pitch; the amplifier, controlled by the envelope, sets the volume over time."

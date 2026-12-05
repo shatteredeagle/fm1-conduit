@@ -3,11 +3,11 @@
   "title": "Effects: delay and reverb",
   "minutes": 4,
   "track": "synth",
-  "goal": "Learn what delay (repeats, time, feedback), reverb (a simulated space, size) and the dry/wet mix do.",
+  "goal": "Learn what delay, reverb and the dry/wet mix do.",
   "terms": [
     {
       "term": "Effect",
-      "def": "a processor applied to the sound after the synth voice."
+      "def": "a processor applied after the synth voice."
     },
     {
       "term": "Dry",
@@ -23,7 +23,7 @@
     },
     {
       "term": "Delay",
-      "def": "an effect that plays the sound again after a short wait."
+      "def": "plays the sound again after a short wait."
     },
     {
       "term": "Delay time",
@@ -31,39 +31,38 @@
     },
     {
       "term": "Feedback",
-      "def": "how much of the delayed sound is fed back into the delay, producing more repeats."
+      "def": "how much delayed sound is fed back in, making more repeats."
     },
     {
       "term": "Reverb (reverberation)",
-      "def": "the wash of many tiny echoes you hear in a room."
+      "def": "the wash of tiny echoes you hear in a room."
     },
     {
       "term": "Size / decay",
-      "def": "how large the space seems and how long the reverb takes to die away."
+      "def": "how large the space seems and how long the tail lasts."
     }
   ],
   "sections": [
     {
       "heading": "",
       "paragraphs": [
-        "Delay copies the sound and plays it again later, as an echo. The delay time sets the gap between repeats. A very short time, up to about 50 ms, thickens the sound. Longer times give separate echoes.",
-        "Feedback sets how many repeats you get. Very high feedback can build up into squealing, so turn it down.",
-        "Reverb imitates a space by faking the thousands of tiny echoes a real room makes as sound bounces off its surfaces.",
-        "Room size and decay time together decide how long the tail lasts, and in general a bigger space gives a longer tail.",
-        "A mix of 0% wet is all dry, and 100% is all effect. You usually set the mix somewhere in between."
+        "Delay plays the sound again later, like an echo. Under about 50 ms it thickens the sound; longer gives separate echoes.",
+        "Feedback sets how many repeats you get. Very high feedback can squeal.",
+        "Reverb fakes the many tiny echoes of a room. A bigger space generally gives a longer tail.",
+        "Mix runs from 0% wet (all dry) to 100% wet (all effect)."
       ]
     },
     {
       "heading": "On the FM-1",
       "paragraphs": [
-        "On the FM-1 (stock firmware): press FX to see a chain of six effects: Filter, Reverb, Delay, Distortion, Chorus and Phaser. Reverb has Room, Hall and Plate types, and effect settings save with the preset."
+        "On the FM-1 (stock firmware): press FX to see six effects: Filter, Reverb, Delay, Distortion, Chorus and Phaser. Reverb has Room, Hall and Plate types. Effect settings save with the preset."
       ]
     },
     {
       "heading": "Still being checked",
       "paragraphs": [
         "The room-size knob has only one source. Other sources support only that spaces differ in decay time.",
-        "Terms vary by maker. Reverb \"size\" may be called room size, decay, time, or type. Delay \"time\" may be tempo-synced (note values) rather than in ms."
+        "Terms vary by maker. Reverb \"size\" may be called decay or type, and delay \"time\" may be tempo-synced."
       ]
     }
   ],
@@ -81,7 +80,7 @@
       "at": 4,
       "until": 10,
       "kind": "text",
-      "caption": "Delay on: copies at equal gaps, each smaller than the last",
+      "caption": "Delay: evenly spaced copies, each smaller",
       "data": {
         "diagram": "delay copies"
       }
@@ -99,7 +98,7 @@
       "at": 14,
       "until": 22,
       "kind": "text",
-      "caption": "Room bounces make a fading tail: smaller room shorter, larger longer",
+      "caption": "Reverb tail: smaller room shorter, larger longer",
       "data": {
         "diagram": "reverb room"
       }
@@ -108,7 +107,7 @@
       "at": 22,
       "until": 28,
       "kind": "text",
-      "caption": "Mix slider: left dry, right wet; blip and tail trade prominence",
+      "caption": "Mix slider: left dry, right wet",
       "data": {
         "diagram": "mix"
       }
@@ -140,7 +139,7 @@
       "needs": "notes"
     }
   ],
-  "tryIt": "- Play a very short note and listen to what follows with effects off, then delay on, then reverb on.\n- Turn the mix from none to full and notice when the original disappears.",
+  "tryIt": "- Play a very short note with effects off, then delay on, then reverb on.\n- Turn the mix from none to full and notice when the original disappears.",
   "check": {
     "q": "What does a higher feedback setting on a delay do?",
     "a": "It produces more repeats."
