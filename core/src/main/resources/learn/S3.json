@@ -3,7 +3,7 @@
   "title": "The oscillator and a voice",
   "minutes": 4,
   "track": "synth",
-  "goal": "Follow the classic subtractive path: key to oscillator pitch, filter for colour, envelope-driven amplifier for volume.",
+  "goal": "Follow the classic subtractive path: a key sets an oscillator's pitch, a filter shapes the colour, and an envelope-driven amplifier shapes the volume over time.",
   "terms": [
     {
       "term": "Oscillator",

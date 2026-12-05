@@ -47,7 +47,7 @@
     {
       "heading": "",
       "paragraphs": [
-        "Turn the modulation index up and more sidebands appear, so the tone gets brighter and more complex. Turn it down and it returns toward a plain sine. A filter removes harmonics; FM adds them.",
+        "Turn the modulation index up and more sidebands appear, so the tone gets brighter and more complex. Turn it down and the tone returns toward a plain sine. A filter removes harmonics; FM adds them.",
         "An FM instrument has several operators, each an oscillator with its own envelope. The algorithm decides which operators modulate which, and which are heard directly (the carriers)."
       ]
     },
