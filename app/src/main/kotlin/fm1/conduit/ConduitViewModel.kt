@@ -63,6 +63,10 @@ class ConduitViewModel(app: Application) : AndroidViewModel(app) {
     /** The firmware's own web editor, open full-screen. While it is open nothing else may use the unit's MIDI port. */
     var editor by mutableStateOf<CatalogEntry?>(null); private set
     var pendingEditor by mutableStateOf<CatalogEntry?>(null)
+    /** A Learn demo is playing and holds the unit's MIDI input port. Port users (reading the unit, backup, editor, install) wait until it ends. */
+    var lessonPlaying by mutableStateOf(false); private set
+    private var readWanted = false
+    fun holdPortForLesson(on: Boolean) { lessonPlaying = on; if (!on && readWanted) { readWanted = false; readDevice() } }
     var lastReport by mutableStateOf(""); private set
     var flow by mutableStateOf<Flow?>(null); private set
     var selected by mutableStateOf<CatalogEntry?>(null)
@@ -154,6 +158,7 @@ class ConduitViewModel(app: Application) : AndroidViewModel(app) {
 
     // ---- device ----
     fun readDevice() {
+        if (lessonPlaying) { readWanted = true; return }   // a lesson demo holds the port; read when it ends
         if (probing || flow is Flow.Running || flow is Flow.BackupRestoring || editor != null) return   // never open a second link to the unit during a write or an editor session
         probing = true
         viewModelScope.launch {
@@ -258,6 +263,7 @@ class ConduitViewModel(app: Application) : AndroidViewModel(app) {
 
     private fun prepareWith(title: String, chip: String, meta: InstallMeta, get: (progress: (Long, Long?) -> Unit) -> File) {
         if (editor != null) { flow = Flow.Error("Close the editor first: it is using the FM-1's USB port."); return }
+        if (lessonPlaying) { flow = Flow.Error("A lesson demo is playing on the FM-1. Stop it first."); return }
         job?.cancel()
         val gen = ++prepGen
         reviewAgain = { prepareWith(title, chip, meta, get) }
@@ -406,14 +412,14 @@ class ConduitViewModel(app: Application) : AndroidViewModel(app) {
         openEditorSafely(e)
     }
     fun openEditorSafely(e: CatalogEntry) {
-        if (editor != null || flow != null) return
+        if (editor != null || flow != null || lessonPlaying) return
         val host = EditorSites.host(e.editor) ?: return
         if (!EditorSites.isVetted(e.editor) && host !in confirmedHosts()) { editorConfirm = e; return }
         val fam = Backups.family(e.product)
         val fresh = backups.any { (f, b) -> b?.family == fam && System.currentTimeMillis() - f.lastModified() < 30 * 60_000 }
         if (fam != null && !fresh) { pendingEditor = e; backupNow() } else openEditor(e)
     }
-    fun openEditor(e: CatalogEntry) { if (flow == null) { pendingEditor = null; editor = e } }
+    fun openEditor(e: CatalogEntry) { if (flow == null && !lessonPlaying) { pendingEditor = null; editor = e } }
     fun closeEditor() { editor = null; readDevice() }
 
     // ---- backups of the unit's own data (read-only on the unit) ----
@@ -426,7 +432,7 @@ class ConduitViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch(Dispatchers.IO) { runCatching { ctx.contentResolver.openOutputStream(uri)!!.use { o -> f.inputStream().use { it.copyTo(o) } } } }
     }
     fun backupNow() {
-        if (flow != null || editor != null) return
+        if (flow != null || editor != null || lessonPlaying) return
         flow = Flow.BackingUp(0f, "Starting")
         val wl = (ctx.getSystemService(Context.POWER_SERVICE) as PowerManager).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "conduit:backup")
         job = AppScope.scope.launch {
@@ -454,6 +460,7 @@ class ConduitViewModel(app: Application) : AndroidViewModel(app) {
 
     // ---- restore the stock factory voices ----
     fun startRestore() {
+        if (lessonPlaying) { flow = Flow.Error("A lesson demo is playing on the FM-1. Stop it first."); return }
         if (editor != null) { flow = Flow.Error("Close the editor first: it is using the FM-1's USB port."); return }
         flow = Flow.RestoreConfirm(listOf(Problem(Severity.INFO, "restore",
             "This rewrites the unit's four voice banks (128 voices) with M-VAVE's factory voices, about 15 seconds. Voices you saved or edited in banks A to D are replaced. Firmware and settings are not touched.")) + batteryProblems())
@@ -483,6 +490,7 @@ class ConduitViewModel(app: Application) : AndroidViewModel(app) {
     // ---- restore a GR!MM backup to the unit (screens in RestoreBackupScreens.kt) ----
     /** Review step for restoring [file]. [allowUndo] is false when the source is itself a safety copy, so there is never an Undo chain. */
     fun startBackupRestore(file: File, allowUndo: Boolean = true) {
+        if (lessonPlaying) { flow = Flow.Error("A lesson demo is playing on the FM-1. Stop it first."); return }
         if (editor != null) { flow = Flow.Error("Close the editor first: it is using the FM-1's USB port."); return }
         if (flow != null) return
         val b = runCatching { BackupFile.fromJson(file.readText()) }.getOrNull()
