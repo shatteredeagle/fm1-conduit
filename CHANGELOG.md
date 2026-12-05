@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.1
 - The app update feed is built in: no field to fill in. Settings has **Check for updates** and **Open GitHub** buttons, and the daily alert now also tells you when a new Conduit version is out.
 
 ## 0.4.0
