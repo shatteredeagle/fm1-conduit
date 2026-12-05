@@ -793,7 +793,7 @@ private fun ColumnScope.FinishedPane(vm: ConduitViewModel, f: Flow.Finished) {
     val (title, body) = if (f.onStock && r is UpdateResult.Failed) "Stopped on stock V15" to
         "Stock V15 is installed and the FM-1 works. ${f.title} was not installed: ${r.message}" else when (r) {
         is UpdateResult.Success -> (if (r.verified) "All done" else "Finished") to
-            (if (f.meta.installerOnly) "The FM-1 restarted and reports ${r.identity}. To check the bootloader, switch the FM-1 off, then hold REC while switching it on: it should show download mode. Switch it off and on again to leave."
+            (if (f.meta.installerOnly) "The FM-1 restarted and reports ${r.identity}. To check the bootloader, switch the FM-1 off and hold PLAY while switching it on: its recovery menu should show on the screen. (REC gives download mode instead, with a blank screen: the unit then shows up on a computer as a USB disk.) Switch it off and on again to leave."
              else if (r.verified) "The FM-1 now reports ${r.identity}." else "The install finished, but the unit reports ${r.identity ?: "nothing"} instead of ${f.pkg.product}. It may use a different identity scheme; check the FM-1.")
         is UpdateResult.DryRunOk -> "Finished" to "Unexpected result: ${r.identity}"
         is UpdateResult.Refused -> "Not installed" to r.problems.filter { it.severity != Severity.INFO }.joinToString("\n") { it.message }
