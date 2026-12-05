@@ -3,61 +3,60 @@
   "title": "What is a sequence",
   "minutes": 7,
   "track": "fundamentals",
-  "goal": "Learn what \"sequence\" means in this app (music theory uses the word differently) and how a step sequencer plays a row of on and off steps.",
+  "goal": "Learn what a sequence is and how a step sequencer plays a row of on and off steps.",
   "terms": [
     {
       "term": "Sequence (this app's meaning)",
-      "def": "a series of notes or sounds arranged in time and played back in order. Example: C, D, E played one after another is a three-note sequence."
+      "def": "notes or sounds in order in time. Example: C, D, E one after another."
     },
     {
       "term": "Step sequencer",
-      "def": "a device or app feature that plays a sequence from a row of equal-length steps. Each step is switched on (plays a sound) or off (silent). Example: the row of 16 buttons on a drum machine."
+      "def": "plays a sequence from a row of equal steps, each on (sound) or off (silent). Example: the 16 buttons on a drum machine."
     },
     {
       "term": "Step",
-      "def": "one slot in a step sequencer, usually one sixteenth note. Example: step 1 is the first slot of the measure."
+      "def": "one slot in the row, usually a sixteenth note. Example: step 1 is the first slot."
     },
     {
       "term": "Pattern",
-      "def": "the on/off settings of all the steps, played through once and then repeated (looped). Example: kick drum on steps 1, 5, 9 and 13."
+      "def": "the on/off settings of all the steps, played then repeated. Example: kick on steps 1, 5, 9 and 13."
     },
     {
       "term": "Loop",
-      "def": "playing the same pattern again from the start when it ends."
+      "def": "playing the pattern again from the start when it ends."
     },
     {
       "term": "Melodic sequence (a different meaning)",
-      "def": "in music theory, repeating a short melodic idea again at a higher or lower pitch. Example: C-D-E, then D-E-F, then E-F-G."
+      "def": "a short melodic idea repeated higher or lower. Example: C-D-E, then D-E-F."
     }
   ],
   "sections": [
     {
       "heading": "",
       "paragraphs": [
-        "In music theory, a \"melodic sequence\" repeats a short idea at a higher or lower pitch, such as C-D-E, then D-E-F. This lesson uses \"sequence\" differently, as meanings (a) and (b) below.",
-        "Meaning (a): in this app, and in music technology generally, a sequence is a series of notes in time. Play C, then D, then E, and you have a sequence of three notes. A note has a pitch and a duration (F1), so a sequence is notes plus where they start in time.",
-        "Meaning (b): a step sequencer is a tool that makes such a sequence easy to build. Instead of playing notes yourself, you set up a row of equal-length steps. Each step is on (it plays its sound when the playhead reaches it) or off (silent)."
+        "Play C, then D, then E and you've made a sequence. A step sequencer makes one easy to build: you set a row of equal steps on or off, and a playhead plays through them.",
+        "Don't confuse it with a melodic sequence, a different idea in music theory."
       ]
     },
     {
       "heading": "",
       "paragraphs": [
-        "On most drum machines the row has 16 steps. One step is one sixteenth note (F5), and 16 of them fill exactly one measure of 4/4 (F4). Steps 1, 5, 9 and 13 land on the four beats, because beats are 4 steps apart. After step 16 the sequencer jumps back to step 1 and plays the pattern again.",
-        "Switch steps 1, 5, 9 and 13 on for a kick drum. You get a kick on every beat: the classic \"four on the floor\". Add a snare on steps 5 and 13 (beats 2 and 4) for a basic drum beat. Each row of steps is one sound, and its on/off dots make the pattern.",
-        "A step sequencer can play any note, not only drums: for a melody, each step also holds a pitch. Some machines offer other step counts, such as 8, 32 or 64; 16 is the usual default, not a rule."
+        "Most drum machines have 16 steps. Each is a sixteenth note (F5), so 16 fill one 4/4 measure (F4), with the beats on steps 1, 5, 9 and 13. After step 16 it loops to step 1.",
+        "Turn on steps 1, 5, 9 and 13 for a kick on every beat: \"four on the floor\". Add a snare on steps 5 and 13 (beats 2 and 4) for a basic beat. Each row is one sound.",
+        "For a melody, each step also holds a pitch."
       ]
     },
     {
       "heading": "On the FM-1",
       "paragraphs": [
-        "On the FM-1 (stock firmware), the sequencer has 16 steps and stores 16 patterns. Press SEQ, then REC to record notes, and use PLAY/STOP to start and stop playback."
+        "On the FM-1 (stock firmware), the sequencer has 16 steps and stores 16 patterns. Press SEQ, then REC to record notes; PLAY/STOP starts and stops playback."
       ]
     },
     {
       "heading": "Still being checked",
       "paragraphs": [
         "Looping back after the last step is standard behaviour, but only one source says so outright. Manuals only imply it.",
-        "Step n starts (n-1) x 0.25 beats into the measure. That is plain arithmetic, since each step is 1/16 of a 4/4 measure.",
+        "Step n starts (n-1) x 0.25 beats into the measure. That is plain arithmetic.",
         "Only one source gives the name \"four on the floor\"."
       ]
     }
@@ -67,7 +66,7 @@
       "at": 0,
       "until": 4,
       "kind": "keyboard",
-      "caption": "Notes in time: C4, D4, E4, one per second (60 BPM)",
+      "caption": "Notes in time: C4, D4, E4, 60 BPM",
       "data": {
         "from": 60,
         "to": 72,
@@ -98,7 +97,7 @@
       "at": 8,
       "until": 12,
       "kind": "beats",
-      "caption": "16 steps make one 4/4 measure; beats fall on steps 1, 5, 9, 13",
+      "caption": "16 steps, one measure; beats on 1, 5, 9, 13",
       "data": {
         "signature": [
           4,
@@ -114,7 +113,7 @@
       "at": 12,
       "until": 16,
       "kind": "beats",
-      "caption": "Playhead at 120 BPM, 0.125 s a step; steps on or off",
+      "caption": "Playhead at 120 BPM, 0.125 s a step",
       "data": {
         "bpm": 120,
         "signature": [
@@ -130,7 +129,7 @@
       "at": 16,
       "until": 20,
       "kind": "beats",
-      "caption": "Steps 1, 5, 9, 13 turn on, 0.5 s apart: kick",
+      "caption": "Steps 1, 5, 9, 13 turn on: kick",
       "data": {
         "bpm": 120,
         "signature": [
@@ -159,7 +158,7 @@
       "at": 20,
       "until": 26,
       "kind": "beats",
-      "caption": "Loop from step 16 back to 1: twice, 2 s each",
+      "caption": "Loop from step 16 to 1: twice, 2 s each",
       "data": {
         "bpm": 120,
         "signature": [
@@ -591,7 +590,7 @@
       "needs": "notes"
     }
   ],
-  "tryIt": "In a 16-step sequencer, switch on steps 1, 5, 9 and 13 and press play to hear one hit per beat. Put steps 3, 7, 11 and 15 on another sound to hear hits halfway between the beats. Or play C, D, E on a keyboard, one note per beat to a click: that's a three-note sequence.",
+  "tryIt": "Switch on steps 1, 5, 9 and 13 and press play: one hit per beat. Put steps 3, 7, 11 and 15 on another sound to hear hits between the beats.",
   "check": {
     "q": "In a 16-step sequencer playing in 4/4, how long is one step, and which steps fall on the four beats?",
     "a": "One step is a sixteenth note (a quarter of a beat). Steps 1, 5, 9 and 13 fall on the beats."
