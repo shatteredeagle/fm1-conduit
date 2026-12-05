@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.5.3
 - Conduit recognises a unit in m-bootloader's MIDI mode (the one that opens by itself when the firmware cannot start). Home shows "m-bootloader 3.1" instead of "an install was interrupted", the advice says what to do, and installing any firmware from there keeps m-bootloader. Only a device named exactly "FM-1 Update" is ever asked the extra question. Tested on a real FM-1 with m-bootloader 3.1.
 
 ## 0.5.2
