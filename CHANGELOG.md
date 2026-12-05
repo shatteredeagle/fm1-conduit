@@ -4,7 +4,7 @@
 - **Back up this unit** now covers GR!MM, JIANT and SLOOP (read-only; each object is read twice and checked against the unit's own checksum). The editors take a backup first for all three.
 - Warning before leaving a custom firmware: says what will be lost or look scrambled, offers **Back up first** when Conduit can read that firmware, and points to Restore factory voices.
 - Editors from sites Conduit has not vetted (everything except GR!MM, SLOOP and JIANT FM) ask for your confirmation once per site before they can touch the unit.
-- Web editors can no longer send the firmware-update trigger or the base erase/write messages to the unit.
+- **Editor security hardening.** An editor page can now only send ordinary playing messages and its own firmware's editor protocol to the unit (a strict filter that cannot be bypassed by splitting messages); the firmware-update trigger and the base erase/write/update messages are blocked in both directions, and if the unit ever asks for update data while an editor is open the editor is closed. Only the editor's own page can use the MIDI bridge (not other frames or third-party scripts). Closing, rotating or crashing no longer leaves the MIDI port held or notes stuck, and file saving is size-limited.
 
 ## 0.4.1
 - The app update feed is built in: no field to fill in. Settings has **Check for updates** and **Open GitHub** buttons, and the daily alert now also tells you when a new Conduit version is out.
