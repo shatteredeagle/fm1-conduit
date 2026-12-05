@@ -31,14 +31,14 @@
       "heading": "",
       "paragraphs": [
         "On a monophonic synth, pressing a second key replaces or changes the first note. This suits bass lines and leads.",
-        "A polyphonic synth gives each note its own voice, so you can play chords. \"6 voices\" means up to six notes can sound at once.",
-        "A patch that layers several oscillators on one note can use up voices faster, so the real number can be lower than it seems. Whether that happens depends on the instrument."
+        "A polyphonic synth gives each note its own voice, so you can play chords. \"6 voices\" means up to six notes at once.",
+        "Layering several oscillators on one note can use up voices faster, so the real number can be lower than it seems. Whether that happens depends on the instrument."
       ]
     },
     {
       "heading": "",
       "paragraphs": [
-        "A seventh key on a 6-voice synth finds all six voices busy, so the synth must choose. One common approach, voice stealing, cuts off the earliest-played note that is still sounding and gives that voice to the new note. Many designs prefer to steal a note that is already fading out after its key was released.",
+        "A seventh key on a 6-voice synth finds all six voices busy, so the synth must choose. One common approach, voice stealing, cuts off the earliest-played note that is still sounding. The new note gets that voice. Many designs prefer to steal a note that is already fading out after its key was released.",
         "Other priorities exist, so what you hear varies by instrument. Some synths ignore new notes while all voices are busy, and some drop the highest or lowest note instead.",
         "A voice isn't free until its note finishes its release (fade-out), which can be well after you let go of the key. So fast playing with long releases can run out of voices sooner than expected."
       ]
@@ -46,7 +46,7 @@
     {
       "heading": "On the FM-1",
       "paragraphs": [
-        "On the FM-1 (stock firmware): POLY mode plays up to 12 notes at once. MONO mode plays one note at a time."
+        "On the FM-1 (stock firmware): POLY mode plays up to 12 notes at once, and MONO mode plays one note at a time."
       ]
     },
     {
