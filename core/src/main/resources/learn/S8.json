@@ -46,9 +46,9 @@
     {
       "heading": "",
       "paragraphs": [
-        "**Delay** copies the sound and plays it again later: an echo. Delay time sets the gap between repeats: very short (up to about 50 ms) thickens the sound; longer times give separate echoes. Feedback sets how many repeats you get; the higher it is, the more echoes. At very high settings it can build up into squealing, so turn it down.",
-        "**Reverb** imitates a space. In a real room, sound reflects off surfaces into thousands of tiny echoes that merge into a \"wash of sound\" called reverberation. A reverb effect fakes this. Room size and decay time work together to decide how long the tail lasts; in general a bigger space gives a longer tail. Pre-delay is a small gap between the dry sound and the start of the reverb.",
-        "**Dry/wet**: the mix control balances original (dry) and processed (wet) sound. Mix 0% wet is all dry; 100% is all effect. On a synth you usually set the mix somewhere in between; (one source suggests below about 30% on insert effects, as a rule of thumb for mixing)."
+        "Delay copies the sound and plays it again later: an echo. Delay time sets the gap between repeats: very short (up to about 50 ms) thickens the sound; longer times give separate echoes. Feedback sets how many repeats you get; the higher it is, the more echoes. At very high settings it can build up into squealing, so turn it down.",
+        "Reverb imitates a space. In a real room, sound reflects off surfaces into thousands of tiny echoes that merge into a \"wash of sound\" called reverberation. A reverb effect fakes this. Room size and decay time work together to decide how long the tail lasts; in general a bigger space gives a longer tail. Pre-delay is a small gap between the dry sound and the start of the reverb.",
+        "Dry/wet: the mix control balances original (dry) and processed (wet) sound. Mix 0% wet is all dry; 100% is all effect. On a synth you usually set the mix somewhere in between; (one source suggests below about 30% on insert effects, as a rule of thumb for mixing)."
       ]
     },
     {

@@ -34,7 +34,7 @@
     {
       "heading": "",
       "paragraphs": [
-        "Think of one note as a short assembly line.\n1. **Oscillator**: creates the raw tone, such as a sawtooth. The key you press decides its frequency (its pitch). One source describes needing \"some method ... to control their pitch from a keyboard\".\n2. **Filter**: cuts away frequencies you do not want, which changes the brightness (next lessons).\n3. **Amplifier**: sets the volume. An **envelope generator** drives the amplifier so the volume rises and falls over time the way a real instrument's does.",
+        "Think of one note as a short assembly line.\n1. Oscillator: creates the raw tone, such as a sawtooth. The key you press decides its frequency (its pitch). One source describes needing \"some method ... to control their pitch from a keyboard\".\n2. Filter: cuts away frequencies you do not want, which changes the brightness (next lessons).\n3. Amplifier: sets the volume. An envelope generator drives the amplifier so the volume rises and falls over time the way a real instrument's does.",
         "Because the filter removes (\"subtracts\") from a rich tone, this design is called subtractive synthesis. Most synthesizers follow a broadly similar architecture. Other designs (such as FM, covered later) build sound differently; this lesson describes the classic one."
       ]
     },

@@ -35,16 +35,16 @@
       "heading": "",
       "paragraphs": [
         "Convention used in this lesson: \"cutoff\" for the frequency control and \"resonance\" for the emphasis control. SOS notes that \"whether the control is labelled Emphasis, Resonance, or Q, it does the same thing.\"",
-        "A synth tone made of many harmonics (see waveforms lesson) is passed through a filter. The most common filter is the **low-pass**: frequencies above the cutoff are reduced, so the high harmonics fade and the sound gets duller or softer. Turn the cutoff up and more harmonics come through, so the sound gets brighter. Cutoff down: darker, \"muffled\".",
+        "A synth tone made of many harmonics (see waveforms lesson) is passed through a filter. The most common filter is the low-pass: frequencies above the cutoff are reduced, so the high harmonics fade and the sound gets duller or softer. Turn the cutoff up and more harmonics come through, so the sound gets brighter. Cutoff down: darker, \"muffled\".",
         "The cutoff is not a brick wall: the sound is reduced gradually beyond that point. (For a simple filter, engineers define the cutoff frequency as the point where the level has already dropped by 3 dB.)"
       ]
     },
     {
       "heading": "",
       "paragraphs": [
-        "**Resonance** boosts a narrow band of frequencies right at the cutoff frequency. Low settings are subtle. High settings give a pronounced, whistly peak. On some synths, turning resonance fully up makes the filter \"go into oscillation\": it howls or whistles a sine-like tone on its own. Other synths are built to prevent this.",
-        "**High-pass**: removes the lows; as you raise its cutoff it removes the fundamental first, then the lower harmonics, leaving the upper harmonics. **Band-pass**: keeps only a band of frequencies around the cutoff and reduces those above and below.",
-        "**Sweeping** the cutoff while a note plays (by hand or automatically) gives the familiar \"wow\" opening and closing sound. With high resonance the sweep is more obvious because each harmonic stands out as the peak passes it."
+        "Resonance boosts a narrow band of frequencies right at the cutoff frequency. Low settings are subtle. High settings give a pronounced, whistly peak. On some synths, turning resonance fully up makes the filter \"go into oscillation\": it howls or whistles a sine-like tone on its own. Other synths are built to prevent this.",
+        "High-pass: removes the lows; as you raise its cutoff it removes the fundamental first, then the lower harmonics, leaving the upper harmonics. Band-pass: keeps only a band of frequencies around the cutoff and reduces those above and below.",
+        "Sweeping the cutoff while a note plays (by hand or automatically) gives the familiar \"wow\" opening and closing sound. With high resonance the sweep is more obvious because each harmonic stands out as the peak passes it."
       ]
     },
     {

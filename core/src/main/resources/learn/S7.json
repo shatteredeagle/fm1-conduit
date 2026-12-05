@@ -40,14 +40,14 @@
       "paragraphs": [
         "This lesson is about FM synthesis in general. A given instrument can combine FM with other methods.",
         "Start with one sine wave, the carrier. Now let a second oscillator, the modulator, push the carrier's frequency up and down. When the modulator is slow, you hear vibrato. When the modulator is at audio speed, you no longer hear wobble: you hear a new, richer tone. New frequencies (sidebands) appear above and below the carrier, spaced by the modulator's frequency.",
-        "**Ratio**: when the modulator's frequency is a whole-number multiple of the carrier's (1:1, 2:1, 3:1...), the result is harmonic (a normal-sounding pitched tone) with its pitch at the carrier frequency. Ratios that are not whole numbers give inharmonic (\"enharmonic\") sounds, which can be clangy or bell-like. Two simple cases (modulator:carrier): 1:1 produces all harmonics and sounds like a softened sawtooth; 2:1 produces only odd harmonics and sounds like a softened square. (Sound On Sound writes these as C:M 1:1 and 1:2.)"
+        "Ratio: when the modulator's frequency is a whole-number multiple of the carrier's (1:1, 2:1, 3:1...), the result is harmonic (a normal-sounding pitched tone) with its pitch at the carrier frequency. Ratios that are not whole numbers give inharmonic (\"enharmonic\") sounds, which can be clangy or bell-like. Two simple cases (modulator:carrier): 1:1 produces all harmonics and sounds like a softened sawtooth; 2:1 produces only odd harmonics and sounds like a softened square. (Sound On Sound writes these as C:M 1:1 and 1:2.)"
       ]
     },
     {
       "heading": "",
       "paragraphs": [
-        "**Modulation index/depth**: turning it up adds more sidebands, so the tone gets brighter and more complex. Turning it down returns toward a plain sine. Unlike a filter, which removes harmonics, FM adds them.",
-        "**Operators and algorithms**: an FM instrument has several operators, each its own small oscillator with its own envelope. An algorithm decides which operators modulate which, and which are heard directly (carriers). Yamaha's DX7 popularised this with six operators and 32 preset algorithms.",
+        "Modulation index/depth: turning it up adds more sidebands, so the tone gets brighter and more complex. Turning it down returns toward a plain sine. Unlike a filter, which removes harmonics, FM adds them.",
+        "Operators and algorithms: an FM instrument has several operators, each its own small oscillator with its own envelope. An algorithm decides which operators modulate which, and which are heard directly (carriers). Yamaha's DX7 popularised this with six operators and 32 preset algorithms.",
         "Credit: John Chowning developed FM synthesis at Stanford University (from the late 1960s; his paper was published in 1973). Yamaha licensed it, and the DX7 (1983) made FM popular in the 1980s."
       ]
     },

@@ -30,8 +30,8 @@
     {
       "heading": "",
       "paragraphs": [
-        "A **monophonic** synth makes one note at a time: press a second key and it replaces or changes the first. Good for bass lines and leads.",
-        "A **polyphonic** synth gives each note its own voice, so you can play chords. \"6 voices\" means up to six notes can sound at once.",
+        "A monophonic synth makes one note at a time: press a second key and it replaces or changes the first. Good for bass lines and leads.",
+        "A polyphonic synth gives each note its own voice, so you can play chords. \"6 voices\" means up to six notes can sound at once.",
         "One caution: the number can be lower than it seems if a patch uses several oscillators for one note (for example, layering) because that can use up voices faster. Whether that happens depends on the instrument."
       ]
     },

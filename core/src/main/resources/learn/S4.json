@@ -31,14 +31,14 @@
       "heading": "",
       "paragraphs": [
         "Convention used in this lesson: Attack, Decay and Release are times; Sustain is a level (a height, such as 0 to 100%). Some documents loosely list sustain among \"times\" (for example one glossary's intro), but their detailed definitions treat it as a level, and so do we.",
-        "What happens on one note:\n1. You press the key. The level climbs from silence to its peak. How long that takes is the **attack**.\n2. The level then falls from the peak to the **sustain** level. How long that fall takes is the **decay**.\n3. While you hold the key, the level stays at the sustain level, however long you hold it. Sustain has no length of its own; your finger sets it.\n4. When you let go, the level falls to silence. That time is the **release**.",
+        "What happens on one note:\n1. You press the key. The level climbs from silence to its peak. How long that takes is the attack.\n2. The level then falls from the peak to the sustain level. How long that fall takes is the decay.\n3. While you hold the key, the level stays at the sustain level, however long you hold it. Sustain has no length of its own; your finger sets it.\n4. When you let go, the level falls to silence. That time is the release.",
         "Consequences: if sustain is at maximum, the level never drops after the peak, so decay has nothing to do. If sustain is at zero, the sound dies away after the decay even while you hold the key (piano-like)."
       ]
     },
     {
       "heading": "",
       "paragraphs": [
-        "Examples (an example patch from Native Instruments): a **pluck** uses a short attack, a medium decay and minimal sustain. A **pad** (slow, floating sound) uses a long attack and long release; their pad example used about 500 ms attack, 5 s decay, 9 s release and maximum sustain. Treat numbers as one example, not a rule.",
+        "Examples (an example patch from Native Instruments): a pluck uses a short attack, a medium decay and minimal sustain. A pad (slow, floating sound) uses a long attack and long release; their pad example used about 500 ms attack, 5 s decay, 9 s release and maximum sustain. Treat numbers as one example, not a rule.",
         "Envelopes are most often used on volume but can also shape other things such as filter cutoff."
       ]
     },

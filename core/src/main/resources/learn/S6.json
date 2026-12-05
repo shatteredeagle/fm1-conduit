@@ -35,8 +35,8 @@
       "heading": "",
       "paragraphs": [
         "An LFO is the same idea as the audio oscillator, but slow. It is typically below about 20 Hz, so you do not hear it as a note; you hear what it does to something else.",
-        "Two controls: **rate** (how many wobbles per second) and **depth** (how big each wobble is).",
-        "What it can steer:\n- **Pitch**: gives **vibrato**, a periodic change in pitch.\n- **Amplitude (volume)**: gives **tremolo**, a periodic change in loudness.\n- **Filter cutoff**: slow rates give a gradual sweep; faster rates give a wobble or wah-wah sound."
+        "Two controls: rate (how many wobbles per second) and depth (how big each wobble is).",
+        "What it can steer:\n- Pitch: gives vibrato, a periodic change in pitch.\n- Amplitude (volume): gives tremolo, a periodic change in loudness.\n- Filter cutoff: slow rates give a gradual sweep; faster rates give a wobble or wah-wah sound."
       ]
     },
     {
