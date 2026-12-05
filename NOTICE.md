@@ -11,6 +11,7 @@ It contains no source code from FM-1 Hub, Felucca's installers or other GPL proj
 ## Data and content it uses at runtime (not bundled)
 - **Firmware list:** The Firmware Hub, https://thefirmwarehub.com, licensed CC BY 4.0. The app shows this attribution (About tab, firmware list) and fetches the list at most once a day. Card texts and pictures belong to their makers.
 - **Firmware packages** are downloaded from their makers' releases and checked against the SHA-256 in the list. Each keeps its own license.
+- **m-bootloader** (c) 2026 Julius Vitkauskas, MIT, https://github.com/jvitkauskas/m-bootloader. Its FM-1 installer package is downloaded from the project's releases when you choose to install it and checked against the release's SHA-256; it is not bundled. Conduit's code was written from the project's public specification of the update protocol, not copied from it.
 - **Stock firmware V15** is (C) M-VAVE and redistributed by M-VAVE's FM1 Open project under Apache-2.0; it is downloaded, not bundled.
 
 ## Libraries

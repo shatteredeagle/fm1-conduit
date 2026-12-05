@@ -596,6 +596,8 @@ private fun SettingsScreen(vm: ConduitViewModel) {
         }
         SectionTitle("Switching firmware")
         NoteRow("Moving from one custom firmware to another can leave the FM-1 unresponsive, so Conduit installs stock V15 first, checks the unit, then installs your choice. This happens automatically.", Severity.INFO)
+        SectionTitle("Bootloader (advanced)")
+        BootloaderCard(vm)
         SectionTitle("If something goes wrong")
         Surface(color = cs.surfaceContainer, shape = MaterialTheme.shapes.large, modifier = Modifier.animateContentSize()) {
             Column(Modifier.fillMaxWidth().clickable { help = !help }.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -607,6 +609,7 @@ private fun SettingsScreen(vm: ConduitViewModel) {
                     listOf(
                         "Black screen and three key-light flashes: the FM-1 is in update mode. Leave it powered, reconnect it, and use Resume on the Home tab. Do not power-cycle it twice in a row.",
                         "Does not start properly: hold OCT− while switching it on. It then waits for an update over USB; connect it and install V15 or any firmware from this app.",
+                        "With m-bootloader installed: hold REC while switching on for download mode, or PLAY for its recovery menu. If the firmware cannot start, the menu opens by itself.",
                         "Still stuck: on Felucca-family firmware hold OCT− + OCT+ for 5 s to enter the chip's download mode; some firmwares use REC at power-on.",
                         "Download mode shows on a computer as a USB disk (4C4A:8057). Use a computer tool such as M-Flasher to restore a backup or stock V15.",
                         "Nothing on USB at all: leave it on for two minutes, or try three quick restarts; if still dead, a USB_KEY dongle is needed.",
@@ -627,6 +630,37 @@ private fun SettingsScreen(vm: ConduitViewModel) {
         SectionTitle("Legal")
         Text("GPL-3.0. Clean-room code: no source from FM-1 Hub, Felucca or other GPL projects. Space Grotesk font © The Space Grotesk Project Authors, SIL OFL 1.1.",
             style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant, modifier = Modifier.padding(bottom = 24.dp))
+    }
+}
+
+@Composable
+private fun BootloaderCard(vm: ConduitViewModel) {
+    val cs = MaterialTheme.colorScheme
+    val uri = LocalUriHandler.current
+    var pre by remember { mutableStateOf(false) }
+    var picked by remember { mutableStateOf<String?>(null) }
+    val all = vm.bootloaderReleases
+    val shown = all?.filter { pre || !it.prerelease }.orEmpty()
+    val sel = shown.firstOrNull { it.tag == picked } ?: Bootloader.latestStable(shown) ?: shown.firstOrNull()
+    Surface(color = cs.surfaceContainer, shape = MaterialTheme.shapes.large, modifier = Modifier.animateContentSize()) {
+        Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("m-bootloader replaces M-VAVE's bootloader. It checks the firmware before starting it, and adds a recovery menu: hold PLAY while switching on, or REC for download mode. By Julius Vitkauskas, MIT licence. Not made by M-VAVE.", style = MaterialTheme.typography.bodySmall)
+            vm.bootloaderInstalled?.let { Text("Installed by Conduit: $it. ${Bootloader.AFTER_NOTE}", style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant) }
+            NoteRow("This writes the unit's boot area, which nothing else in Conduit does. The unit must be on stock V15. Take a full flash backup with M-Flasher on a computer first if you can.", Severity.WARN)
+            if (all == null) OutlinedButton({ vm.loadBootloaderReleases() }) { Text("Choose a version") }
+            else {
+                shown.forEach { r ->
+                    Row(Modifier.fillMaxWidth().clickable { picked = r.tag }, verticalAlignment = Alignment.CenterVertically) {
+                        RadioButton(sel?.tag == r.tag, { picked = r.tag })
+                        Text(r.version + (if (r.prerelease) " (pre-release)" else if (r == Bootloader.latestStable(all)) " (latest stable)" else "") + (r.published?.take(10)?.let { "  · $it" } ?: ""), style = MaterialTheme.typography.bodyMedium)
+                    }
+                }
+                Row(Modifier.clickable { pre = !pre }, verticalAlignment = Alignment.CenterVertically) { Checkbox(pre, { pre = it }); Text("Show pre-releases", style = MaterialTheme.typography.bodySmall) }
+                Button({ sel?.let { vm.installBootloader(it) } }, enabled = sel != null) { Text(if (sel != null) "Install ${sel.version}" else "Install") }
+            }
+            if (vm.bootloaderMsg.isNotEmpty()) Text(vm.bootloaderMsg, style = MaterialTheme.typography.bodySmall)
+            TextButton({ uri.openUri(Bootloader.PAGE) }) { Text("m-bootloader on GitHub") }
+        }
     }
 }
 
@@ -759,7 +793,8 @@ private fun ColumnScope.FinishedPane(vm: ConduitViewModel, f: Flow.Finished) {
     val (title, body) = if (f.onStock && r is UpdateResult.Failed) "Stopped on stock V15" to
         "Stock V15 is installed and the FM-1 works. ${f.title} was not installed: ${r.message}" else when (r) {
         is UpdateResult.Success -> (if (r.verified) "All done" else "Finished") to
-            (if (r.verified) "The FM-1 now reports ${r.identity}." else "The install finished, but the unit reports ${r.identity ?: "nothing"} instead of ${f.pkg.product}. It may use a different identity scheme; check the FM-1.")
+            (if (f.meta.installerOnly) "The FM-1 restarted and reports ${r.identity}. To check the bootloader, switch the FM-1 off, then hold REC while switching it on: it should show download mode. Switch it off and on again to leave."
+             else if (r.verified) "The FM-1 now reports ${r.identity}." else "The install finished, but the unit reports ${r.identity ?: "nothing"} instead of ${f.pkg.product}. It may use a different identity scheme; check the FM-1.")
         is UpdateResult.DryRunOk -> "Finished" to "Unexpected result: ${r.identity}"
         is UpdateResult.Refused -> "Not installed" to r.problems.filter { it.severity != Severity.INFO }.joinToString("\n") { it.message }
         is UpdateResult.Failed -> (if (r.resumable) "Interrupted" else "Failed") to r.message

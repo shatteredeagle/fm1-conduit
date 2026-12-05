@@ -21,7 +21,7 @@ import java.io.File
 /** SHA-256 of M-VAVE's stock V15 package. "Return to stock" accepts only this file, whatever the catalog says. */
 const val STOCK_V15_SHA = "db1642b2b6fa5c2cccb11ffd13878068bb28601678d3644049f99dc40e7edb8a"
 
-data class InstallMeta(val entryId: String?, val version: String?, val source: String)
+data class InstallMeta(val entryId: String?, val version: String?, val source: String, /** m-bootloader's installer package: no firmware, own checks and result. */ val installerOnly: Boolean = false)
 
 /** Custom -> stock V15 -> custom: a direct custom-to-custom install can leave the unit unresponsive. */
 data class SwitchPlan(val stock: FirmwarePackage, val target: FirmwarePackage, val title: String, val chip: String, val meta: InstallMeta)
@@ -136,6 +136,24 @@ class ConduitViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
     fun installAsset(a: ReleaseAsset) = installFromUrl(a.url, a.sha256, a.name, a.tag)
+
+    // ---- m-bootloader ----
+    var bootloaderReleases by mutableStateOf<List<BootloaderRelease>?>(null); private set
+    var bootloaderMsg by mutableStateOf(""); private set
+    /** The tag of the m-bootloader build Conduit last installed on this phone's unit, if any. */
+    val bootloaderInstalled: String? get() = prefs.getString("bootloader_tag", null)
+    fun loadBootloaderReleases() {
+        bootloaderMsg = "Looking up m-bootloader releases…"
+        viewModelScope.launch {
+            val r = withContext(Dispatchers.IO) { runCatching { Bootloader.parse(Http.getText(Bootloader.RELEASES_URL)) } }
+            r.onSuccess { l -> bootloaderReleases = l; bootloaderMsg = if (l.isEmpty()) "No installable release was found." else "" }
+             .onFailure { bootloaderMsg = "Could not read the release list: ${it.message}" }
+        }
+    }
+    fun installBootloader(r: BootloaderRelease) {
+        val meta = InstallMeta(null, r.version, "url-verified", installerOnly = true)
+        prepareWith("m-bootloader ${r.version}", "any", meta) { progress -> store.download(r.url, r.sha256, r.size, progress) }
+    }
 
     /** Install from a link. With a SHA-256 it is verified; without one it is flagged as unverified in the confirmation. */
     fun installFromUrl(url: String, sha256: String?, name: String = "Package from link", version: String? = null) {
@@ -279,7 +297,7 @@ class ConduitViewModel(app: Application) : AndroidViewModel(app) {
                 flow = Flow.Preparing(title, "Checking the FM-1…", null)
                 val p = probeDevice(transport).also { probe = it }
                 val id = when (p) { is Probe.Running -> p.identity; is Probe.InUpdateMode -> Identity(p.identity ?: "ota-unknown"); else -> null }
-                val customToCustom = p is Probe.Running && !p.identity.isStock && !Preflight.isStockProduct(pkg.product)
+                val customToCustom = !meta.installerOnly && p is Probe.Running && !p.identity.isStock && !Preflight.isStockProduct(pkg.product)
                 var plan: SwitchPlan? = null
                 if (customToCustom) {
                     flow = Flow.Preparing(title, "Getting stock V15 for the safe switch…", null)
@@ -294,8 +312,8 @@ class ConduitViewModel(app: Application) : AndroidViewModel(app) {
                     "This package is not on the verified firmware list (SHA-256 ${pkg.sha256.take(16)}…). Only install firmware you trust: it runs on your FM-1."))
                 val base = if (plan != null) Preflight.check(Identity("FM-1_015"), pkg, chip) + Problem(Severity.INFO, "via-stock",
                     "Switching from ${id?.text} to $title goes through stock V15 first: two writes, about two minutes. If the second write fails, the unit stays on working stock firmware.")
-                    else Preflight.check(id, pkg, chip)
-                val leaving = (p as? Probe.Running)?.identity?.takeIf { LeavingCustom.applies(it) }
+                    else if (meta.installerOnly) Preflight.checkBootloader(id, pkg) else Preflight.check(id, pkg, chip)
+                val leaving = if (meta.installerOnly) null else (p as? Probe.Running)?.identity?.takeIf { LeavingCustom.applies(it) }
                 val warn = listOfNotNull(LeavingCustom.problem(leaving, catalog?.entries ?: emptyList(), historyList.lastOrNull()?.entryId))
                 flow = Flow.Confirm(title, pkg, base + warn + extra + batteryProblems(), chip, meta, plan, leaving)
             } catch (e: CancellationException) { throw e
@@ -345,7 +363,7 @@ class ConduitViewModel(app: Application) : AndroidViewModel(app) {
                     push()
                 }
                 var onStock = false
-                val result: UpdateResult = if (plan == null) UpdateSession(transport, pkg, chip, onEvent = onEvent).run() else {
+                val result: UpdateResult = if (plan == null) UpdateSession(transport, pkg, chip, installerOnly = meta.installerOnly, onEvent = onEvent).run() else {
                     val sr = Switcher(transport, plan.stock, plan.target, plan.chip,
                         onHop = { h, p ->
                             hop = h
@@ -368,7 +386,10 @@ class ConduitViewModel(app: Application) : AndroidViewModel(app) {
                 // Keep the journal only if the unit is (or should be) waiting in update mode.
                 if (!(result is UpdateResult.Failed && result.resumable)) journal.clear()
                 // Only a verified result is recorded: an unexpected identity means we do not know what is on the unit.
-                if (result is UpdateResult.Success && result.verified) {
+                if (meta.installerOnly) {
+                    // The unit's firmware did not change, so the install history stays as it is.
+                    if (result is UpdateResult.Success) prefs.edit().putString("bootloader_tag", "v${meta.version}").apply()
+                } else if (result is UpdateResult.Success && result.verified) {
                     withContext(Dispatchers.IO) { history.add(InstalledRecord(meta.entryId, title, meta.version, pkg.product, pkg.sha256, System.currentTimeMillis(), meta.source)) }
                     historyList = history.all()
                 }

@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- **m-bootloader** (Settings, Bootloader): install Julius Vitkauskas's open-source bootloader from the app. Conduit lists the published releases, offers the latest stable one first (pre-releases are behind a checkbox), downloads it and checks its SHA-256 before anything is sent. It needs the unit on stock V15, and it writes the boot area, which nothing else in Conduit does. **Not yet tried on a real unit.**
+- The recovery steps now mention m-bootloader's REC (download mode) and PLAY (recovery menu) keys.
 
 ## 0.5.1
 - **Learn lessons are shorter.** All 17 lessons were cut to the essentials, about a third to a half of the earlier length. Definitions, the "On the FM-1" notes and the check questions stay.

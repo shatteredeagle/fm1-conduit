@@ -37,6 +37,8 @@ class UpdateSession(
     private val dryRun: Boolean = false,
     private val timing: Timing = Timing(),
     private val maxRetries: Int = 3,
+    /** m-bootloader's package: staging is the whole job. The staged installer writes the boot area and restarts the unit; it never acts as a step-2 loader. */
+    private val installerOnly: Boolean = false,
     private val onEvent: (UpdateEvent) -> Unit = {},
 ) {
     private class Stalled(val phase: Phase) : Exception()
@@ -70,7 +72,7 @@ class UpdateSession(
                 if (id == null) return UpdateResult.Refused(
                     listOf(Problem(Severity.BLOCK, "no-answer", "The FM-1 did not answer the identity request.")))
                 log("Identity: ${id.text}")
-                val problems = Preflight.check(id, pkg, chipClass)
+                val problems = if (installerOnly) Preflight.checkBootloader(id, pkg) else Preflight.check(id, pkg, chipClass)
                 if (Preflight.blocked(problems)) return UpdateResult.Refused(problems)
 
                 current = Phase.STAGING
@@ -87,6 +89,7 @@ class UpdateSession(
                 committed = reached
             } finally { if (!handedOver) runCatching { link.close() } }
             if (!committed) return UpdateResult.Failed(Phase.STAGING, "The unit did not confirm staging.", false)
+            if (installerOnly) return finishInstaller()
             return finishWithLoader(null, ArrayDeque())
         } catch (e: Stalled) {
             return failedFor(e.phase, "The FM-1 stopped asking for data before confirming. " +
@@ -96,6 +99,24 @@ class UpdateSession(
         } catch (e: Fatal) {
             return failedFor(e.phase, e.message ?: "protocol error")
         }
+    }
+
+    /**
+     * The unit restarts into the staged installer, which shows its own progress and restarts again. We only wait for the unit
+     * to leave and come back: the unit may still answer for a moment before it restarts, so a quiet period comes first.
+     */
+    private suspend fun finishInstaller(): UpdateResult {
+        phase(Phase.WRITING, "The FM-1 is installing the bootloader. Do not unplug it")
+        delay(timing.afterUpgradeMs * 5)
+        phase(Phase.WAIT_RETURN, "Waiting for the FM-1 to restart")
+        var gone = false
+        var waited = 0L
+        while (waited < 45_000L && !gone) { gone = transport.list().none { looksFm1(it) }; if (!gone) { delay(700); waited += 700 } }
+        val back = awaitRunning(timing.returnMs)
+            ?: return UpdateResult.Failed(Phase.WAIT_RETURN, "The FM-1 did not come back after the install. Wait a minute, then switch it off and on once. If it stays dark, hold OCT− while switching on.", false)
+        runCatching { back.first.close() }
+        phase(Phase.DONE, "Done: the FM-1 restarted and reports ${back.second.text}")
+        return UpdateResult.Success(back.second.text, true)
     }
 
     private fun failedFor(p: Phase, msg: String): UpdateResult.Failed {

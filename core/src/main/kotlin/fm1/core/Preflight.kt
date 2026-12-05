@@ -58,5 +58,23 @@ object Preflight {
         out += Problem(Severity.WARN, "power", POWER_ADVICE)
         return out
     }
+    /**
+     * m-bootloader's package holds no firmware, only its own installer, which M-VAVE's updater stores and the bootloader then runs.
+     * So the unit must run firmware M-VAVE's updater can update: stock V15 here. Felucca-family firmware stores only its own updaters.
+     */
+    fun checkBootloader(current: Identity?, pkg: FirmwarePackage): List<Problem> {
+        val out = ArrayList<Problem>()
+        if (current == null) return listOf(Problem(Severity.BLOCK, "no-device", "No FM-1 found. Connect it over USB and turn it on."))
+        if (current.isLoader) return listOf(Problem(Severity.BLOCK, "in-update-mode",
+            "The FM-1 is in update mode. Finish or cancel that first: power it off and on once, then try again."))
+        if (current.model != pkg.model) out += Problem(Severity.BLOCK, "wrong-model", "This package is for ${pkg.model}, but the connected unit reports ${current.text}.")
+        if (!current.isStock) out += Problem(Severity.BLOCK, "needs-stock",
+            "The unit runs ${current.text}. The bootloader installs through M-VAVE's own updater, which other firmware does not use. Install stock V15 first, then the bootloader.")
+        out += Problem(Severity.WARN, "boot-area", "This writes the unit's boot area, which no other Conduit action does. If it ever fails, the unit can only be recovered from a computer (M-Flasher) or with a USB_KEY dongle.")
+        out += Problem(Severity.WARN, "no-flash-backup", "Conduit cannot take a full flash backup. Make one with M-Flasher on a computer first if you can.")
+        out += Problem(Severity.INFO, "after", Bootloader.AFTER_NOTE)
+        out += Problem(Severity.WARN, "power", POWER_ADVICE)
+        return out
+    }
     fun blocked(p: List<Problem>) = p.any { it.severity == Severity.BLOCK }
 }

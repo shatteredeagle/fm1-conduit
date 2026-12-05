@@ -51,6 +51,8 @@ class MockFm1(private val scope: CoroutineScope, private var image: FirmwarePack
     var bystanderGotUpgrade = false
     /** The unit stops answering the instant it asks the final "success?", so the host's reply cannot be sent. */
     var dieBeforeFinalAnswer = false
+    /** The staged package is an installer: after staging the unit restarts once and runs its old identity (no step-2 loader). */
+    var installerPackage = false
     private var nextId = 1
     var normalDesc = DeviceDesc("FM-1", 0x4C4A, 0xC755)
 
@@ -78,7 +80,7 @@ class MockFm1(private val scope: CoroutineScope, private var image: FirmwarePack
         while (true) {
             val msg = recv(e, 600_000) ?: return
             if (unitSilent) continue
-            if (Sysex.isUpgrade(msg)) { upgradeCount++; if (step1(e)) { loaderMode(rebootDelay = 1500); return } else continue }
+            if (Sysex.isUpgrade(msg)) { upgradeCount++; if (step1(e)) { if (installerPackage) { e.dead = true; delay(3000); scope.launch { normalMode() } } else loaderMode(rebootDelay = 1500); return } else continue }
             val f = runCatching { Frame.decode(msg) }.getOrNull() ?: continue
             if (f.cmd == Cmd.IDENTITY) e.toHost.send(Frame(Cmd.IDENTITY, identity.toByteArray().copyOf(27)).encode())
         }
