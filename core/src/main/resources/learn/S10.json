@@ -55,7 +55,7 @@
       "paragraphs": [
         "What velocity changes (loudness, brightness, or nothing) depends on the sound.",
         "Your screen shows channels 1 to 16, but they're sent as 0 to 15 (channel 1 is 0).",
-        "Knobs, the mod wheel and pedals send CC. A CC moves a setting only if the instrument responds to that number; its MIDI implementation chart lists which."
+        "Many controls, such as knobs, the mod wheel and pedals, send CC. A CC moves a setting only if the instrument responds to that number; its MIDI implementation chart lists which."
       ]
     },
     {
