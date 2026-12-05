@@ -47,6 +47,12 @@
       ]
     },
     {
+      "heading": "On the FM-1",
+      "paragraphs": [
+        "On the FM-1 (stock firmware): the filter is one of six effects, not a fixed stage. Press FX, then turn SELECT to reach it. Its types are Low Pass, Band Pass and High Pass."
+      ]
+    },
+    {
       "heading": "Still being checked",
       "paragraphs": [
         "One synth manual says \"Cutoff Frequency\". Other makers likely say just \"frequency\", but we haven't checked this for the FM-1."
