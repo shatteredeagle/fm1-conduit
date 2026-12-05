@@ -388,7 +388,8 @@ class ConduitViewModel(app: Application) : AndroidViewModel(app) {
     fun editorCandidates(identity: String): List<CatalogEntry> {
         val list = catalog?.fm1?.filter { it.product == identity && EditorSites.parse(it.editor) != null } ?: emptyList()
         val installed = historyList.lastOrNull()?.entryId
-        return list.sortedByDescending { it.id == installed }
+        // Several firmwares share one base identity (SLOOP, Clipper, FM1 Quest...): the one installed last, then checked editors, then the most popular.
+        return list.sortedWith(compareByDescending<CatalogEntry> { it.id == installed }.thenByDescending { EditorSites.isVetted(it.editor) }.thenByDescending { it.stars ?: 0 })
     }
     /** GR!MM: a read-only backup first when there is none from the last half hour; other firmwares open straight away. */
     /** A site the user has not vetted: asks once per host before it may touch the unit's MIDI port. */

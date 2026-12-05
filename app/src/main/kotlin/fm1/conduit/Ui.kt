@@ -222,7 +222,7 @@ private fun HomeScreen(vm: ConduitViewModel, goBrowse: () -> Unit) {
             val eds = vm.editorCandidates(p.identity.text)
             if (eds.isNotEmpty()) {
                 SectionTitle("Editor")
-                eds.take(3).forEach { e ->
+                eds.take(5).forEach { e ->
                     Surface(onClick = { vm.openEditorSafely(e) }, color = cs.surfaceContainer, shape = MaterialTheme.shapes.large) {
                         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                             Text("Open the ${e.name} editor", style = MaterialTheme.typography.titleMedium)
