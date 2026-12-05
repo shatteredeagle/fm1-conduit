@@ -3,7 +3,7 @@
   "title": "What is a scale",
   "minutes": 7,
   "track": "fundamentals",
-  "goal": "Learn that a scale is a set of notes in a fixed pattern of steps, play the C major scale on the white keys, and hear how natural minor differs.",
+  "goal": "Learn what a scale is, play C major on the white keys, and hear how natural minor differs.",
   "terms": [
     {
       "term": "Half step",
@@ -42,23 +42,26 @@
     {
       "heading": "",
       "paragraphs": [
-        "Recall from the last lesson that a half step is the smallest move on the keyboard, and a whole step is two half steps. A scale is a list of notes in order, built by following a pattern of whole and half steps. Starting on a note and following the pattern gives you a scale that begins and ends on the same letter, one octave apart.",
-        "The most familiar pattern is the major scale: whole, whole, half, whole, whole, whole, half (written W W H W W W H). Start on C and follow it:\nC to D is a whole step. D to E is a whole step. E to F is a half step. F to G, G to A and A to B are whole steps. B to C is a half step. That gives C D E F G A B C. Check the keyboard: every one of these notes is a white key, and the two half steps fall exactly where there is no black key (E to F and B to C). So C major is the major scale you can play with only white keys.",
-        "Start on any other note and follow the same pattern, and you must use some black keys to keep the pattern right. The pattern, not the letters, is what makes a scale major."
+        "A scale is a list of notes in order, built by a pattern of whole and half steps. Start on a note and follow the pattern, and you end on the same letter one octave higher.",
+        "The most familiar pattern is the major scale: whole, whole, half, whole, whole, whole, half (W W H W W W H). Start on C and follow it. C to D, D to E, F to G, G to A and A to B are whole steps. E to F and B to C are half steps. That gives C D E F G A B C.",
+        "Every one of these notes is a white key. The two half steps fall where there is no black key, between E and F and between B and C. So C major is the major scale you can play on white keys only.",
+        "Start on any other note and follow the same pattern, and you must use some black keys. The pattern, not the letters, makes a scale major."
       ]
     },
     {
       "heading": "",
       "paragraphs": [
-        "The natural minor scale uses a different pattern: whole, half, whole, whole, half, whole, whole (W H W W H W W). If you start on A and follow it you get A B C D E F G A, again all white keys. The main difference from major is the third note: in the A major scale the third note is C#, four half steps above A, while in A natural minor it is C, only three half steps above A. Many people hear the minor scale as darker or sadder than the major, but that is how it sounds to people, not part of its definition.",
-        "Each note of a scale has a number, its scale degree, counted from the tonic: 1 is the tonic, 2 the next note, and so on up to 7, and then the tonic comes back as 8 (or 1 again an octave higher). We will use these numbers in the next lesson to build chords.",
-        "A key is the home note plus the scale. A song \"in the key of C major\" mostly uses the notes of the C major scale and feels settled, at rest, when it lands on C. Other scales and keys exist (there are also other kinds of minor scale, which we skip); this lesson only needs the two patterns above."
+        "The natural minor scale uses a different pattern: whole, half, whole, whole, half, whole, whole (W H W W H W W). Start on A and follow it to get A B C D E F G A, again all white keys.",
+        "The main difference from major is the third note. In the A major scale it is C#, four half steps above A. In A natural minor it is C, three half steps above A.",
+        "Many people hear minor as darker or sadder than major. That is how it sounds to people, not part of its definition.",
+        "Each note of a scale has a number, its scale degree, counted from the tonic. The tonic is 1, the next note is 2, and so on up to 7. The tonic returns as 8, or 1 again an octave higher. The next lesson uses these numbers to build chords.",
+        "Other scales and keys exist, including other kinds of minor scale. This lesson needs only the two patterns above."
       ]
     },
     {
       "heading": "What is not verified",
       "paragraphs": [
-        "Note: Several second-source items were seen only in search excerpts (flagged inline), not on fully fetched pages."
+        "Some second sources were seen only in search excerpts, not on fully fetched pages."
       ]
     }
   ],
@@ -67,7 +70,7 @@
       "at": 0,
       "until": 3,
       "kind": "keyboard",
-      "caption": "half step (C-C#); whole step = 2 half steps (C to D, C# inside)",
+      "caption": "Half step C to C#; whole step C to D",
       "data": {
         "from": 57,
         "to": 72,
@@ -92,7 +95,7 @@
       "at": 5,
       "until": 13,
       "kind": "keyboard",
-      "caption": "A dot hops along the pattern from C4; degrees 1 to 7 and 8 appear above the landing keys",
+      "caption": "Degrees 1 to 8 appear as a dot hops up from C4",
       "data": {
         "from": 57,
         "to": 72,
@@ -124,7 +127,7 @@
       "at": 13,
       "until": 16,
       "kind": "keyboard",
-      "caption": "C major = all white keys (a small H on E-F and B-C)",
+      "caption": "C major is all white keys; H marks E-F and B-C",
       "data": {
         "from": 57,
         "to": 72,
@@ -177,7 +180,7 @@
       "at": 19,
       "until": 26,
       "kind": "keyboard",
-      "caption": "A natural minor: W H W W H W W, starting on A3. A B C D E F G A, all white keys",
+      "caption": "From A3: W H W W H W W, all white keys",
       "data": {
         "from": 57,
         "to": 72,
@@ -199,7 +202,7 @@
       "at": 26,
       "until": 30,
       "kind": "keyboard",
-      "caption": "Third note: E (major, from C) vs C (minor, from A): minor has a smaller gap between note 1 and note 3: 3 half steps vs 4",
+      "caption": "Third note: E from C (4 half steps), C from A (3)",
       "data": {
         "from": 57,
         "to": 72,
@@ -418,7 +421,7 @@
       "needs": "notes"
     }
   ],
-  "tryIt": "On your keyboard find C (the white key left of the two black keys), and play C D E F G A B C going up with one finger per note, slowly. Then start on A (two white keys below C) and play A B C D E F G A going up. Listen for how the second one sounds different, even though you use the same white keys.",
+  "tryIt": "Find C, the white key left of two black keys, and play C D E F G A B C slowly with one finger per note. Then start on A, two white keys below C, and play A B C D E F G A. Listen for how the second sounds different, though both use the same white keys.",
   "check": {
     "q": "Which step pattern makes a major scale, and why does C major use only white keys?",
     "a": "Whole, whole, half, whole, whole, whole, half. Starting on C, the two half steps land on E-F and B-C, the places on the keyboard where there is no black key, so all notes are white keys."

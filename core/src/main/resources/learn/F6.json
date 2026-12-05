@@ -3,7 +3,7 @@
   "title": "Melody and a simple chord progression",
   "minutes": 6,
   "track": "fundamentals",
-  "goal": "Learn what a melody is, what a chord progression is, and hear the I-IV-V-I progression in C major (the chords C, F, G, C).",
+  "goal": "Learn what a melody and a chord progression are, and hear I-IV-V-I in C major (the chords C, F, G, C).",
   "terms": [
     {
       "term": "Melody",
@@ -15,7 +15,7 @@
     },
     {
       "term": "Roman numeral",
-      "def": "a number written in Roman numerals (I, IV, V) that names a chord by the scale degree it is built on, so the same pattern can be used in any key. Example: in C major, I is the chord built on C."
+      "def": "a numeral such as I, IV or V that names a chord by the scale degree it is built on, so one pattern works in any key. Example: in C major, I is the chord built on C."
     },
     {
       "term": "I, IV, V",
@@ -23,31 +23,31 @@
     },
     {
       "term": "Tonic",
-      "def": "the first note (and the chord built on it): the home chord. Example: C major in the key of C."
+      "def": "the first note of a scale and the chord built on it: the home chord. Example: C major in the key of C."
     }
   ],
   "sections": [
     {
       "heading": "",
       "paragraphs": [
-        "You learned that a note has a pitch and a duration. A melody is a series of notes played one after another, so that you hear them as a single line: the tune. When you sing or hum a song, you are singing its melody. Each note in a melody has its own pitch and its own length, which is why note lengths (F5) matter.",
-        "A chord is several notes played together (F3). A chord progression is a succession of chords, one after another. Where a melody is a line of single notes, the chords underneath give it support and a sense of where the music is going.",
-        "Musicians name chords in a key with Roman numerals, according to which note of the scale the chord is built on. In F2 we numbered the notes of C major: C=1, D=2, E=3, F=4, G=5, A=6, B=7. If you build a triad (F3) on each note, using only the notes of the scale, the chords built on 1, 4 and 5 are all major chords. In C major those are:\n- I = C major (C-E-G)\n- IV = F major (F-A-C)\n- V = G major (G-B-D)"
+        "A melody is a series of notes played one after another that you hear as a single line: the tune. When you hum a song, you hum its melody. Each note has its own pitch and its own length, so note lengths (F5) matter.",
+        "A chord is several notes played together (F3). Under a melody, chords give support and a sense of where the music is going.",
+        "Roman numerals name a chord by the scale note it is built on. In F2 the notes of C major were numbered C=1, D=2, E=3, F=4, G=5, A=6, B=7. Build a triad (F3) on each note using only scale notes. The chords on 1, 4 and 5 are all major. In C major those are:\n- I = C major (C-E-G)\n- IV = F major (F-A-C)\n- V = G major (G-B-D)"
       ]
     },
     {
       "heading": "",
       "paragraphs": [
-        "Capital Roman numerals mean major chords (lowercase would mean minor).",
-        "The progression I-IV-V-I in C major is therefore: C, F, G, C. Play them in order: to most listeners the first C feels like home, F moves away, G makes you expect a return home, and the last C feels like arriving there. (Music theory books call the I chord the \"home base\" of a key.) Many simple songs can be accompanied using only the I, IV and V chords of a key, which is why this progression is a classic first one to learn.",
-        "One measure per chord at a steady tempo is the simplest way to play it. In 4/4 that gives four measures, sixteen beats in all. A melody can then be played on top of the chords; the demo plays a short one made only of notes from the C major scale."
+        "Capital Roman numerals mean major chords. Lowercase would mean minor.",
+        "So I-IV-V-I in C major is C, F, G, C. Play them in order. To most listeners the first C feels like home, F moves away, and G makes you expect a return home. The last C feels like arriving. Many simple songs use only the I, IV and V chords of a key. That makes this a classic first progression.",
+        "The simplest way to play it is one measure per chord at a steady tempo. In 4/4 that gives four measures, sixteen beats in all. A melody can go on top; the demo plays a short one made only of notes from the C major scale."
       ]
     },
     {
       "heading": "What is not verified",
       "paragraphs": [
-        "Note: \"F moves away\" has no direct quote; it is the plain-language version of IV as a non-tonic chord, and it is phrased as a feeling.",
-        "Note: The demo melody is an illustration, not taken from any source; it is not claimed to be a \"correct\" melody."
+        "No source quotes \"F moves away\". It is a plain-language, feeling-based way to say IV is not the tonic.",
+        "The demo melody is an illustration, not taken from any source, and is not claimed to be \"correct\"."
       ]
     }
   ],
@@ -56,7 +56,7 @@
       "at": 0,
       "until": 6,
       "kind": "keyboard",
-      "caption": "melody = notes in a line: C4 D4 E4 C4 E4 C4 E4 G4, 0.75 s each",
+      "caption": "Melody: C4 D4 E4 C4 E4 C4 E4 G4, 0.75 s each",
       "data": {
         "from": 60,
         "to": 72,
@@ -84,7 +84,7 @@
       "at": 6,
       "until": 10,
       "kind": "keyboard",
-      "caption": "chord progression = chords one after another: C4 E4 G4 flash together",
+      "caption": "Progression: chords one after another; C4 E4 G4 flash together",
       "data": {
         "from": 60,
         "to": 72,
@@ -100,7 +100,7 @@
       "at": 10,
       "until": 14,
       "kind": "keyboard",
-      "caption": "The C major scale with numbers 1-7; 1, 4, 5 highlighted as I, IV, V",
+      "caption": "C major scale numbered 1-7; 1, 4, 5 marked I, IV, V",
       "data": {
         "from": 60,
         "to": 72,
@@ -130,7 +130,7 @@
       "at": 14,
       "until": 20,
       "kind": "keyboard",
-      "caption": "The triad above each of 1, 4, 5 lights: C-E-G, F-A-C, G-B-D, labelled C, F, G",
+      "caption": "Triads on 1, 4, 5 light up: C-E-G, F-A-C, G-B-D",
       "data": {
         "from": 60,
         "to": 74,
@@ -168,7 +168,7 @@
       "at": 20,
       "until": 32,
       "kind": "beats",
-      "caption": "I IV V I = C F G C: one chord per measure (20-23 C, 23-26 F, 26-29 G, 29-32 C)",
+      "caption": "C F G C: one chord per measure (I IV V I)",
       "data": {
         "bpm": 80,
         "signature": [
@@ -201,7 +201,7 @@
       "at": 32,
       "until": 36,
       "kind": "text",
-      "caption": "home - away - back - home",
+      "caption": "Home, away, back, home",
       "data": {
         "arrow": "first C to last C"
       }
@@ -497,7 +497,7 @@
       "needs": "notes"
     }
   ],
-  "tryIt": "Play the four chords one after another with your right hand on the white keys: C-E-G, then F-A-C, then G-B-D, then C-E-G again, holding each for four counts. Then play just the single notes of the C major scale up and down as a simple melody.",
+  "tryIt": "Play the four chords one after another on the white keys: C-E-G, F-A-C, G-B-D, then C-E-G again. Hold each for four counts. Then play the C major scale notes up and down as a simple melody.",
   "check": {
     "q": "What chords make I-IV-V-I in C major?",
     "a": "C major, F major, G major, C major."

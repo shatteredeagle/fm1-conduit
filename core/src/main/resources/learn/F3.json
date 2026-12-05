@@ -3,7 +3,7 @@
   "title": "What is a chord",
   "minutes": 6,
   "track": "fundamentals",
-  "goal": "Learn that a chord is several notes sounded together, build major and minor triads from scale degrees 1, 3 and 5, and read their names.",
+  "goal": "Learn what a chord is, build major and minor triads from scale degrees 1, 3 and 5, and read their names.",
   "terms": [
     {
       "term": "Chord",
@@ -38,29 +38,29 @@
     {
       "heading": "",
       "paragraphs": [
-        "A chord is several notes played at the same time; most textbooks say three or more. The simplest and most common kind is the triad: three notes. The word \"triad\" comes with a rule for picking the notes: they are stacked in thirds, meaning that you take a note, skip one, take the next, skip one, take the next.",
-        "On the C major scale (C D E F G A B), scale degree 1 is C, degree 3 is E and degree 5 is G. Taking degrees 1, 3 and 5 gives C, E, G: that is a triad. Its lowest note, C, is the root. The middle note, E, is the third. The top note, G, is the fifth. These names count letter names up from the root, with the root as 1: C=1, D=2, E=3, F=4, G=5.",
-        "Count half steps on the keyboard. From C to E is 4 half steps (C, C#, D, D#, E). From E to G is 3 half steps. From C to G, 7 half steps in all. When the third is 4 half steps above the root (a major third), the triad is a major triad."
+        "A chord is several notes played at the same time. Most textbooks say three or more; some also count two. The simplest and most common kind is the triad: three notes stacked in thirds. To stack in thirds, take a note, skip one, take the next, skip one, take the next.",
+        "The C major scale is C D E F G A B. Its degree 1 is C, degree 3 is E and degree 5 is G. Together, C-E-G is a triad. The notes are the root (C), the third (E) and the fifth (G). Their names count letter names up from the root as 1: C=1, D=2, E=3, F=4, G=5.",
+        "Count half steps on the keyboard. C to E is 4 half steps (C, C#, D, D#, E). E to G is 3. C to G is 7 in all. A third 4 half steps above the root is a major third, and it makes a major triad."
       ]
     },
     {
       "heading": "",
       "paragraphs": [
-        "Now lower the middle note by one half step, from E to Eb. C-Eb-G: C to Eb is 3 half steps, Eb to G is 4. The fifth is still 7 half steps above the root. When the third is 3 half steps above the root (a minor third), the triad is a minor triad. So the two triads differ in one note only: the third.",
-        "Major and minor triads are named after the quality of their third. We name a chord by its root and its quality. C-E-G is \"C major\" (often just written C). C-Eb-G is \"C minor\" (often written Cm, or Cmi in some textbooks). Several writing styles exist: some use \"m\" or \"min\" for minor. All mean the same thing.",
-        "Play them and listen. The two chords share two notes, and one note moves by a half step, but they feel different. Many listeners describe major as brighter, and minor as darker or sadder; treat that as how it often sounds to people, not a rule, and decide for yourself."
+        "Now lower the middle note one half step, from E to Eb. C to Eb is 3 half steps, and Eb to G is 4. The fifth is still 7 half steps above the root. A third 3 half steps above the root is a minor third, and it makes a minor triad. The two triads differ in one note only: the third.",
+        "A triad is named by its root and the quality of its third. C-E-G is \"C major\", often written C. C-Eb-G is \"C minor\", often written Cm, or Cmi in some textbooks. Some styles use \"m\" or \"min\" for minor. All mean the same thing.",
+        "Play both and listen. They share two notes, and one note moves by a half step, yet they feel different. Many listeners hear major as brighter and minor as darker or sadder. That is how it often sounds to people, not a rule, so decide for yourself."
       ]
     },
     {
       "heading": "",
       "paragraphs": [
-        "Triads can be built on any note of any scale the same way. Next to C major we will meet F major (F-A-C) and G major (G-B-D), which come from the C major scale too."
+        "Triads can be built the same way on any note of any scale. F major (F-A-C) and G major (G-B-D) also come from the C major scale."
       ]
     },
     {
       "heading": "What is not verified",
       "paragraphs": [
-        "Note: Chord symbol conventions vary (C, Cmaj, CM; Cm, Cmin, Cmi, C-). Only two conventions were verified."
+        "Chord symbols vary: C, Cmaj, CM for major, and Cm, Cmin, Cmi, C- for minor. Only two conventions were verified."
       ]
     }
   ],
@@ -69,7 +69,7 @@
       "at": 0,
       "until": 3,
       "kind": "keyboard",
-      "caption": "chord = notes together: C4, E4, G4 press at once, their sound waves sum",
+      "caption": "Chord: C4, E4 and G4 pressed at once; their waves add",
       "data": {
         "from": 60,
         "to": 72,
@@ -85,7 +85,7 @@
       "at": 3,
       "until": 7,
       "kind": "keyboard",
-      "caption": "Scale circles 1-7 appear; 1, 3, 5 pulse, 2, 4, 6, 7 dim: skip one, take one",
+      "caption": "Scale circles 1-7: 1, 3, 5 pulse; skip one, take one",
       "data": {
         "from": 60,
         "to": 71,
@@ -136,7 +136,7 @@
       "at": 10,
       "until": 15,
       "kind": "keyboard",
-      "caption": "major triad: 4 then 3 (count half steps from C to E, then E to G)",
+      "caption": "Major triad: 4 half steps C to E, then 3 to G",
       "data": {
         "from": 60,
         "to": 71,
@@ -173,7 +173,7 @@
       "at": 18,
       "until": 23,
       "kind": "keyboard",
-      "caption": "The E key slides down one half step to Eb: minor triad: 3 then 4. Play C minor",
+      "caption": "E drops to Eb: minor triad, 3 then 4",
       "data": {
         "from": 60,
         "to": 71,
@@ -193,7 +193,7 @@
       "at": 23,
       "until": 27,
       "kind": "text",
-      "caption": "C major (C) and C minor (Cm). Play major, minor, major in turn, 1 s each",
+      "caption": "C major (C) and C minor (Cm), 1 s each, in turn",
       "data": {
         "sequence": [
           "C major",
@@ -309,7 +309,7 @@
       "needs": "notes"
     }
   ],
-  "tryIt": "On the keyboard, press C, E and G together with three fingers (use the white keys). That is C major. Now move only the middle finger one key to the left, onto the black key between D and E (Eb). That is C minor. Switch back and forth three times and listen.",
+  "tryIt": "Press C, E and G together on the white keys: that is C major. Move only the middle finger one key left, onto the black key Eb between D and E: that is C minor. Switch back and forth three times and listen.",
   "check": {
     "q": "Which note of a C triad changes between C major and C minor, and by how much?",
     "a": "The middle note (the third) goes from E to Eb, one half step lower; the root C and fifth G stay."

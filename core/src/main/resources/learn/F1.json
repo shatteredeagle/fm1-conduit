@@ -3,7 +3,7 @@
   "title": "What is a note",
   "minutes": 7,
   "track": "fundamentals",
-  "goal": "Learn that a note is one sound with a pitch (how high or low) and a duration (how long), and learn how notes are named on a keyboard.",
+  "goal": "Learn that a note has a pitch and a duration, and how notes are named on a keyboard.",
   "terms": [
     {
       "term": "Pitch",
@@ -23,11 +23,11 @@
     },
     {
       "term": "Key (on a keyboard)",
-      "def": "one of the pressable levers. White keys and black keys are the two kinds. Example: the key just left of a group of two black keys is a C."
+      "def": "a pressable lever on a keyboard, white or black. Example: the key just left of a group of two black keys is a C."
     },
     {
       "term": "Half step",
-      "def": "the smallest distance between two notes on a standard keyboard, from one key to the very next key (white or black). Example: C to the black key right of it."
+      "def": "the smallest distance between two notes on a standard keyboard: one key to the very next key, white or black. Example: C to the black key right of it."
     },
     {
       "term": "Sharp (#)",
@@ -39,7 +39,7 @@
     },
     {
       "term": "Octave",
-      "def": "the distance from one note to the next note that has the same letter name, above or below. Example: from one C to the next C. Between them there are twelve half steps."
+      "def": "the distance from one note to the next note with the same letter name, above or below. Example: from one C to the next C. It spans twelve half steps."
     },
     {
       "term": "Middle C",
@@ -54,25 +54,25 @@
     {
       "heading": "",
       "paragraphs": [
-        "A note is one sound. Every note has two basic properties. The first is pitch: how high or low it sounds. The second is duration: how long it lasts. If you press one key and hold it, you are playing one note.",
-        "To talk about notes we give them names. In English (and in this app) notes are named with seven letters: A, B, C, D, E, F, G. (Some countries use other names, such as do re mi; they mean the same notes.) After G the pattern starts again at A, higher up. On a keyboard the white keys carry these letters.",
-        "The black keys come in groups of two and then three. Look for a group of two black keys: the white key just to the left of that group is always a C. From C the white keys go C D E F G A B, and then the next C begins again."
+        "A note is one sound. Press one key and hold it, and you play one note. Every note has a pitch and a duration.",
+        "Notes are named with seven letters: A, B, C, D, E, F, G. Some countries use other names, such as do re mi, for the same notes. After G the pattern starts again at A, higher up. On a keyboard the white keys carry these letters.",
+        "The black keys come in groups of two and then three. The white key just left of a group of two black keys is always a C. From C the white keys go C D E F G A B, and then the next C begins."
       ]
     },
     {
       "heading": "",
       "paragraphs": [
-        "Black keys have names too, made from the white-key names plus a sign. A sharp (#) means \"one half step higher\" and a flat (b) means \"one half step lower\". The black key between C and D is called C# when you think of it as C raised, or Db when you think of it as D lowered. It is the same physical key with two names.",
-        "You may notice that E and F have no black key between them, and neither do B and C. That is because those pairs of white keys are already one half step apart. Every other neighbouring pair of white keys has a black key in between.",
-        "An octave is the jump from a note to the next note with the same letter name. From one C up to the next C is an octave, and it contains twelve half steps. Notes an octave apart sound like \"the same note\" at different heights, and the higher one vibrates twice as fast."
+        "Black keys take a white-key name plus a sharp (#) or a flat (b). The black key between C and D is called C# (C raised) or Db (D lowered). It is one key with two names.",
+        "E and F have no black key between them, and neither do B and C. Those white keys are already one half step apart. Every other neighbouring pair of white keys has a black key between.",
+        "Notes an octave apart, such as one C and the next C, sound like the same note at different heights. The higher one vibrates twice as fast."
       ]
     },
     {
       "heading": "",
       "paragraphs": [
-        "Because the same letter names repeat on every octave, we add a number to say which one. This is called scientific pitch notation. The C near the middle of a piano is called C4 (and \"middle C\"), the next C up is C5, the one below is C3. The octave counts from C up to the B above it, then the number goes up at the next C.",
-        "MIDI is the common language synths and keyboards use to talk to each other. In MIDI each key has a number from 0 to 127. Middle C is note 60. Each half step up adds 1, so C#4 is 61, D4 is 62, and so on up to C5 which is 72.",
-        "One warning: all makers agree middle C is MIDI note 60, but not all agree what to call it. Most books, and this app, call it C4. A few makers call the same key C3 (some Yamaha keyboards do this; their manuals say C3 is middle C). If a keyboard or app shows names that are one octave off from this lesson, that is the reason; the key and the MIDI number 60 are the same."
+        "Letter names repeat in every octave, so a number says which one. This is scientific pitch notation. The C near the middle of a piano is C4, also called middle C. The next C up is C5 and the one below is C3. The number counts from C up to the B above it, then goes up again at the next C.",
+        "MIDI is the common language synths and keyboards use to talk to each other. It numbers every key from 0 to 127. Middle C is note 60. Each half step up adds 1, so C#4 is 61, D4 is 62, and C5 is 72.",
+        "All makers agree middle C is MIDI note 60, but not all agree on its name. Most books, and this app, call it C4. A few makers call the same key C3, as some Yamaha keyboards do in their manuals. If a keyboard shows names one octave off from this lesson, that is the reason. The key and the MIDI number 60 stay the same."
       ]
     }
   ],
@@ -81,7 +81,7 @@
       "at": 0,
       "until": 2,
       "kind": "keyboard",
-      "caption": "A moving sound wave above a key: pitch = high/low",
+      "caption": "A moving wave above a key: pitch is high or low",
       "data": {
         "from": 48,
         "to": 72,
@@ -95,7 +95,7 @@
       "at": 2,
       "until": 4,
       "kind": "keyboard",
-      "caption": "A low key and a high key light up in turn: low / high",
+      "caption": "A low key, then a high key: low and high",
       "data": {
         "from": 48,
         "to": 72,
@@ -116,7 +116,7 @@
       "at": 4,
       "until": 6,
       "kind": "keyboard",
-      "caption": "duration = how long: a short bar, then a long bar",
+      "caption": "Duration is how long: a short bar, then a long bar",
       "data": {
         "from": 48,
         "to": 72,
@@ -141,7 +141,7 @@
       "at": 8,
       "until": 13,
       "kind": "keyboard",
-      "caption": "White keys C4 to B4 get letter labels one by one, 0.6 s apart: C D E F G A B. Then C5: C again",
+      "caption": "Letters C D E F G A B, then C at C5",
       "data": {
         "from": 60,
         "to": 72,
@@ -163,7 +163,7 @@
       "at": 13,
       "until": 16,
       "kind": "keyboard",
-      "caption": "2 black keys, then 3 black keys. The white key to the left of the twin group is C",
+      "caption": "Black keys in twos and threes. C is left of the twos.",
       "data": {
         "from": 60,
         "to": 83,
@@ -182,7 +182,7 @@
       "at": 16,
       "until": 20,
       "kind": "keyboard",
-      "caption": "octave = 12 half steps (count 1-12 from C#4 up to C5, 0.25 s each)",
+      "caption": "Octave = 12 half steps, counted from C#4 up to C5",
       "data": {
         "from": 60,
         "to": 72,
@@ -231,7 +231,7 @@
       "at": 23,
       "until": 26,
       "kind": "keyboard",
-      "caption": "E-F and B-C outlined: no black key between, already a half step",
+      "caption": "E-F and B-C: no black key between, already a half step",
       "data": {
         "from": 60,
         "to": 72,
@@ -404,7 +404,7 @@
       "needs": "notes"
     }
   ],
-  "tryIt": "On the keyboard, find a group of two black keys. Press the white key just to its left: that is a C. Play C, then play the very next key to the right (a black key, C#). Then play each white key going up from C to the next C and say the letters out loud. If your keyboard has an octave shift, press it up once and play C again: same letter, higher. Whether the display shows it as C3, C4 or something else depends on the keyboard; you only need to notice that it sounds higher.",
+  "tryIt": "Find a group of two black keys and press the white key just left of it, which is C. Play each white key up from there to the next C, saying the letters aloud. If your keyboard has an octave shift, press it up once and play C again: same letter, higher.",
   "check": {
     "q": "What two things make up a note?",
     "a": "Pitch (how high or low) and duration (how long)."
