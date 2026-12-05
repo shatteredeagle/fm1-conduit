@@ -35,21 +35,21 @@
       "heading": "",
       "paragraphs": [
         "A synth tone with many harmonics passes through a filter. The most common is the low-pass. It reduces frequencies above the cutoff, so the high harmonics fade and the sound gets duller or softer. Turn the cutoff up and more harmonics come through, so the sound gets brighter. Turn it down and the sound gets darker, \"muffled\".",
-        "The cutoff is not a brick wall. The sound is reduced gradually beyond that point."
+        "The cutoff isn't a brick wall: the sound is reduced gradually beyond that point."
       ]
     },
     {
       "heading": "",
       "paragraphs": [
-        "Resonance boosts a narrow band of frequencies right at the cutoff frequency. Low settings are subtle. High settings give a pronounced, whistly peak. On some synths, turning resonance fully up makes the filter \"go into oscillation\": it howls or whistles a sine-like tone on its own. Other synths are built to prevent this.",
-        "A high-pass filter removes the lows. As you raise its cutoff, it removes the fundamental first, then the lower harmonics, leaving the upper harmonics. A band-pass filter keeps only a band of frequencies around the cutoff.",
+        "Resonance boosts a narrow band of frequencies right at the cutoff frequency. Low settings are subtle, and high settings give a pronounced, whistly peak. On some synths, turning resonance fully up makes the filter \"go into oscillation\", so it howls or whistles a sine-like tone on its own. Other synths prevent this.",
+        "A high-pass filter removes the lows. As you raise its cutoff, it removes the fundamental first, then the lower harmonics, leaving the upper harmonics.",
         "Sweeping the cutoff while a note plays, by hand or automatically, gives the familiar \"wow\" of opening and closing. With high resonance the sweep is more obvious, because each harmonic stands out as the peak passes it."
       ]
     },
     {
       "heading": "Still being checked",
       "paragraphs": [
-        "One synth manual says \"Cutoff Frequency\". That other makers say just \"frequency\" is expected but not checked for the FM-1."
+        "One synth manual says \"Cutoff Frequency\". Other makers likely say just \"frequency\", but we haven't checked this for the FM-1."
       ]
     }
   ],
