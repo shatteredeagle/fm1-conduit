@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.2
 - **Back up this unit** now covers GR!MM, JIANT and SLOOP (read-only; each object is read twice and checked against the unit's own checksum). The editors take a backup first for all three.
 - Warning before leaving a custom firmware: says what will be lost or look scrambled, offers **Back up first** when Conduit can read that firmware, and points to Restore factory voices.
 - Editors from sites Conduit has not vetted (everything except GR!MM, SLOOP and JIANT FM) ask for your confirmation once per site before they can touch the unit.

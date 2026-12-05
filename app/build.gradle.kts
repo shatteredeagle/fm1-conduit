@@ -6,7 +6,7 @@ plugins {
 android {
     namespace = "fm1.conduit"
     compileSdk = 36
-    defaultConfig { applicationId = "fm1.conduit"; minSdk = 29; targetSdk = 36; versionCode = 8; versionName = "0.4.1" }
+    defaultConfig { applicationId = "fm1.conduit"; minSdk = 29; targetSdk = 36; versionCode = 9; versionName = "0.4.2" }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_21; targetCompatibility = JavaVersion.VERSION_21 }
     // Release signing comes from the environment (CI secrets, or ~/.config/fm1-conduit/signing.env locally). Without it a
     // release build is simply left unsigned; debug builds are unaffected.
