@@ -31,7 +31,7 @@
       "heading": "",
       "paragraphs": [
         "A sine wave is one smooth vibration with only the fundamental. It sounds pure and plain, and many find it dull after a while.",
-        "You can picture any steady, pitched tone as a sine at the fundamental plus extra sines at 2x, 3x, 4x and so on. These are the harmonics. Bells also contain frequencies that are not whole-number multiples, and those are not harmonics.",
+        "You can picture any steady, pitched tone as a sine at the fundamental plus extra sines at 2x, 3x, 4x and so on. These are the harmonics. Some sounds, such as bells, also contain frequencies that are not whole-number multiples, and those are not harmonics.",
         "Many strong high harmonics make a tone bright or buzzy. Few make it soft or mellow. The pitch stays the same and the timbre changes.",
         "- Sine: the fundamental only.\n- Triangle: the fundamental plus odd harmonics only (3x, 5x, 7x). They fade very fast, as 1 over the harmonic number squared (1/9, 1/25). Softer than a square and closer to a sine.\n- Square: the fundamental plus odd harmonics only, fading as 1 over the harmonic number (1/3, 1/5). That is slower than a triangle. Hollow and reedy, often compared to a clarinet.\n- Sawtooth: every harmonic, fading as 1 over the harmonic number. Bright, which one source calls harsh and clear. A common starting point for subtractive synthesis.\n- Pulse: a square wave is a pulse wave at 50% width. Other widths, such as 10% or 25%, change which harmonics are strong. The timbre moves from hollow to thin and nasal. Moving the width automatically is called pulse width modulation (PWM)."
       ]

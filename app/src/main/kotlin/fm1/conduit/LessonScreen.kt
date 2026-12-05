@@ -75,6 +75,9 @@ fun LessonScreen(vm: ConduitViewModel, lesson: Lesson, firstLesson: Boolean, pro
     val done = progress.isDone(lesson.id)
     var revealed by rememberSaveable(lesson.id) { mutableStateOf(false) }
     var sources by rememberSaveable(lesson.id) { mutableStateOf(false) }
+    var checking by rememberSaveable(lesson.id) { mutableStateOf(false) }
+    // Points still being checked are for the curious: keep them out of the reading flow, one tap away at the bottom.
+    val (checkSecs, bodySecs) = lesson.sections.partition { it.heading.equals("Still being checked", ignoreCase = true) }
     val uri = LocalUriHandler.current
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -100,7 +103,7 @@ fun LessonScreen(vm: ConduitViewModel, lesson: Lesson, firstLesson: Boolean, pro
 
         SelectionContainer {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                for (sec in lesson.sections) {
+                for (sec in bodySecs) {
                     if (sec.heading.isNotBlank()) Text(sec.heading, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 6.dp))
                     for (p in sec.paragraphs) Text(p, style = MaterialTheme.typography.bodyLarge)
                 }
@@ -151,6 +154,13 @@ fun LessonScreen(vm: ConduitViewModel, lesson: Lesson, firstLesson: Boolean, pro
             Icon(Icons.Filled.Check, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text("Mark done")
         } else TextButton({ progress.clear(lesson.id) }) { Text("Mark as not done") }
 
+        if (checkSecs.isNotEmpty()) {
+            Row(Modifier.fillMaxWidth().clickable { checking = !checking }.padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                SectionTitle("Still being checked", Modifier.weight(1f))
+                Icon(if (checking) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown, if (checking) "Hide" else "Show")
+            }
+            if (checking) for (sec in checkSecs) for (p in sec.paragraphs) Text("• $p", style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant, modifier = Modifier.padding(bottom = 4.dp))
+        }
         if (lesson.sources.isNotEmpty()) {
             Row(Modifier.fillMaxWidth().clickable { sources = !sources }.padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 SectionTitle("Sources (${lesson.sources.size})", Modifier.weight(1f))
