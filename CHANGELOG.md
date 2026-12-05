@@ -1,7 +1,10 @@
 # Changelog
 
 ## Unreleased
-- **m-bootloader** (Settings, Bootloader): install Julius Vitkauskas's open-source bootloader from the app. Conduit lists the published releases, offers the latest stable one first (pre-releases are behind a checkbox), downloads it and checks its SHA-256 before anything is sent. It needs the unit on stock V15, and it writes the boot area, which nothing else in Conduit does. **Not yet tried on a real unit.**
+
+## 0.5.2
+- **m-bootloader** (Settings, Bootloader): install Julius Vitkauskas's open-source bootloader from the app. Conduit lists the published releases, offers the latest stable one first (pre-releases are behind a checkbox), downloads it and checks its SHA-256 before anything is sent. It needs the unit on stock V15, and it writes the boot area, which nothing else in Conduit does. Tested on a real FM-1: installed 3.1 from stock V15, and the bootloader's recovery menu opened with PLAY at power-on.
+- The install result says how to check it: PLAY at power-on opens the recovery menu; REC gives a blank-screen download mode.
 - The recovery steps now mention m-bootloader's REC (download mode) and PLAY (recovery menu) keys.
 
 ## 0.5.1
