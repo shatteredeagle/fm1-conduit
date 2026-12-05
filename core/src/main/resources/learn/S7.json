@@ -48,8 +48,8 @@
       "heading": "",
       "paragraphs": [
         "Turning the modulation index up adds more sidebands, so the tone gets brighter and more complex. Turning it down returns toward a plain sine. A filter removes harmonics; FM adds them.",
-        "An FM instrument has several operators, each an oscillator with its own envelope. The algorithm decides which operators modulate which, and which are heard directly (the carriers). The Yamaha DX7 popularised this with six operators and 32 preset algorithms.",
-        "John Chowning developed FM synthesis at Stanford University from the late 1960s, and his paper was published in 1973. Yamaha licensed it, and the DX7 (1983) made FM popular in the 1980s."
+        "An FM instrument has several operators, each an oscillator with its own envelope. The algorithm decides which operators modulate which, and which are heard directly (the carriers). ",
+        "John Chowning developed FM synthesis at Stanford University from the late 1960s, and his paper was published in 1973. Yamaha licensed it. Its DX7 (1983) has six operators and 32 preset algorithms, and made FM popular in the 1980s."
       ]
     },
     {

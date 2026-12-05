@@ -39,7 +39,7 @@
       "heading": "",
       "paragraphs": [
         "A chord is several notes played at the same time. Most textbooks say three or more; some also count two. The simplest and most common kind is the triad: three notes stacked in thirds. To stack in thirds, take a note, skip one, take the next, skip one, take the next.",
-        "The C major scale is C D E F G A B. Its degree 1 is C, degree 3 is E and degree 5 is G. Together, C-E-G is a triad. The notes are the root (C), the third (E) and the fifth (G). Their names count letter names up from the root as 1: C=1, D=2, E=3, F=4, G=5.",
+        "The C major scale is C D E F G A B. Its degree 1 is C, degree 3 is E and degree 5 is G. Together, C-E-G is a triad. The notes are the root (C), the third (E) and the fifth (G). The names count letter names up from the root, with the root as 1: C=1, D=2, E=3, F=4, G=5.",
         "Count half steps on the keyboard. C to E is 4 half steps (C, C#, D, D#, E). E to G is 3. C to G is 7 in all. A third 4 half steps above the root is a major third, and it makes a major triad."
       ]
     },
@@ -206,7 +206,7 @@
   "demos": [
     {
       "id": "F3-a",
-      "label": "C major, C minor, C major, then an arpeggio of root, third, fifth",
+      "label": "C major, C minor, C major, then the root, third and fifth one after another",
       "tempoBpm": 60,
       "events": [
         {

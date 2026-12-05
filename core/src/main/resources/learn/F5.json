@@ -524,7 +524,7 @@
       "needs": "notes"
     }
   ],
-  "tryIt": "Set the app's tempo to 60 BPM. Tap one key once per beat with the click: those are quarter notes, four per measure. Tap twice per beat for eighth notes, eight per measure. Leave out beats 3 and 4 on purpose to play a half rest.",
+  "tryIt": "Start the 60 BPM click track from F4. Tap one key once per beat: those are quarter notes, four per measure. Tap twice per beat for eighth notes, eight per measure. Leave out beats 3 and 4 on purpose to play a half rest.",
   "check": {
     "q": "In 4/4, how many eighth notes fit in one measure, and how many beats is each?",
     "a": "Eight eighth notes fit; each lasts half a beat."

@@ -70,8 +70,8 @@
     {
       "heading": "Still being checked",
       "paragraphs": [
-        "The Yamaha C3 naming comes only from a forum user's post citing a Yamaha SY85 manual, which was not checked. The lesson says \"for example Yamaha\".",
-        "The raw status byte values (0x90 = Note On channel 1, 0x80 = Note Off, 0xB0 = CC) were not verified. The lesson does not state them."
+        "The Yamaha C3 naming comes only from a forum user's post citing a Yamaha SY85 manual, which was not checked.",
+        "The raw status byte values (0x90 = Note On channel 1, 0x80 = Note Off, 0xB0 = CC) were not verified. They are not stated here."
       ]
     }
   ],

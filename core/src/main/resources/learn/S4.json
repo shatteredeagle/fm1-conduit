@@ -30,7 +30,7 @@
     {
       "heading": "",
       "paragraphs": [
-        "Attack, Decay and Release are times. Sustain is a level (a height, such as 0 to 100%). Some documents loosely list sustain among the \"times\", but their detailed definitions treat it as a level.",
+        "Attack, Decay and Release are times. Sustain is a level (a height, such as 0 to 100%). Some guides loosely list sustain with the times, yet define it as a level.",
         "What happens on one note:\n1. You press the key. The level climbs from silence to its peak. Attack is how long that takes.\n2. The level falls from the peak to the sustain level. Decay is how long that takes.\n3. While you hold the key, the level stays at the sustain level, however long you hold it. Sustain has no length of its own; your finger sets it.\n4. When you let go, the level falls to silence. Release is how long that takes.",
         "If sustain is at maximum, the level never drops after the peak, so decay has nothing to do. If sustain is at zero, the sound dies away after the decay even while you hold the key. That gives a piano-like envelope."
       ]

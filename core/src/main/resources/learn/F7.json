@@ -585,7 +585,7 @@
       "needs": "notes"
     }
   ],
-  "tryIt": "Ask the app to show the 16 steps. Tap steps 1, 5, 9 and 13 on and press play: you hear one hit on each beat. Put steps 3, 7, 11 and 15 on another sound to hear hits halfway between the beats. Then play C, D, E on the keyboard, one note per beat to the click: that is a three-note sequence.",
+  "tryIt": "On a drum machine or sequencer app with 16 steps, switch steps 1, 5, 9 and 13 on and press play: you hear one hit on each beat. Put steps 3, 7, 11 and 15 on another sound to hear hits halfway between the beats. Or play C, D, E on a keyboard, one note per beat to a click: that is a three-note sequence.",
   "check": {
     "q": "In a 16-step sequencer playing in 4/4, how long is one step, and which steps fall on the four beats?",
     "a": "One step is a sixteenth note (a quarter of a beat). Steps 1, 5, 9 and 13 fall on the beats."
