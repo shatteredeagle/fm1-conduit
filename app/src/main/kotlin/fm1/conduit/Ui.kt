@@ -569,14 +569,13 @@ private fun SettingsScreen(vm: ConduitViewModel) {
             Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Switch(vm.alertsEnabled, { vm.setAlerts(it) })
-                    Text("Alert me when a newer build of the firmware I installed is listed (checked daily)", style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
+                    Text("Alert me about updates to my firmware and to Conduit (checked daily)", style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
                 }
-                var feed by remember { mutableStateOf(vm.feedUrl) }
-                OutlinedTextField(feed, { feed = it; vm.setFeed(it) }, Modifier.fillMaxWidth(), singleLine = true, label = { Text("App update feed (https://…/latest.json)") })
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedButton({ vm.checkAppUpdate() }) { Text("Check for app update") }
-                    vm.appUpdate?.let { f -> Button({ vm.installAppUpdate() }) { Text("Install ${f.version}") } }
+                    Button({ vm.checkAppUpdate() }) { Text("Check for updates") }
+                    OutlinedButton({ uri.openUri(Links.REPO) }) { Text("Open GitHub") }
                 }
+                vm.appUpdate?.let { f -> Button({ vm.installAppUpdate() }, Modifier.fillMaxWidth()) { Text("Install version ${f.version}") } }
                 if (vm.appUpdateMsg.isNotEmpty()) Text(vm.appUpdateMsg, style = MaterialTheme.typography.bodySmall)
                 vm.appUpdate?.notes?.takeIf { it.isNotBlank() }?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant) }
                 Text("The first time, Android may ask you to allow installs from this app, and Google Play Protect may ask to scan the update. Samsung's Auto Blocker, if on, blocks updates like this.",

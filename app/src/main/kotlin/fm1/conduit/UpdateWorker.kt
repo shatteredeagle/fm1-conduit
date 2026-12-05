@@ -23,9 +23,8 @@ class UpdateWorker(private val ctx: Context, params: WorkerParameters) : Corouti
                 }
             }
         }
-        val feedUrl = prefs.getString("feed_url", "").orEmpty()
-        if (feedUrl.isNotBlank() && SelfUpdate.validFeedUrl(feedUrl)) runCatching {
-            val feed = SelfUpdate.parse(Http.getText(feedUrl))
+        runCatching {
+            val feed = SelfUpdate.parse(Http.getText(Links.FEED))
             if (SelfUpdate.isNewer(SelfUpdater.currentVersionCode(ctx), feed) && prefs.getInt("notified_app", 0) != feed.versionCode) {
                 Notifications.updateAlert(ctx, 21, "FM-1 Conduit ${feed.version} is available", feed.notes.ifBlank { "Open the app to update." })
                 prefs.edit().putInt("notified_app", feed.versionCode).apply()

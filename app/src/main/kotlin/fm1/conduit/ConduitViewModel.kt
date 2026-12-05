@@ -71,7 +71,6 @@ class ConduitViewModel(app: Application) : AndroidViewModel(app) {
     val history = InstallHistory(File(app.filesDir, "history.json"))
     var historyList by mutableStateOf<List<InstalledRecord>>(emptyList()); private set
     var alertsEnabled by mutableStateOf(prefs.getBoolean("alerts", true)); private set
-    var feedUrl by mutableStateOf(prefs.getString("feed_url", "") ?: ""); private set
     var appUpdate by mutableStateOf<AppFeed?>(null); private set
     var appUpdateMsg by mutableStateOf(""); private set
     var showAdd by mutableStateOf(false)
@@ -92,14 +91,11 @@ class ConduitViewModel(app: Application) : AndroidViewModel(app) {
 
     // ---- settings, alerts, self-update ----
     fun setAlerts(on: Boolean) { alertsEnabled = on; prefs.edit().putBoolean("alerts", on).apply(); UpdateWorker.schedule(ctx, on) }
-    fun setFeed(url: String) { feedUrl = url.trim(); prefs.edit().putString("feed_url", feedUrl).apply(); appUpdate = null; appUpdateMsg = "" }
 
     fun checkAppUpdate() {
-        if (feedUrl.isBlank()) { appUpdateMsg = "Enter an update feed address first."; return }
-        if (!SelfUpdate.validFeedUrl(feedUrl)) { appUpdateMsg = "The feed must be an https address (or on your home network)."; return }
         appUpdateMsg = "Checking…"
         viewModelScope.launch {
-            val r = withContext(Dispatchers.IO) { runCatching { SelfUpdate.parse(Http.getText(feedUrl)) } }
+            val r = withContext(Dispatchers.IO) { runCatching { SelfUpdate.parse(Http.getText(Links.FEED)) } }
             r.onSuccess { f ->
                 val cur = SelfUpdater.currentVersionCode(ctx)
                 if (SelfUpdate.isNewer(cur, f)) { appUpdate = f; appUpdateMsg = "Version ${f.version} is available." } else { appUpdate = null; appUpdateMsg = "FM-1 Conduit is up to date." }
@@ -112,7 +108,7 @@ class ConduitViewModel(app: Application) : AndroidViewModel(app) {
         appUpdateMsg = "Downloading ${f.version}…"
         viewModelScope.launch {
             val r = withContext(Dispatchers.IO) { runCatching {
-                val url = SelfUpdate.apkUrl(feedUrl, f)
+                val url = SelfUpdate.apkUrl(Links.FEED, f)
                 downloadVerified(url, f.sha256, f.size, File(ctx.cacheDir, "updates/conduit-${f.version.filter { c -> c.isLetterOrDigit() || c in ".-_" }.ifEmpty { "new" }}.apk"), maxBytes = MAX_APK_BYTES)
             } }
             r.onSuccess { apk -> appUpdateMsg = withContext(Dispatchers.IO) { SelfUpdater.install(ctx, apk) } ?: "Confirm the update in the system screen." }
