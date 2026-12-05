@@ -1,0 +1,4 @@
+{"id":"test-lesson","title":"Test","minutes":5,"track":"fundamentals","goal":"g",
+ "animation":[{"at":0,"until":4,"kind":"text","caption":"hi"}],
+ "demos":[{"id":"d","label":"l","tempoBpm":120,"events":[{"beat":0,"a":60}]}],
+ "sources":[{"claim":"c","urls":["https://example.com"]}]}
