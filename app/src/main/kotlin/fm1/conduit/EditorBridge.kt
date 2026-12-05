@@ -85,6 +85,7 @@ class EditorBridge(
         if (!trusted() || id != "out0") return
         val a = json.trim('[', ']').split(',').filter { it.isNotBlank() }.map { it.trim().toInt() and 0xFF }
         val bytes = ByteArray(a.size) { a[it].toByte() }
+        if (!fm1.core.MidiPolicy.allowedFromPage(bytes)) return   // never pass the firmware-update trigger or base erase/write frames from a web page
         val port = inPort ?: return
         var o = 0
         try { while (o < bytes.size) { val n = minOf(960, bytes.size - o); port.send(bytes, o, n); o += n } } catch (_: java.io.IOException) { }
