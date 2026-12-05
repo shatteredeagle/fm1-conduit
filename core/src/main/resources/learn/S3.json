@@ -3,7 +3,7 @@
   "title": "The oscillator and a voice",
   "minutes": 4,
   "track": "synth",
-  "goal": "Follow the classic subtractive path. An oscillator makes a raw tone, a filter shapes its colour, and an amplifier driven by an envelope shapes its volume over time. The key sets the pitch.",
+  "goal": "Follow the classic subtractive path: a key sets an oscillator's pitch, a filter shapes the colour, and an envelope-driven amplifier shapes the volume.",
   "terms": [
     {
       "term": "Oscillator",
@@ -34,8 +34,8 @@
     {
       "heading": "",
       "paragraphs": [
-        "Think of one note as a short assembly line.\n1. Oscillator: creates the raw tone, such as a sawtooth. The key you press sets its frequency, which is the pitch.\n2. Filter: cuts away frequencies you do not want, which changes the brightness (next lessons).\n3. Amplifier: sets the volume. An envelope generator drives it, so the volume rises and falls over time the way a real instrument's does.",
-        "The filter removes (\"subtracts\") parts of a rich tone, so this design is called subtractive synthesis. Most synthesizers follow a broadly similar design. Others, such as FM (covered later), build sound differently."
+        "Think of one note as a short assembly line.\n1. Oscillator: makes the raw tone, such as a sawtooth. The key you press sets its frequency, which is the pitch.\n2. Filter: cuts away frequencies you don't want, which changes the brightness (next lessons).\n3. Amplifier: sets the volume. An envelope generator drives it, so the volume rises and falls over time the way a real instrument's does.",
+        "Because the filter removes (\"subtracts\") parts of a rich tone, this design is called subtractive synthesis. Most synthesizers follow a broadly similar design, but others, such as FM (covered later), build sound differently."
       ]
     },
     {
@@ -146,7 +146,7 @@
       "needs": "notes"
     }
   ],
-  "tryIt": "- Play three different keys. Only the pitch changes.\n- If your synth has a waveform choice, a filter cutoff knob and envelope knobs, find each and name its place in the chain.",
+  "tryIt": "- Play three different keys. Only the pitch changes.\n- If your synth has a waveform choice, a cutoff knob and envelope knobs, find each and name its place in the chain.",
   "check": {
     "q": "In the classic chain, which part decides the pitch you hear and which part decides how the volume changes over time?",
     "a": "The oscillator (driven by the key) sets pitch; the amplifier, controlled by the envelope, sets the volume over time."

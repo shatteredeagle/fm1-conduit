@@ -3,7 +3,7 @@
   "title": "Sound is vibration",
   "minutes": 4,
   "track": "synth",
-  "goal": "Learn that sound is a vibration. How fast it vibrates (frequency, in Hz) sets the pitch; how big the vibration is (amplitude) sets the loudness.",
+  "goal": "Learn that sound is a vibration: its speed (frequency, in Hz) sets the pitch, and its size (amplitude) sets the loudness.",
   "terms": [
     {
       "term": "Vibration",
@@ -35,15 +35,15 @@
       "heading": "",
       "paragraphs": [
         "Every sound starts with something vibrating: a guitar string, a speaker cone, a throat. The vibration pushes the air back and forth, and your ear picks up the movement.",
-        "How fast the vibration repeats is its frequency. A low note might vibrate 100 times a second (100 Hz). A high note vibrates thousands of times a second. More cycles per second sounds higher in pitch.",
+        "How fast the vibration repeats is its frequency. A low note might vibrate 100 times a second (100 Hz). A high note vibrates thousands of times a second.",
         "The size of each swing is its amplitude. With the frequency fixed, a bigger amplitude sounds louder.",
-        "Pitch and loudness are what you hear; frequency and amplitude are what you measure. They match closely but not perfectly. For example, doubling the amplitude does not sound exactly twice as loud."
+        "Pitch and loudness are what you hear; frequency and amplitude are what you measure. They match closely but not perfectly: doubling the amplitude doesn't sound exactly twice as loud."
       ]
     },
     {
       "heading": "",
       "paragraphs": [
-        "Musicians use a reference: the A above middle C (A4) is 440 Hz. Double a frequency and the note name stays the same, one octave higher: 880 Hz is A5. Halve it to go one octave down: 220 Hz is the A below A4.",
+        "Musicians use a reference: the A above middle C (A4) is 440 Hz. Double a frequency and the note keeps its name, one octave higher: 880 Hz is A5. Halve it to go one octave down: 220 Hz is the A below A4.",
         "People hear roughly 20 Hz to 20,000 Hz. Below about 20 Hz you hear separate pulses instead of a pitch."
       ]
     },

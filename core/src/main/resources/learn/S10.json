@@ -3,7 +3,7 @@
   "title": "MIDI basics",
   "minutes": 7,
   "track": "synth",
-  "goal": "Learn that MIDI sends messages, not sound. Note on/off messages carry a note number and velocity on one of 16 channels. Control change messages move a knob only if the instrument is built to respond.",
+  "goal": "Learn that MIDI sends messages, not sound: note on/off with velocity on 16 channels, and control changes that work only if the instrument responds.",
   "terms": [
     {
       "term": "MIDI",
@@ -46,32 +46,32 @@
     {
       "heading": "",
       "paragraphs": [
-        "MIDI is messages, not audio. A MIDI cable or file carries instructions (\"play this note, this hard\"). The instrument that receives them makes the sound.",
+        "MIDI carries messages, not audio. A MIDI cable or file holds instructions (\"play this note, this hard\"), and the instrument that receives them makes the sound.",
         "Pressing a key sends Note On; releasing it sends Note Off. Each carries a note number and a velocity.",
-        "There are 128 notes, numbered 0 to 127. Middle C is note 60. Octave names differ between makers. Note 60 is called C4 in scientific pitch naming (used by this app). Some equipment calls it C3 (for example Yamaha) and some C5. The note number is always 60; only the label changes."
+        "There are 128 notes, numbered 0 to 127. Middle C is note 60. Octave names differ between makers. Scientific pitch naming (used by this app) calls it C4. Some equipment calls it C3 (for example Yamaha) and some C5. The note number is always 60; only the label changes."
       ]
     },
     {
       "heading": "",
       "paragraphs": [
-        "A Note On with velocity 0 counts as a Note Off. Keyboards that cannot sense key force send a fixed 64. What velocity changes (loudness, brightness, or nothing) depends on the sound.",
-        "Messages are tagged with a channel, so one cable can carry several instruments' parts. Your screen shows channels 1 to 16. Inside the message they are numbered 0 to 15 (channel 1 is 0).",
+        "A Note On with velocity 0 counts as a Note Off. Keyboards that can't sense key force send a fixed 64. What velocity changes (loudness, brightness, or nothing) depends on the sound.",
+        "Messages are tagged with a channel, so one cable can carry several instruments' parts. Your screen shows channels 1 to 16. Inside the message they're numbered 0 to 15 (channel 1 is 0).",
         "Many keyboard controls, such as the mod wheel, pedals and knobs, send CC. Controller numbers 120 to 127 are reserved for special \"channel mode\" messages, so ordinary controls use 0 to 119.",
-        "What a given CC does depends on the instrument. Some numbers have common meanings, but devices do not respond to every MIDI message. A CC moves a setting only if the instrument is made, or set up, to respond to that number. The instrument's manual has a \"MIDI implementation\" chart saying which it does."
+        "What a given CC does depends on the instrument. Some numbers have common meanings, but devices don't respond to every MIDI message. A CC moves a setting only if the instrument is made, or set up, to respond to that number. The instrument's manual has a \"MIDI implementation\" chart that lists which it does."
       ]
     },
     {
       "heading": "",
       "paragraphs": [
-        "Today USB is a very common connection to computers, tablets and phones. Most USB-MIDI devices are \"class compliant\": the operating system's built-in driver can handle them without extra software.",
+        "USB is a very common connection to computers, tablets and phones. Most USB-MIDI devices are \"class compliant\", so the operating system's built-in driver can handle them without extra software.",
         "USB is much faster than the 5-pin cable, so one USB cable can carry multiple ports of 16 channels. A 5-pin cable carries one set of 16 channels."
       ]
     },
     {
       "heading": "Still being checked",
       "paragraphs": [
-        "The Yamaha C3 naming comes only from a forum user's post citing a Yamaha SY85 manual, which was not checked.",
-        "The raw status byte values (0x90 = Note On channel 1, 0x80 = Note Off, 0xB0 = CC) were not verified. They are not stated here."
+        "The Yamaha C3 naming comes only from a forum user's post citing a Yamaha SY85 manual, which we haven't checked.",
+        "The raw status byte values (0x90 = Note On channel 1, 0x80 = Note Off, 0xB0 = CC) weren't verified, so they aren't stated here."
       ]
     }
   ],
@@ -199,7 +199,7 @@
       "needs": "notes"
     }
   ],
-  "tryIt": "- If your keyboard is velocity-sensitive, press a key lightly then firmly and see if loudness or brightness changes.\n- If your instrument or app shows a MIDI monitor, watch the note numbers and find which one is middle C on your keyboard.\n- Check the manual's MIDI implementation chart for the CC numbers it responds to.",
+  "tryIt": "- If your keyboard is velocity-sensitive, press a key lightly then firmly and see if loudness or brightness changes.\n- If your instrument or app shows a MIDI monitor, watch the note numbers. Find which one is middle C on your keyboard.\n- Check the manual's MIDI implementation chart for the CC numbers it responds to.",
   "check": {
     "q": "A keyboard displays \"channel 1\". What number is actually inside the MIDI message?",
     "a": "0 (channels are shown as 1-16 but sent as 0-15)."

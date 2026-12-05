@@ -47,10 +47,10 @@
       "heading": "",
       "paragraphs": [
         "Delay copies the sound and plays it again later, as an echo. The delay time sets the gap between repeats. A very short time, up to about 50 ms, thickens the sound. Longer times give separate echoes.",
-        "Feedback sets how many repeats you get: the higher it is, the more echoes. Very high feedback can build up into squealing, so turn it down.",
-        "Reverb imitates a space. A reverb effect fakes the thousands of tiny echoes a real room makes as sound bounces off its surfaces.",
-        "Room size and decay time together decide how long the tail lasts. In general a bigger space gives a longer tail. Pre-delay is a small gap between the dry sound and the start of the reverb.",
-        "A mix of 0% wet is all dry, and 100% is all effect. On a synth you usually set the mix somewhere in between. One mixing rule of thumb is below about 30% on insert effects."
+        "Feedback sets how many repeats you get. Very high feedback can build up into squealing, so turn it down.",
+        "Reverb imitates a space by faking the thousands of tiny echoes a real room makes as sound bounces off its surfaces.",
+        "Room size and decay time together decide how long the tail lasts, and in general a bigger space gives a longer tail. Pre-delay is a small gap between the dry sound and the start of the reverb.",
+        "A mix of 0% wet is all dry, and 100% is all effect. You usually set the mix somewhere in between. One mixing rule of thumb is to keep insert effects below about 30%."
       ]
     },
     {

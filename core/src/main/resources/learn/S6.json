@@ -34,21 +34,21 @@
     {
       "heading": "",
       "paragraphs": [
-        "An LFO is the same idea as the audio oscillator, but slow. It is typically below about 20 Hz, so you do not hear it as a note. You hear what it does to something else. Two controls set it: rate (how many wobbles per second) and depth (how big each wobble is).",
+        "An LFO is the same idea as the audio oscillator, but slow. It's typically below about 20 Hz, so you don't hear it as a note. You hear what it does to something else. Two controls set it: rate (how many wobbles per second) and depth (how big each wobble is).",
         "What it can steer:\n- Pitch: gives vibrato.\n- Amplitude (volume): gives tremolo.\n- Filter cutoff: slow rates give a gradual sweep; faster rates give a wobble or wah-wah sound."
       ]
     },
     {
       "heading": "",
       "paragraphs": [
-        "The useful movements for expression are slow. A singer's vibrato is roughly 4 to 7 wobbles per second. At the right speed you hear a wobble. If the LFO ran at audio speed, it would create new tones instead. That is the idea behind FM (lesson S7)."
+        "Expressive movements are slow: a singer's vibrato is roughly 4 to 7 wobbles per second. If the LFO ran at audio speed, it would create new tones instead. That's the idea behind FM (lesson S7)."
       ]
     },
     {
       "heading": "Still being checked",
       "paragraphs": [
-        "The 20 Hz limit is only typical. Some synths' LFOs run faster.",
-        "Not every maker calls it depth. Others say amount or intensity, and one source says the term is not used."
+        "The 20 Hz limit is only typical, and some synths' LFOs run faster.",
+        "Not every maker calls it depth. Others say amount or intensity, and one source says the term isn't used."
       ]
     }
   ],
@@ -129,7 +129,7 @@
       "needs": "notes"
     }
   ],
-  "tryIt": "- If your keyboard has a modulation wheel, try it on a held note. It often controls vibrato depth, but the assignment varies by instrument.\n- With an LFO on pitch, turn the rate up slowly and listen for where a wobble starts to blur into something new.",
+  "tryIt": "- If your keyboard has a modulation wheel, try it on a held note. It often controls vibrato depth, but the assignment varies by instrument.\n- With an LFO on pitch, turn the rate up slowly. Listen for where the wobble blurs into something new.",
   "check": {
     "q": "What does the \"depth\" control change?",
     "a": "How much the LFO changes its target (how big the wobble is)."
