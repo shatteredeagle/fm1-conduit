@@ -48,6 +48,12 @@
       ]
     },
     {
+      "heading": "On the FM-1",
+      "paragraphs": [
+        "On the FM-1 (stock firmware): the sequencer has 16 steps and stores 16 patterns. Press SEQ, then REC to record notes. PLAY/STOP starts and stops playback."
+      ]
+    },
+    {
       "heading": "Still being checked",
       "paragraphs": [
         "Looping back after the last step is standard behaviour, but only one source says so outright. Manuals only imply it.",

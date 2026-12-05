@@ -74,6 +74,12 @@
         "MIDI is the standard way synths and keyboards talk to each other. It numbers every key from 0 to 127. Middle C is note 60. Each half step up adds 1, so C#4 is 61, D4 is 62, and C5 is 72.",
         "All makers agree middle C is MIDI note 60, but not on its name. Most books, and this app, call it C4. A few makers call the same key C3, as some Yamaha keyboards do in their manuals. If a keyboard shows names one octave off from this lesson, that's why. The key and the MIDI number 60 don't change."
       ]
+    },
+    {
+      "heading": "On the FM-1",
+      "paragraphs": [
+        "On the FM-1 (stock firmware): the unit has 27 keys. At octave 0 they cover roughly F3 to G5. OCT- and OCT+ shift the keyboard one octave per press, up to three each way."
+      ]
     }
   ],
   "animation": [

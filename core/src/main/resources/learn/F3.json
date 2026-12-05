@@ -52,6 +52,12 @@
       ]
     },
     {
+      "heading": "On the FM-1",
+      "paragraphs": [
+        "On the FM-1 (stock firmware): POLY mode plays up to 12 notes at once, so chords work. MONO mode plays one note at a time."
+      ]
+    },
+    {
       "heading": "Still being checked",
       "paragraphs": [
         "Chord symbols vary: C, Cmaj, CM for major, and Cm, Cmin, Cmi, C- for minor. Only two of these styles were checked against sources."
