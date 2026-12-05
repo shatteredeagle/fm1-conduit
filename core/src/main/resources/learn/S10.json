@@ -48,7 +48,7 @@
       "paragraphs": [
         "MIDI carries messages, not audio. A MIDI cable or file holds instructions (\"play this note, this hard\"), and the instrument that receives them makes the sound.",
         "Pressing a key sends Note On; releasing it sends Note Off. Each carries a note number and a velocity.",
-        "There are 128 notes, numbered 0 to 127. Middle C is note 60. Octave names differ between makers. Scientific pitch naming (used by this app) calls note 60 C4. Some equipment calls it C3 (for example Yamaha) and some C5. The note number is always 60; only the label changes."
+        "There are 128 notes, numbered 0 to 127. Middle C is note 60. Octave names differ between makers. Scientific pitch naming (used by this app) calls note 60 C4. Some gear calls it C3 or C5. The note number is always 60; only the label changes."
       ]
     },
     {
@@ -61,16 +61,8 @@
       ]
     },
     {
-      "heading": "",
-      "paragraphs": [
-        "USB is a very common connection to computers, tablets and phones. Most USB-MIDI devices are \"class compliant\", so the operating system's built-in driver can handle them without extra software.",
-        "USB is much faster than the 5-pin cable, so one USB cable can carry multiple ports of 16 channels. A 5-pin cable carries one set of 16 channels."
-      ]
-    },
-    {
       "heading": "Still being checked",
       "paragraphs": [
-        "The Yamaha C3 naming comes only from a forum user's post citing a Yamaha SY85 manual, which we haven't checked.",
         "The raw status byte values (0x90 = Note On channel 1, 0x80 = Note Off, 0xB0 = CC) weren't verified, so they aren't stated here."
       ]
     }
