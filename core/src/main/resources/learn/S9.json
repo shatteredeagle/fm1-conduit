@@ -3,7 +3,7 @@
   "title": "Polyphony and voices",
   "minutes": 4,
   "track": "synth",
-  "goal": "Understand monophonic vs polyphonic, what \"6 voices\" means, and what happens when you play more notes than there are voices.",
+  "goal": "Learn monophonic versus polyphonic, what \"6 voices\" means, and what happens when you play more notes than there are voices.",
   "terms": [
     {
       "term": "Monophonic",
@@ -30,23 +30,24 @@
     {
       "heading": "",
       "paragraphs": [
-        "A monophonic synth makes one note at a time: press a second key and it replaces or changes the first. Good for bass lines and leads.",
-        "A polyphonic synth gives each note its own voice, so you can play chords. \"6 voices\" means up to six notes can sound at once.",
-        "One caution: the number can be lower than it seems if a patch uses several oscillators for one note (for example, layering) because that can use up voices faster. Whether that happens depends on the instrument."
+        "On a monophonic synth, pressing a second key replaces or changes the first note. This suits bass lines and leads.",
+        "A polyphonic synth gives each note its own voice, so you can play chords.",
+        "A patch that uses several oscillators for one note, such as layering, uses up voices faster. So the number can be lower than it seems. Whether that happens depends on the instrument."
       ]
     },
     {
       "heading": "",
       "paragraphs": [
-        "Press a seventh key on a 6-voice synth and all six voices are busy. The synth must choose. A common approach (voice stealing) is to cut off the earliest-played note that is still sounding and give its voice to the new note; many designs prefer to steal a note that is already fading out after its key was released. Other priorities exist: some synths ignore new notes while all voices are busy, and some drop the highest or lowest note instead. So what you hear varies by instrument.",
-        "A voice is not free until its note has finished its release (fade-out), which can be well after you let go of the key. That is why fast playing with long releases can run out of voices quicker than expected."
+        "With a seventh key on a 6-voice synth, all six voices are busy and the synth must choose. One common approach, voice stealing, cuts off the earliest-played note that is still sounding. It gives that voice to the new note. Many designs prefer to steal a note that is already fading out after its key was released.",
+        "Other priorities exist. Some synths ignore new notes while all voices are busy. Some drop the highest or lowest note instead. So what you hear varies by instrument.",
+        "A voice is not free until its note has finished its release (fade-out). That can be well after you let go of the key. So fast playing with long releases can run out of voices sooner than expected."
       ]
     },
     {
       "heading": "What is not verified",
       "paragraphs": [
-        "Note: Which stealing rule the FM-1 uses is unknown.",
-        "Note: \"Great for bass and lead lines\" for monophonic is common knowledge, not sourced."
+        "Which stealing rule the FM-1 uses is unknown.",
+        "That a monophonic synth suits bass and lead lines is common knowledge, not sourced."
       ]
     }
   ],
@@ -55,7 +56,7 @@
       "at": 0,
       "until": 4,
       "kind": "text",
-      "caption": "Six empty slots V1 to V6 on the right, a keyboard on the left",
+      "caption": "Six empty slots V1 to V6; a keyboard on the left",
       "data": {
         "slots": 6
       }
@@ -64,7 +65,7 @@
       "at": 4,
       "until": 10,
       "kind": "keyboard",
-      "caption": "Press keys one by one: each key lights and fills the next slot with a coloured block. Notes 1-6",
+      "caption": "Press keys 1 to 6 in turn: each fills the next slot",
       "data": {
         "from": 60,
         "to": 79,
@@ -93,7 +94,7 @@
       "at": 14,
       "until": 20,
       "kind": "keyboard",
-      "caption": "Press a 7th key: the oldest note (V1) is replaced by the new one. Oldest note stolen (one common rule)",
+      "caption": "A 7th key: the oldest note (V1) is replaced. One common rule",
       "data": {
         "from": 60,
         "to": 83,
@@ -109,7 +110,7 @@
       "at": 20,
       "until": 24,
       "kind": "text",
-      "caption": "or the new note is ignored (the 7th key flashes but no slot fills)",
+      "caption": "Or the new note is ignored: the 7th key only flashes",
       "data": {
         "ignored": true
       }
@@ -181,7 +182,7 @@
       "needs": "notes"
     }
   ],
-  "tryIt": "- On a keyboard, hold down one key, then add others one at a time. Count how many you can hear before a note is dropped or ignored.\n- Try with a very short release and then a long one.",
+  "tryIt": "- On a keyboard, hold one key, then add others one at a time. Count how many you hear before a note is dropped or ignored.\n- Try again with a very short release, then a long one.",
   "check": {
     "q": "What does \"6 voices\" mean?",
     "a": "Up to six notes can sound at the same time."

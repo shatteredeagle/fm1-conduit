@@ -3,7 +3,7 @@
   "title": "MIDI basics",
   "minutes": 7,
   "track": "synth",
-  "goal": "Understand that MIDI sends messages (not sound): note on/off with a note number and velocity, on one of 16 channels, plus control change messages that can move a knob only if the instrument is built to respond.",
+  "goal": "Learn that MIDI sends messages, not sound: note on/off with a note number and velocity, on one of 16 channels, plus control change messages that move a knob only if the instrument is built to respond.",
   "terms": [
     {
       "term": "MIDI",
@@ -46,30 +46,32 @@
     {
       "heading": "",
       "paragraphs": [
-        "MIDI is messages, not audio. A MIDI cable or file carries instructions (\"play this note, this hard\") and the instrument that receives them makes the actual sound. Sound On Sound: \"MIDI is not a means of transmitting audible sounds — it is a means of transmitting instructions or messages.\" Wikipedia: \"MIDI records the messages and information about their notes and not the specific sounds\".",
-        "Note On and Note Off. Pressing a key sends Note On; releasing sends Note Off. Each carries a note number and a velocity.",
-        "Note numbers 0-127. There are 128 notes. Middle C is note 60. The octave names differ between makers: note 60 is called C4 in scientific pitch naming (used by this app), but some equipment calls it C3 (for example Yamaha) and some C5. The note number is always 60; only the label changes."
+        "MIDI is messages, not audio. A MIDI cable or file carries instructions (\"play this note, this hard\"). The instrument that receives them makes the sound.",
+        "Note On and Note Off each carry a note number and a velocity.",
+        "There are 128 notes. Middle C is note 60. Octave names differ between makers. Note 60 is called C4 in scientific pitch naming (used by this app). Some equipment calls it C3 (for example Yamaha) and some C5. The note number is always 60; only the label changes."
       ]
     },
     {
       "heading": "",
       "paragraphs": [
-        "Velocity shows how hard the key was hit, up to 127. A Note On with velocity 0 counts as a Note Off. (Keyboards that cannot sense key force send a fixed 64.) What velocity changes (loudness, brightness, or nothing) depends on the sound.",
-        "Channels 1-16. Messages are tagged with a channel so one cable can carry several instruments' parts. Your screen shows channels 1-16, but inside the message they are numbered 0-15 (channel 1 is 0).",
-        "Control Change. A CC has a controller number and a value (0-127). Many controls on a keyboard (wheels, pedals, knobs) send CC. Controller numbers 120-127 are reserved for special \"channel mode\" messages (so ordinary controls use 0-119). What a given CC does depends on the instrument: some numbers have common meanings, but devices do not respond to every MIDI message, so a CC moves a setting only if the instrument is made (or set up) to respond to that number. The instrument's manual has a \"MIDI implementation\" chart saying which it does."
+        "A Note On with velocity 0 counts as a Note Off. Keyboards that cannot sense key force send a fixed 64. What velocity changes (loudness, brightness, or nothing) depends on the sound.",
+        "Messages are tagged with a channel, so one cable can carry several instruments' parts. Your screen shows channels 1 to 16. Inside the message they are numbered 0 to 15 (channel 1 is 0).",
+        "Wheels, pedals and knobs on a keyboard send CC. Controller numbers 120 to 127 are reserved for special \"channel mode\" messages, so ordinary controls use 0 to 119.",
+        "What a given CC does depends on the instrument. Some numbers have common meanings, but devices do not respond to every MIDI message. A CC moves a setting only if the instrument is made, or set up, to respond to that number. The instrument's manual has a \"MIDI implementation\" chart saying which it does."
       ]
     },
     {
       "heading": "",
       "paragraphs": [
-        "USB-MIDI vs 5-pin. The older 5-pin DIN cable was the original way to connect gear. Today USB is a very common connection to computers, tablets and phones. USB-MIDI devices are \"class compliant\": the operating system's built-in driver can handle them without extra software. USB is much faster than the 5-pin cable, so one USB cable can carry multiple ports of 16 channels. (A 5-pin cable carries one set of 16 channels.)"
+        "Today USB is a very common connection to computers, tablets and phones. USB-MIDI devices are \"class compliant\": the operating system's built-in driver can handle them without extra software.",
+        "USB is much faster than the 5-pin cable, so one USB cable can carry multiple ports of 16 channels. A 5-pin cable carries one set of 16 channels."
       ]
     },
     {
       "heading": "What is not verified",
       "paragraphs": [
-        "Note: The Yamaha C3 naming comes only from a user post on the MIDI Association forum citing a Yamaha SY85 manual (manual not fetched); the lesson says \"for example Yamaha\".",
-        "Note: Status byte values (0x90 = Note On channel 1, 0x80 = Note Off, 0xB0 = CC) were not fetched verbatim and are not stated in the lesson."
+        "The Yamaha C3 naming comes only from a forum user's post citing a Yamaha SY85 manual, which was not checked. The lesson says \"for example Yamaha\".",
+        "The raw status byte values (0x90 = Note On channel 1, 0x80 = Note Off, 0xB0 = CC) were not verified. The lesson does not state them."
       ]
     }
   ],
@@ -78,7 +80,7 @@
       "at": 0,
       "until": 5,
       "kind": "text",
-      "caption": "A keyboard sends a small envelope (message) along a cable to a synth box: message, not sound",
+      "caption": "A keyboard sends a cable message to a synth: not sound",
       "data": {
         "diagram": "keyboard > cable > synth"
       }
@@ -87,7 +89,7 @@
       "at": 5,
       "until": 12,
       "kind": "text",
-      "caption": "Key down: Note On | note 60 | velocity 100 | channel 1. Key up: Note Off | note 60 | channel 1",
+      "caption": "Note On 60, velocity 100, channel 1; Note Off 60, channel 1",
       "data": {
         "messages": [
           "Note On | note 60 | velocity 100 | channel 1",
@@ -99,7 +101,7 @@
       "at": 12,
       "until": 18,
       "kind": "keyboard",
-      "caption": "Numbers 0 at the far left to 127 at the far right; 60 marked middle C. C3 / C4 / C5 point to the same key: same key, different names",
+      "caption": "Notes 0 to 127; 60 is middle C (C3, C4 or C5)",
       "data": {
         "from": 0,
         "to": 127,
@@ -116,7 +118,7 @@
       "at": 18,
       "until": 23,
       "kind": "text",
-      "caption": "Velocity bar from 1 to 127; soft and hard key presses",
+      "caption": "Velocity bar from 1 to 127: soft and hard presses",
       "data": {
         "velocityRange": [
           1,
@@ -128,7 +130,7 @@
       "at": 23,
       "until": 27,
       "kind": "text",
-      "caption": "16 numbered lanes; lane 1 is shown with a tag: sent as 0",
+      "caption": "16 numbered lanes; lane 1 is sent as 0",
       "data": {
         "lanes": 16
       }
@@ -137,7 +139,7 @@
       "at": 27,
       "until": 34,
       "kind": "text",
-      "caption": "A knob: CC number + value (value 0-127). Two synths: one knob turns, the other ignores the message: only if built to respond",
+      "caption": "CC number and value: one synth's knob turns, the other ignores it",
       "data": {
         "cc": "no specific number"
       }
@@ -146,7 +148,7 @@
       "at": 34,
       "until": 40,
       "kind": "text",
-      "caption": "Two cables: 5-pin DIN (one 16-channel lane set) and USB (several sets)",
+      "caption": "5-pin DIN (one set of 16 channels) and USB (several sets)",
       "data": {
         "cables": [
           "5-pin DIN",
@@ -197,7 +199,7 @@
       "needs": "notes"
     }
   ],
-  "tryIt": "- Press a key lightly then firmly (if your keyboard is velocity-sensitive) and see if loudness or brightness changes.\n- If your instrument or app shows a MIDI monitor, watch the note numbers appear and find which number is middle C on your keyboard.\n- Check the manual's MIDI implementation chart for the CC numbers it responds to.",
+  "tryIt": "- If your keyboard is velocity-sensitive, press a key lightly then firmly and see if loudness or brightness changes.\n- If your instrument or app shows a MIDI monitor, watch the note numbers and find which one is middle C on your keyboard.\n- Check the manual's MIDI implementation chart for the CC numbers it responds to.",
   "check": {
     "q": "A keyboard displays \"channel 1\". What number is actually inside the MIDI message?",
     "a": "0 (channels are shown as 1-16 but sent as 0-15)."

@@ -3,7 +3,7 @@
   "title": "The envelope: ADSR",
   "minutes": 5,
   "track": "synth",
-  "goal": "Understand Attack, Decay, Sustain and Release, including that sustain is a level while the other three are times.",
+  "goal": "Learn Attack, Decay, Sustain and Release, and that sustain is a level while the other three are times.",
   "terms": [
     {
       "term": "Envelope",
@@ -30,25 +30,25 @@
     {
       "heading": "",
       "paragraphs": [
-        "Convention used in this lesson: Attack, Decay and Release are times; Sustain is a level (a height, such as 0 to 100%). Some documents loosely list sustain among \"times\" (for example one glossary's intro), but their detailed definitions treat it as a level, and so do we.",
-        "What happens on one note:\n1. You press the key. The level climbs from silence to its peak. How long that takes is the attack.\n2. The level then falls from the peak to the sustain level. How long that fall takes is the decay.\n3. While you hold the key, the level stays at the sustain level, however long you hold it. Sustain has no length of its own; your finger sets it.\n4. When you let go, the level falls to silence. That time is the release.",
-        "Consequences: if sustain is at maximum, the level never drops after the peak, so decay has nothing to do. If sustain is at zero, the sound dies away after the decay even while you hold the key (piano-like)."
+        "In this lesson, Attack, Decay and Release are times. Sustain is a level (a height, such as 0 to 100%). Some documents loosely list sustain among the \"times\", but their detailed definitions treat it as a level.",
+        "What happens on one note:\n1. You press the key. The level climbs from silence to its peak (attack).\n2. The level falls from the peak to the sustain level (decay).\n3. While you hold the key, the level stays at the sustain level, however long you hold it. Sustain has no length of its own; your finger sets it.\n4. When you let go, the level falls to silence (release).",
+        "If sustain is at maximum, the level never drops after the peak, so decay has nothing to do. If sustain is at zero, the sound dies away after the decay even while you hold the key. A struck piano note behaves this way."
       ]
     },
     {
       "heading": "",
       "paragraphs": [
-        "Examples (an example patch from Native Instruments): a pluck uses a short attack, a medium decay and minimal sustain. A pad (slow, floating sound) uses a long attack and long release; their pad example used about 500 ms attack, 5 s decay, 9 s release and maximum sustain. Treat numbers as one example, not a rule.",
-        "Envelopes are most often used on volume but can also shape other things such as filter cutoff."
+        "A pluck uses a short attack, a medium decay and minimal sustain. A pad (a slow, floating sound) uses a long attack and a long release. One example pad used about 500 ms attack, 5 s decay, 9 s release and maximum sustain. Treat these numbers as one example, not a rule.",
+        "Envelopes most often shape volume but can also shape other things, such as filter cutoff."
       ]
     },
     {
       "heading": "What is not verified",
       "paragraphs": [
-        "Note: Second source for the pluck vs pad examples is missing; the lesson treats them as illustrations.",
-        "Note: The sentence \"sustain has no length of its own\" is the lesson's paraphrase, consistent with the SOS glossary but not quoted.",
-        "Note: Some systems use attack/release only or add delay/hold stages; the app should not promise four stages on every instrument.",
-        "Note: Level scales differ (0-100%, 0-127, dB); not researched."
+        "The pluck and pad examples have only one source, so treat them as illustrations.",
+        "\"Sustain has no length of its own\" is our own wording, not a quote.",
+        "Some instruments have only attack and release, or add delay or hold stages.",
+        "Level scales differ (0 to 100%, 0 to 127, dB). This has not been researched."
       ]
     }
   ],
@@ -57,7 +57,7 @@
       "at": 0,
       "until": 3,
       "kind": "adsr",
-      "caption": "Axes: time across, level up; a keyboard icon below shows key up",
+      "caption": "Time across, level up; a keyboard icon below shows the key",
       "data": {
         "stage": "axes",
         "a": 0.1,
@@ -71,7 +71,7 @@
       "at": 3,
       "until": 6,
       "kind": "adsr",
-      "caption": "Key goes down. A line rises to a peak: Attack (time)",
+      "caption": "Key goes down; the line rises to a peak: Attack (time)",
       "data": {
         "stage": "attack",
         "a": 0.1,
@@ -99,7 +99,7 @@
       "at": 9,
       "until": 13,
       "kind": "adsr",
-      "caption": "The line stays flat while the key stays down: as long as you hold",
+      "caption": "The line stays flat while you hold the key",
       "data": {
         "stage": "sustain",
         "a": 0.1,
@@ -127,7 +127,7 @@
       "at": 16,
       "until": 20,
       "kind": "adsr",
-      "caption": "Replay with a pluck: short attack, zero sustain",
+      "caption": "Replay as a pluck: short attack, zero sustain",
       "data": {
         "a": 0.01,
         "d": 0.2,
@@ -141,7 +141,7 @@
       "at": 20,
       "until": 24,
       "kind": "adsr",
-      "caption": "Replay with a pad: slow attack, long release",
+      "caption": "Replay as a pad: slow attack, long release",
       "data": {
         "a": 1.0,
         "d": 0.3,
@@ -178,7 +178,7 @@
       "needs": "notes"
     }
   ],
-  "tryIt": "- Hold a key a long time, then tap it. Notice which sounds carry on and which die away.\n- If your synth has four envelope knobs, set a pluck: short attack, short or medium decay, sustain at zero. Then a pad: long attack, high sustain, long release.",
+  "tryIt": "- Hold a key a long time, then tap it. Notice which sounds carry on and which die away.\n- If your synth has four envelope knobs, set a pluck (short attack, short or medium decay, sustain at zero), then a pad (long attack, high sustain, long release).",
   "check": {
     "q": "Which ADSR stage is a level, not a time?",
     "a": "Sustain."
