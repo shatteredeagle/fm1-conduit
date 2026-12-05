@@ -11,7 +11,7 @@
     },
     {
       "term": "Chord progression",
-      "def": "a succession of chords, one after another. Example: C, then F, then G, then C."
+      "def": "a series of chords played in order. Example: C, then F, then G, then C."
     },
     {
       "term": "Roman numeral",
@@ -39,7 +39,7 @@
       "heading": "",
       "paragraphs": [
         "Capital Roman numerals mean major chords. Lowercase would mean minor.",
-        "So I-IV-V-I in C major is C, F, G, C. Play them in order. To most listeners the first C feels like home, F moves away, G makes you expect a return home, and the last C feels like arriving. Many simple songs can be accompanied with only the I, IV and V chords of a key.",
+        "So I-IV-V-I in C major is C, F, G, C. Play them in order. To most listeners the first C feels like home and F moves away. G makes you expect a return home, and the last C feels like arriving. Many simple songs can be accompanied with only the I, IV and V chords of a key.",
         "Play it one measure per chord at a steady tempo. In 4/4 that's four measures, sixteen beats in all. A melody can go on top: the demo plays a short one made only of notes from the C major scale."
       ]
     },

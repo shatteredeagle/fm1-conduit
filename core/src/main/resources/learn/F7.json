@@ -35,7 +35,7 @@
       "heading": "",
       "paragraphs": [
         "In music theory, a \"melodic sequence\" repeats a short idea at a higher or lower pitch, such as C-D-E, then D-E-F. This lesson uses \"sequence\" differently, as meanings (a) and (b) below.",
-        "Meaning (a): in this app, and in music technology generally, a sequence is a series of notes in time. Play C, then D, then E in turn, and you have a sequence of three notes. A note has a pitch and a duration (F1), so a sequence is notes plus where they start in time.",
+        "Meaning (a): in this app, and in music technology generally, a sequence is a series of notes in time. Play C, then D, then E, and you have a sequence of three notes. A note has a pitch and a duration (F1), so a sequence is notes plus where they start in time.",
         "Meaning (b): a step sequencer is a tool that makes such a sequence easy to build. Instead of playing notes yourself, you set up a row of equal-length steps. Each step is on (it plays its sound when the playhead reaches it) or off (silent)."
       ]
     },
@@ -50,7 +50,7 @@
     {
       "heading": "On the FM-1",
       "paragraphs": [
-        "On the FM-1 (stock firmware): the sequencer has 16 steps and stores 16 patterns. Press SEQ, then REC to record notes. PLAY/STOP starts and stops playback."
+        "On the FM-1 (stock firmware), the sequencer has 16 steps and stores 16 patterns. Press SEQ, then REC to record notes, and use PLAY/STOP to start and stop playback."
       ]
     },
     {

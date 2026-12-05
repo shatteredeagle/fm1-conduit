@@ -39,7 +39,7 @@
       "heading": "",
       "paragraphs": [
         "A chord is several notes played at the same time. Most textbooks say three or more; some also count two. The simplest and most common kind is the triad: three notes stacked in thirds. To stack in thirds, take a note, skip one, take the next, skip one, take the next.",
-        "In the C major scale (C D E F G A B), degree 1 is C, degree 3 is E and degree 5 is G. Together, C-E-G is a triad. Its notes are the root (C), the third (E) and the fifth (G). The names count letters up from the root as 1: C=1, D=2, E=3, F=4, G=5.",
+        "In the C major scale (C D E F G A B), degree 1 is C, degree 3 is E and degree 5 is G. Together they form the triad C-E-G: the root (C), the third (E) and the fifth (G). The names count letters up from the root as 1: C=1, D=2, E=3, F=4, G=5.",
         "Count half steps on the keyboard. C to E is 4 half steps (C, C#, D, D#, E), E to G is 3, and C to G is 7 in all. A third 4 half steps above the root is a major third, and it makes a major triad."
       ]
     },
@@ -48,13 +48,13 @@
       "paragraphs": [
         "Lower the middle note one half step, from E to Eb. C to Eb is 3 half steps and Eb to G is 4, so the fifth is still 7 half steps above the root. A third 3 half steps above the root is a minor third, and it makes a minor triad.",
         "A triad is named by its root and the quality of its third. C-E-G is \"C major\", often written C. C-Eb-G is \"C minor\", often written Cm.",
-        "Play both and listen. They share two notes, and the third moves by a half step, yet they sound different. Many listeners hear major as brighter and minor as darker or sadder. That's how it often sounds to people, not a rule, so decide for yourself."
+        "Play both and listen. They share two notes, and the third moves by a half step, yet they sound different. Many listeners hear major as brighter and minor as darker or sadder. That's how it often sounds to people, not a rule."
       ]
     },
     {
       "heading": "On the FM-1",
       "paragraphs": [
-        "On the FM-1 (stock firmware): POLY mode plays up to 12 notes at once, so chords work. MONO mode plays one note at a time."
+        "On the FM-1 (stock firmware), POLY mode plays up to 12 notes at once, so chords work, while MONO mode plays one note at a time."
       ]
     },
     {

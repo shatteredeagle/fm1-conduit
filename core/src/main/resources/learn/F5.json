@@ -47,7 +47,7 @@
       "paragraphs": [
         "One 4/4 measure has 4 beats. It fits 1 whole note, 2 half notes, 4 quarter notes, 8 eighth notes or 16 sixteenth notes. You can also mix lengths that add up to 4 beats. One half note plus two quarter notes makes 2 + 1 + 1 = 4.",
         "Every note length has a matching rest, and rests count toward the measure like notes. An eighth rest is half a beat of silence. Two quarter notes and a half rest make 1 + 1 + 2 = 4.",
-        "Lengths are relative: a quarter note isn't a fixed number of seconds, because that depends on the tempo. At 60 BPM a quarter note lasts 1 second. At 120 BPM it lasts half a second."
+        "Lengths are relative: a quarter note isn't a fixed number of seconds, because that depends on the tempo. At 60 BPM a quarter note lasts 1 second, and at 120 BPM half a second."
       ]
     },
     {

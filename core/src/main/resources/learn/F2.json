@@ -44,7 +44,7 @@
       "paragraphs": [
         "A scale is a list of notes in order, built by a pattern of whole and half steps. Start on a note and follow the pattern, and you end on the same letter one octave higher.",
         "The most familiar pattern is the major scale: whole, whole, half, whole, whole, whole, half (W W H W W W H). Start on C and follow it. C to D, D to E, F to G, G to A and A to B are whole steps. E to F and B to C are half steps. That gives C D E F G A B C.",
-        "Every one of these notes is a white key, because the two half steps fall where there's no black key: between E and F and between B and C. So C major is the major scale you can play on white keys only.",
+        "All of these notes are white keys, because the two half steps fall where there's no black key: between E and F and between B and C. So C major is the major scale you can play on white keys only.",
         "Start on any other note and follow the same pattern, and you must use some black keys. The step pattern is what makes a scale major, whatever letters it uses."
       ]
     },
@@ -421,7 +421,7 @@
       "needs": "notes"
     }
   ],
-  "tryIt": "Find C, the white key left of two black keys. Play C D E F G A B C slowly, one finger per note. Then start on A, two white keys below C, and play A B C D E F G A. Listen to how the second differs, though both use the same white keys.",
+  "tryIt": "Find C, the white key left of two black keys, and play C D E F G A B C slowly, one finger per note. Then start on A, two white keys below C, and play A B C D E F G A. Listen to how the second differs, though both use the same white keys.",
   "check": {
     "q": "Which step pattern makes a major scale, and why does C major use only white keys?",
     "a": "Whole, whole, half, whole, whole, whole, half. Starting on C, the two half steps land on E-F and B-C. Those pairs have no black key between them, so all the notes are white keys."
