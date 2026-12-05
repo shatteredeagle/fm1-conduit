@@ -42,7 +42,7 @@
     {
       "heading": "",
       "paragraphs": [
-        "The time signature tells you how the beats are grouped. The top number is how many beats are in each measure. The bottom number says which note length counts as one beat. A 4 on the bottom means a quarter note, covered in F5. 4/4 is also called common time, and it is one of the most widely used time signatures.",
+        "The time signature tells you how the beats are grouped. The top number is how many beats are in each measure. The bottom number says which note length counts as one beat. A 4 on the bottom means a quarter note, covered in F5. So 4/4 means four beats per measure, each a quarter note. It's also called common time, and it is one of the most widely used time signatures.",
         "3/4 has three beats in each measure, counted \"1 2 3, 1 2 3\", and is the usual time signature of a waltz. 2/4 has two beats per measure. Four beats per measure is common but not a rule, since other signatures exist.",
         "These lessons use 4/4 unless they say otherwise. It's very common, and a 16-step sequencer (F7) fits exactly one measure of it."
       ]

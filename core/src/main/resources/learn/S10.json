@@ -3,7 +3,7 @@
   "title": "MIDI basics",
   "minutes": 7,
   "track": "synth",
-  "goal": "Learn that MIDI sends messages, not sound: note on/off with velocity on 16 channels, and control changes that work only if the instrument responds.",
+  "goal": "Learn that MIDI sends messages, not sound: note on/off with a note number and velocity on one of 16 channels, and control changes that work only if the instrument responds.",
   "terms": [
     {
       "term": "MIDI",
@@ -48,7 +48,7 @@
       "paragraphs": [
         "MIDI carries messages, not audio. A MIDI cable or file holds instructions (\"play this note, this hard\"), and the instrument that receives them makes the sound.",
         "Pressing a key sends Note On; releasing it sends Note Off. Each carries a note number and a velocity.",
-        "There are 128 notes, numbered 0 to 127. Middle C is note 60. Octave names differ between makers. Scientific pitch naming (used by this app) calls it C4. Some equipment calls it C3 (for example Yamaha) and some C5. The note number is always 60; only the label changes."
+        "There are 128 notes, numbered 0 to 127. Middle C is note 60. Octave names differ between makers. Scientific pitch naming (used by this app) calls note 60 C4. Some equipment calls it C3 (for example Yamaha) and some C5. The note number is always 60; only the label changes."
       ]
     },
     {

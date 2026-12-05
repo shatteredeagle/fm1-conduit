@@ -404,7 +404,7 @@
       "needs": "notes"
     }
   ],
-  "tryIt": "Find a group of two black keys and press the white key just left of it: that's C. Play the black key right next to it (C#), then each white key up to the next C, saying the letters aloud. If you have an octave shift, press it up once and play C again: it sounds higher, whatever name the display shows.",
+  "tryIt": "Find a group of two black keys and press the white key just left of it: that's C. Play the black key right next to it (C#), then each white key up to the next C, saying the letters aloud. If you have an octave shift, press it up once and play C again: same letter, higher, whatever number the display shows.",
   "check": {
     "q": "What two things make up a note?",
     "a": "Pitch (how high or low) and duration (how long)."

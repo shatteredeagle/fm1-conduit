@@ -44,7 +44,7 @@
       "paragraphs": [
         "A scale is a list of notes in order, built by a pattern of whole and half steps. Start on a note and follow the pattern, and you end on the same letter one octave higher.",
         "The most familiar pattern is the major scale: whole, whole, half, whole, whole, whole, half (W W H W W W H). Start on C and follow it. C to D, D to E, F to G, G to A and A to B are whole steps. E to F and B to C are half steps. That gives C D E F G A B C.",
-        "Every note is a white key, because the two half steps fall where there's no black key: between E and F and between B and C. So C major is the major scale you can play on white keys only.",
+        "Every one of these notes is a white key, because the two half steps fall where there's no black key: between E and F and between B and C. So C major is the major scale you can play on white keys only.",
         "Start on any other note and follow the same pattern, and you must use some black keys. The step pattern is what makes a scale major, whatever letters it uses."
       ]
     },
