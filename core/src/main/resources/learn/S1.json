@@ -3,53 +3,55 @@
   "title": "Sound is vibration",
   "minutes": 4,
   "track": "synth",
-  "goal": "Understand that sound is a vibration, that how fast it vibrates (frequency, in Hz) sets the pitch, and how big it vibrates (amplitude) sets the loudness.",
+  "goal": "Learn that sound is vibration, that frequency (in Hz) sets pitch, and that amplitude sets loudness.",
   "terms": [
     {
       "term": "Vibration",
-      "def": "something moving back and forth, over and over."
+      "def": "Something moving back and forth, over and over."
     },
     {
       "term": "Cycle",
-      "def": "one complete back-and-forth movement."
+      "def": "One complete back-and-forth movement."
     },
     {
       "term": "Frequency",
-      "def": "how many cycles happen each second. Measured in hertz (Hz). 1 Hz = 1 cycle per second."
+      "def": "How many cycles happen each second, measured in hertz (Hz). 1 Hz is 1 cycle per second."
     },
     {
       "term": "Pitch",
-      "def": "how high or low a note sounds. Higher frequency = higher pitch."
+      "def": "How high or low a note sounds. Higher frequency means higher pitch."
     },
     {
       "term": "Amplitude",
-      "def": "how big the vibration is. Bigger amplitude = louder sound."
+      "def": "How big the vibration is. Bigger amplitude means louder sound."
     },
     {
       "term": "Octave",
-      "def": "the musical gap between a note and the note with double its frequency."
+      "def": "The musical gap between a note and the note with double its frequency."
     }
   ],
   "sections": [
     {
       "heading": "",
       "paragraphs": [
-        "Every sound starts with something vibrating: a guitar string, a speaker cone, a throat. That vibration pushes the air back and forth, and your ear picks up the movement.",
-        "Two things about the vibration matter most. How fast it repeats is the frequency. A low note might vibrate 100 times a second (100 Hz); a high note, thousands of times a second. More cycles per second sounds higher in pitch. How big each swing is, is the amplitude. With the frequency fixed, a bigger amplitude sounds louder.",
-        "Pitch and loudness are what you hear; frequency and amplitude are what you measure. They match closely but not perfectly (for example, doubling the amplitude does not sound exactly twice as loud)."
+        "Every sound starts with something vibrating, such as a guitar string, a speaker cone or a throat. It pushes the air back and forth, and your ear picks up the movement.",
+        "How fast it repeats is the frequency. A low note might vibrate 100 times a second (100 Hz). A high note vibrates thousands of times a second. More cycles per second sounds higher.",
+        "How big each swing is the amplitude. With the frequency fixed, a bigger amplitude sounds louder.",
+        "You hear pitch and loudness. You measure frequency and amplitude. They match closely but not perfectly. Doubling the amplitude, for example, does not sound exactly twice as loud."
       ]
     },
     {
       "heading": "",
       "paragraphs": [
-        "Musicians agree on a reference: the A above middle C (called A4) is 440 Hz. Double a frequency and you hear the same note name one octave higher: 440 Hz is A4, 880 Hz is A5, and 220 Hz is the A one octave below. Halving goes one octave down.",
-        "People can hear roughly 20 Hz to 20,000 Hz. Below about 20 Hz you hear separate pulses rather than a pitch; this matters again in the LFO lesson."
+        "By agreement, the A above middle C (A4) is 440 Hz.",
+        "Double a frequency and you hear the same note name one octave higher, so 880 Hz is A5. Halve it to go one octave down to 220 Hz, the A below A4.",
+        "People hear roughly 20 Hz to 20,000 Hz. Below about 20 Hz you hear separate pulses, not a pitch. This matters again in the LFO lesson."
       ]
     },
     {
-      "heading": "What is not verified",
+      "heading": "Still being checked",
       "paragraphs": [
-        "Note: Whether MIDI velocity changes loudness depends on the instrument's patch; not sourced here."
+        "Whether MIDI velocity changes loudness depends on the instrument's patch. This is not yet confirmed."
       ]
     }
   ],
@@ -58,7 +60,7 @@
       "at": 0,
       "until": 3,
       "kind": "wave",
-      "caption": "One full left-right-left movement = 1 cycle (speaker cone and sine curve)",
+      "caption": "Speaker cone and sine curve: one full movement is one cycle.",
       "data": {
         "shape": "sine",
         "cycles": 1
@@ -68,7 +70,7 @@
       "at": 3,
       "until": 5.5,
       "kind": "wave",
-      "caption": "In 1 second, 2 cycles fit: 2 Hz. More cycles per second = higher pitch (diagram is slowed down)",
+      "caption": "2 cycles in 1 second is 2 Hz (slowed down).",
       "data": {
         "shape": "sine",
         "cycles": 2,
@@ -80,7 +82,7 @@
       "at": 5.5,
       "until": 8,
       "kind": "wave",
-      "caption": "4 cycles in the same second: 4 Hz, the curve visibly tighter",
+      "caption": "4 cycles in the same second: 4 Hz, a tighter curve.",
       "data": {
         "shape": "sine",
         "cycles": 4,
@@ -92,7 +94,7 @@
       "at": 8,
       "until": 12,
       "kind": "wave",
-      "caption": "Same frequency, curve height doubles: taller wave = louder",
+      "caption": "Same frequency, double the height: a taller wave is louder.",
       "data": {
         "shape": "sine",
         "cycles": 2,
@@ -103,7 +105,7 @@
       "at": 12,
       "until": 18,
       "kind": "wave",
-      "caption": "Three curves stacked: 220 Hz (A3), 440 Hz (A4), 880 Hz (A5); an octave bracket between each pair",
+      "caption": "220, 440 and 880 Hz: each step up is one octave.",
       "data": {
         "shape": "sine",
         "cycles": 1,
@@ -130,7 +132,7 @@
   "demos": [
     {
       "id": "S1-a",
-      "label": "A3 (220 Hz), A4 (440 Hz), A5 (880 Hz), each an octave above the last",
+      "label": "A3 (220 Hz), A4 (440 Hz), A5 (880 Hz), each an octave above the last.",
       "tempoBpm": 120,
       "events": [
         {
@@ -162,7 +164,7 @@
     },
     {
       "id": "S1-b",
-      "label": "Loudness: note 69 at velocity 40, 80, 120 (whether velocity changes loudness depends on the instrument)",
+      "label": "Loudness: note 69 at velocity 40, 80 and 120. Whether velocity changes loudness depends on the instrument.",
       "tempoBpm": 120,
       "events": [
         {
@@ -193,10 +195,10 @@
       "needs": "notes"
     }
   ],
-  "tryIt": "- On a keyboard, play any note, then the same-named note 12 semitones (12 keys, black keys included) higher. They sound like the \"same\" note, one higher.\n- Turn the volume knob while holding one note: pitch stays, loudness changes.\n- Hum low then high and feel your throat change.",
+  "tryIt": "Play a note, then the note 12 keys higher, black keys included. Hold a note and turn the volume knob: only the loudness changes. Hum low, then high, and feel your throat change.",
   "check": {
     "q": "A note is 220 Hz. What is the frequency of the same note one octave higher?",
-    "a": "440 Hz (double)."
+    "a": "440 Hz. Doubling the frequency goes up one octave."
   },
   "sources": [
     {

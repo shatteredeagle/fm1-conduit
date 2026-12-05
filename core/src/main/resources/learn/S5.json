@@ -7,50 +7,52 @@
   "terms": [
     {
       "term": "Filter",
-      "def": "a part that lets some frequencies through and reduces others."
+      "def": "A part that lets some frequencies through and reduces others."
     },
     {
       "term": "Low-pass filter",
-      "def": "lets low frequencies pass and reduces frequencies above the cutoff."
+      "def": "A filter that lets low frequencies through and reduces those above the cutoff."
     },
     {
       "term": "High-pass filter",
-      "def": "the reverse; reduces frequencies below the cutoff."
+      "def": "A filter that does the reverse: it reduces frequencies below the cutoff."
     },
     {
       "term": "Band-pass filter",
-      "def": "lets through a band of frequencies around the cutoff and reduces those above and below."
+      "def": "A filter that lets through a band of frequencies around the cutoff and reduces those above and below."
     },
     {
       "term": "Cutoff frequency",
-      "def": "the frequency where the filter starts to take effect. Different makers call the knob \"cutoff\" or just \"frequency\"."
+      "def": "The frequency where the filter starts to take effect. Different makers call the knob \"cutoff\" or just \"frequency\"."
     },
     {
       "term": "Resonance",
-      "def": "boosts a narrow band of frequencies at the cutoff. Other names: \"emphasis\", \"Q\"."
+      "def": "A boost to a narrow band of frequencies at the cutoff. Other names are \"emphasis\" and \"Q\"."
     }
   ],
   "sections": [
     {
       "heading": "",
       "paragraphs": [
-        "Convention used in this lesson: \"cutoff\" for the frequency control and \"resonance\" for the emphasis control. SOS notes that \"whether the control is labelled Emphasis, Resonance, or Q, it does the same thing.\"",
-        "A synth tone made of many harmonics (see waveforms lesson) is passed through a filter. The most common filter is the low-pass: frequencies above the cutoff are reduced, so the high harmonics fade and the sound gets duller or softer. Turn the cutoff up and more harmonics come through, so the sound gets brighter. Cutoff down: darker, \"muffled\".",
-        "The cutoff is not a brick wall: the sound is reduced gradually beyond that point. (For a simple filter, engineers define the cutoff frequency as the point where the level has already dropped by 3 dB.)"
+        "Control names vary. SOS notes that \"whether the control is labelled Emphasis, Resonance, or Q, it does the same thing.\"",
+        "A tone with many harmonics (see the waveforms lesson) passes through a filter. The most common is the low-pass. It reduces frequencies above the cutoff, so the high harmonics fade and the sound gets duller and softer.",
+        "Turn the cutoff up for more harmonics and a brighter sound. Turn it down for a darker, muffled sound.",
+        "The cutoff is not a brick wall. The sound fades gradually beyond it. For a simple filter, engineers define the cutoff as the point where the level has already dropped by 3 dB."
       ]
     },
     {
       "heading": "",
       "paragraphs": [
-        "Resonance boosts a narrow band of frequencies right at the cutoff frequency. Low settings are subtle. High settings give a pronounced, whistly peak. On some synths, turning resonance fully up makes the filter \"go into oscillation\": it howls or whistles a sine-like tone on its own. Other synths are built to prevent this.",
-        "High-pass: removes the lows; as you raise its cutoff it removes the fundamental first, then the lower harmonics, leaving the upper harmonics. Band-pass: keeps only a band of frequencies around the cutoff and reduces those above and below.",
-        "Sweeping the cutoff while a note plays (by hand or automatically) gives the familiar \"wow\" opening and closing sound. With high resonance the sweep is more obvious because each harmonic stands out as the peak passes it."
+        "Resonance boosts a narrow band of frequencies right at the cutoff. Low settings are subtle. High settings give a pronounced, whistly peak.",
+        "On some synths, full resonance makes the filter go into oscillation. It howls or whistles a sine-like tone on its own. Other synths are built to prevent this.",
+        "A high-pass filter removes the lows. Raising its cutoff removes the fundamental first, then the lower harmonics, leaving the upper ones.",
+        "Sweeping the cutoff during a note, by hand or automatically, gives the familiar wow of a filter opening and closing. High resonance makes the sweep easier to hear, because each harmonic stands out as the peak passes it."
       ]
     },
     {
-      "heading": "What is not verified",
+      "heading": "Still being checked",
       "paragraphs": [
-        "Note: Whether manufacturers label the control \"Cutoff\" or \"Frequency\": Apple Logic says \"Cutoff Frequency\"; the claim that other makers say \"frequency\" is an expected variation not verified for the FM-1."
+        "Apple Logic calls the control Cutoff Frequency. We expect other makers to say frequency, but this is not verified for the FM-1."
       ]
     }
   ],
@@ -59,7 +61,7 @@
       "at": 0,
       "until": 5,
       "kind": "filter",
-      "caption": "Frequency across, level up: a flat line of bars (a bright saw spectrum, bars fading rightward)",
+      "caption": "Frequency across, level up: a bright saw spectrum, bars fading rightward.",
       "data": {
         "type": "lowpass",
         "cutoff": 1.0,
@@ -71,7 +73,7 @@
       "at": 5,
       "until": 10,
       "kind": "filter",
-      "caption": "A vertical cutoff line appears; bars to the right shrink gradually: low-pass",
+      "caption": "A cutoff line appears; bars to its right shrink gradually: low-pass.",
       "data": {
         "type": "lowpass",
         "cutoff": 0.5,
@@ -83,7 +85,7 @@
       "at": 10,
       "until": 16,
       "kind": "filter",
-      "caption": "Move the cutoff left slowly: the tone gets duller. Then right: brighter",
+      "caption": "Move the cutoff left: duller. Move it right: brighter.",
       "data": {
         "type": "lowpass",
         "cutoff": 0.3,
@@ -99,7 +101,7 @@
       "at": 16,
       "until": 21,
       "kind": "filter",
-      "caption": "Raise resonance: a bump appears at the cutoff line",
+      "caption": "Raise resonance: a bump appears at the cutoff line.",
       "data": {
         "type": "lowpass",
         "cutoff": 0.5,
@@ -111,7 +113,7 @@
       "at": 21,
       "until": 27,
       "kind": "filter",
-      "caption": "Sweep the cutoff with the bump moving across the bars; each bar swells as the bump passes",
+      "caption": "Sweep the cutoff: the bump crosses the bars and each one swells.",
       "data": {
         "type": "lowpass",
         "cutoff": 0.5,
@@ -127,7 +129,7 @@
       "at": 27,
       "until": 33,
       "kind": "filter",
-      "caption": "Two small panels: high-pass (left bars removed) and band-pass (only a middle group left)",
+      "caption": "High-pass removes the left bars; band-pass keeps a middle group.",
       "data": {
         "type": "highpass",
         "cutoff": 0.5,
@@ -140,7 +142,7 @@
   "demos": [
     {
       "id": "S5-a",
-      "label": "Generic pattern to pair with a manual or mapped sweep: one note held 8 beats (use a sawtooth patch if available)",
+      "label": "One note held 8 beats, for a manual or mapped cutoff sweep (use a sawtooth patch if available).",
       "tempoBpm": 120,
       "events": [
         {
@@ -155,10 +157,10 @@
       "needs": "notes"
     }
   ],
-  "tryIt": "- Choose a bright waveform (saw), hold a low note and turn the cutoff from fully open to nearly closed. Listen for the dulling.\n- Raise resonance and repeat the sweep.",
+  "tryIt": "Choose a bright waveform such as saw, hold a low note and turn the cutoff from fully open to nearly closed. Listen for the dulling. Raise the resonance and repeat the sweep.",
   "check": {
     "q": "In a low-pass filter, what happens to frequencies above the cutoff?",
-    "a": "They are reduced (the sound becomes duller)."
+    "a": "They are reduced, so the sound becomes duller."
   },
   "sources": [
     {
