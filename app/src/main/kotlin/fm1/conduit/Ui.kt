@@ -45,10 +45,10 @@ fun ConduitApp(vm: ConduitViewModel) {
     var settings by rememberSaveable { mutableStateOf(false) }
     val flow = vm.flow
     val inInstall = flow is Flow.Preparing || flow is Flow.Confirm || flow is Flow.Running || flow is Flow.Finished ||
-        flow is Flow.RestoreConfirm || flow is Flow.Restoring || flow is Flow.RestoreDone || flow is Flow.BackingUp || flow is Flow.BackupDone
+        flow is Flow.RestoreConfirm || flow is Flow.Restoring || flow is Flow.RestoreDone || flow is Flow.BackingUp || flow is Flow.BackupDone || flow.isBackupRestore()
     // Leaving the app screen must not interrupt a write: swallow Back while one is running.
-    BackHandler(enabled = flow is Flow.Running || flow is Flow.Restoring || flow is Flow.BackingUp) { }
-    BackHandler(enabled = inInstall && flow !is Flow.Running && flow !is Flow.Restoring && flow !is Flow.BackingUp) { vm.dismiss() }
+    BackHandler(enabled = flow is Flow.Running || flow is Flow.Restoring || flow is Flow.BackingUp || flow is Flow.BackupRestoring) { }
+    BackHandler(enabled = inInstall && flow !is Flow.Running && flow !is Flow.Restoring && flow !is Flow.BackingUp && flow !is Flow.BackupRestoring) { vm.dismiss() }
     BackHandler(enabled = !inInstall && settings) { settings = false }
     BackHandler(enabled = !inInstall && !settings && tab == 1 && vm.selected != null) { vm.selected = null }
     val notifPerm = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
@@ -82,7 +82,7 @@ fun ConduitApp(vm: ConduitViewModel) {
                 }
             }
         }
-        if (inInstall) InstallScreen(vm, flow!!)
+        if (flow.isBackupRestore()) BackupRestoreScreen(vm, flow!!) else if (inInstall) InstallScreen(vm, flow!!)
         vm.editor?.let { EditorScreen(vm, it) }
     }
     (flow as? Flow.Error)?.let { f ->
@@ -528,7 +528,9 @@ private fun LibraryScreen(vm: ConduitViewModel) {
                             Text(if (b != null) "${Backups.label(b.family)} ${b.firmware}" else "Unreadable backup", style = MaterialTheme.typography.titleSmall)
                             Text(if (b != null) "${b.created.take(16).replace('T', ' ')} UTC · ${b.objects.size} items, ${b.samples.size} samples · ${f.length() / 1024} KB" else f.name,
                                 style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant)
+                            if (b != null && b.family != "grimm") BackupRestoreNote()
                         }
+                        if (b != null && b.family == "grimm") BackupRestoreButton(vm, f)
                         FilledTonalButton({ save.launch(f.name) }) { Text("Export") }
                         IconButton({ vm.deleteBackup(f) }) { Icon(Icons.Filled.Delete, "Delete") }
                     }

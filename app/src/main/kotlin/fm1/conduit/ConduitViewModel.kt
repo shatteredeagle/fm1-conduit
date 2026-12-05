@@ -41,6 +41,10 @@ sealed interface Flow {
     /** Reading a backup from the unit (never writes to it). */
     data class BackingUp(val frac: Float, val text: String) : Flow
     data class BackupDone(val ok: Boolean, val message: String) : Flow
+    /** Restoring a GR!MM backup to the unit (panes in RestoreBackupScreens.kt). */
+    data class BackupRestoreConfirm(val file: File, val backup: BackupFile, val problems: List<Problem>, val allowUndo: Boolean) : Flow
+    data class BackupRestoring(val frac: Float, val text: String) : Flow
+    data class BackupRestoreDone(val kind: BackupRestoreKind, val message: String, val safetyFile: File?, val offerUndo: Boolean) : Flow
 }
 
 class ConduitViewModel(app: Application) : AndroidViewModel(app) {
@@ -150,7 +154,7 @@ class ConduitViewModel(app: Application) : AndroidViewModel(app) {
 
     // ---- device ----
     fun readDevice() {
-        if (probing || flow is Flow.Running || editor != null) return   // never open a second link to the unit during a write or an editor session
+        if (probing || flow is Flow.Running || flow is Flow.BackupRestoring || editor != null) return   // never open a second link to the unit during a write or an editor session
         probing = true
         viewModelScope.launch {
             try {
@@ -381,7 +385,7 @@ class ConduitViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Cancel is only offered before the unit commits (while checking or staging). */
     fun cancel() { val r = flow as? Flow.Running; if (r != null && r.hop == 1 && r.phase in listOf(Phase.CHECKING, Phase.STAGING) && (r.frac ?: 0f) < 0.98f) job?.cancel() }
-    fun dismiss() { if (flow !is Flow.Running && flow !is Flow.Restoring && flow !is Flow.BackingUp) { flow = null; pendingEditor = null; reviewPending = false } }
+    fun dismiss() { if (flow !is Flow.Running && flow !is Flow.Restoring && flow !is Flow.BackingUp && flow !is Flow.BackupRestoring) { flow = null; pendingEditor = null; reviewPending = false } }
 
     // ---- the firmware makers' web editors, inside Conduit ----
     /** Editors for what is on the unit now: catalog entries with this product id and an editor page. */
@@ -474,5 +478,65 @@ class ConduitViewModel(app: Application) : AndroidViewModel(app) {
             } catch (e: Exception) { flow = Flow.RestoreDone(false, "Unexpected error: ${e.message}")
             } finally { InstallService.stop(ctx); if (wl.isHeld) wl.release() }
         }
+    }
+
+    // ---- restore a GR!MM backup to the unit (screens in RestoreBackupScreens.kt) ----
+    /** Review step for restoring [file]. [allowUndo] is false when the source is itself a safety copy, so there is never an Undo chain. */
+    fun startBackupRestore(file: File, allowUndo: Boolean = true) {
+        if (editor != null) { flow = Flow.Error("Close the editor first: it is using the FM-1's USB port."); return }
+        if (flow != null) return
+        val b = runCatching { BackupFile.fromJson(file.readText()) }.getOrNull()
+        if (b == null || b.family != "grimm" || !b.verify()) { flow = Flow.Error("This backup file cannot be restored: it is unreadable or damaged."); return }
+        val ident = (probe as? Probe.Running)?.identity?.text
+        val problems = mutableListOf<Problem>()
+        if (ident != GrimmBackup.IDENTITY) problems += Problem(Severity.BLOCK, "not-grimm",
+            "The connected unit must be running GR!MM (it reports ${ident ?: "nothing"}). Connect it, turn it on, and check the Home tab.")
+        flow = Flow.BackupRestoreConfirm(file, b, problems + batteryProblems(), allowUndo)
+    }
+    fun confirmBackupRestore() {
+        val c = flow as? Flow.BackupRestoreConfirm ?: return
+        if (editor != null || Preflight.blocked(c.problems)) return
+        flow = Flow.BackupRestoring(0f, "Checking the FM-1")
+        val wl = (ctx.getSystemService(Context.POWER_SERVICE) as PowerManager).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "conduit:backup-restore")
+        job = AppScope.scope.launch {
+            try {
+                wl.acquire(10 * 60 * 1000L)
+                InstallService.start(ctx)
+                fun prog(f: Float, t: String) { flow = Flow.BackupRestoring(f, t); InstallService.update(ctx, "Restoring backup: $t", f) }
+                val ident = (probeDevice(transport) as? Probe.Running)?.identity?.text
+                if (ident != GrimmBackup.IDENTITY) {
+                    flow = Flow.BackupRestoreDone(BackupRestoreKind.REFUSED, "The connected unit must be running GR!MM (it reports ${ident ?: "nothing"}). Nothing was changed.", null, false); return@launch
+                }
+                // A safety copy of what is on the unit now; nothing is written unless it is saved and reads back intact.
+                val sr = Backups.take(transport, ident, onProgress = { f, _ -> prog(f * 0.3f, "Saving a safety copy") })
+                val safety = (sr as? BackupResult.Done)?.file
+                if (safety == null) {
+                    val why = (sr as? BackupResult.Refused)?.message ?: (sr as? BackupResult.Failed)?.message ?: "unknown error"
+                    flow = Flow.BackupRestoreDone(BackupRestoreKind.REFUSED, "Could not save a safety copy of what is on the unit now, so nothing was written. $why", null, false); return@launch
+                }
+                val name = "grimm-" + java.text.SimpleDateFormat("yyyyMMdd-HHmmss", java.util.Locale.US).format(java.util.Date()) + "-before-restore.conduit-backup.json"
+                val safetyFile = File(backupDir, name)
+                val saved = withContext(Dispatchers.IO) { runCatching { backupDir.mkdirs(); safetyFile.writeText(safety.toJson()); BackupFile.fromJson(safetyFile.readText()).verify() }.getOrDefault(false) }
+                if (!saved) {
+                    safetyFile.delete()
+                    flow = Flow.BackupRestoreDone(BackupRestoreKind.REFUSED, "Could not save the safety copy on this phone (storage problem?), so nothing was written to the unit.", null, false); return@launch
+                }
+                refreshBackups()
+                val r = GrimmRestore.restore(transport, c.backup, safety) { f, t -> prog(0.3f + 0.7f * f, t) }
+                flow = when (r) {
+                    is RestoreResult.Done -> Flow.BackupRestoreDone(BackupRestoreKind.DONE, r.summary, safetyFile, false)
+                    is RestoreResult.Refused -> Flow.BackupRestoreDone(BackupRestoreKind.REFUSED, r.message, safetyFile, false)
+                    is RestoreResult.Failed -> Flow.BackupRestoreDone(BackupRestoreKind.FAILED, r.message, safetyFile, r.partial && c.allowUndo)
+                }
+            } catch (e: CancellationException) { throw e
+            } catch (e: Exception) { flow = Flow.BackupRestoreDone(BackupRestoreKind.FAILED, "Unexpected error: ${e.message}", null, false)
+            } finally { probe = null; InstallService.stop(ctx); if (wl.isHeld) wl.release() }
+        }
+    }
+    /** After a partial failure: review restoring the safety copy. That run offers no further Undo. */
+    fun restoreSafetyCopy() {
+        val f = (flow as? Flow.BackupRestoreDone)?.safetyFile ?: return
+        flow = null
+        viewModelScope.launch { probe = probeDevice(transport); startBackupRestore(f, allowUndo = false) }
     }
 }
