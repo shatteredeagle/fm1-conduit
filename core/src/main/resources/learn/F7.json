@@ -3,7 +3,7 @@
   "title": "What is a sequence",
   "minutes": 7,
   "track": "fundamentals",
-  "goal": "Learn what \"sequence\" means in this app, how a step sequencer plays a row of on and off steps, and that music theory uses the word differently.",
+  "goal": "Learn what \"sequence\" means in this app and how a step sequencer plays a row of on and off steps. Music theory uses the word differently.",
   "terms": [
     {
       "term": "Sequence (this app's meaning)",
@@ -43,16 +43,16 @@
       "heading": "",
       "paragraphs": [
         "On most drum machines the row has 16 steps. One step is one sixteenth note (F5), and 16 of them fill exactly one measure of 4/4 (F4). So the whole row is one measure. Steps 1, 5, 9 and 13 land on the four beats, because there are 4 steps between beats. After step 16 the sequencer jumps back to step 1 and plays the pattern again.",
-        "Switch steps 1, 5, 9 and 13 on for a kick drum, and you get a kick on every beat: the classic \"four on the floor\". Add a snare on steps 5 and 13 (beats 2 and 4) for a basic drum beat. Each row of steps is one sound, and its on/off dots make the pattern.",
+        "Switch steps 1, 5, 9 and 13 on for a kick drum. You get a kick on every beat: the classic \"four on the floor\". Add a snare on steps 5 and 13 (beats 2 and 4) for a basic drum beat. Each row of steps is one sound, and its on/off dots make the pattern.",
         "A step sequencer can play any note, not only drums. For a melody, each step also holds a pitch. Some machines offer other step counts, such as 8, 32 or 64. 16 is the usual default, not a rule."
       ]
     },
     {
       "heading": "Still being checked",
       "paragraphs": [
-        "Looping after the last step is universal, but only one commercial source states it outright; manuals imply it.",
-        "The step-n beat position formula (n-1) x 0.25 is plain arithmetic from each step being 1/16 of a 4/4 measure.",
-        "Only one source, Wikipedia, gives the name \"four on the floor\"."
+        "Looping back after the last step is standard behaviour, but only one source says so outright. Manuals only imply it.",
+        "Step n starts (n-1) x 0.25 beats into the measure. That is plain arithmetic, since each step is 1/16 of a 4/4 measure.",
+        "Only one source gives the name \"four on the floor\"."
       ]
     }
   ],
@@ -92,7 +92,7 @@
       "at": 8,
       "until": 12,
       "kind": "beats",
-      "caption": "16 steps make one measure; beats fall on 1, 5, 9, 13",
+      "caption": "16 steps make one 4/4 measure; beats fall on steps 1, 5, 9, 13",
       "data": {
         "signature": [
           4,
@@ -585,7 +585,7 @@
       "needs": "notes"
     }
   ],
-  "tryIt": "Ask the app to show the 16 steps, tap steps 1, 5, 9 and 13 on, and press play: you hear one hit on each beat. Put steps 3, 7, 11 and 15 on another sound to hear hits halfway between the beats. Then play C, D, E on the keyboard, one note per beat to the click: that is a three-note sequence.",
+  "tryIt": "Ask the app to show the 16 steps. Tap steps 1, 5, 9 and 13 on and press play: you hear one hit on each beat. Put steps 3, 7, 11 and 15 on another sound to hear hits halfway between the beats. Then play C, D, E on the keyboard, one note per beat to the click: that is a three-note sequence.",
   "check": {
     "q": "In a 16-step sequencer playing in 4/4, how long is one step, and which steps fall on the four beats?",
     "a": "One step is a sixteenth note (a quarter of a beat). Steps 1, 5, 9 and 13 fall on the beats."

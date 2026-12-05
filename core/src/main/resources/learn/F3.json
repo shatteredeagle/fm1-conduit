@@ -60,7 +60,7 @@
     {
       "heading": "Still being checked",
       "paragraphs": [
-        "Chord symbols vary: C, Cmaj, CM for major, and Cm, Cmin, Cmi, C- for minor. Only two conventions were verified."
+        "Chord symbols vary: C, Cmaj, CM for major, and Cm, Cmin, Cmi, C- for minor. Only two of these styles were checked against sources."
       ]
     }
   ],
@@ -193,7 +193,7 @@
       "at": 23,
       "until": 27,
       "kind": "text",
-      "caption": "C major (C) and C minor (Cm), 1 s each, in turn",
+      "caption": "C major (C), C minor (Cm), then C major again, 1 s each",
       "data": {
         "sequence": [
           "C major",

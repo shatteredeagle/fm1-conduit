@@ -38,9 +38,9 @@
     {
       "heading": "",
       "paragraphs": [
-        "A modulator pushes a sine-wave carrier's frequency up and down. A given instrument can combine FM with other methods.",
+        "In FM, a second oscillator (the modulator) pushes the frequency of a sine wave (the carrier) up and down. A given instrument can combine FM with other methods.",
         "When the modulator is slow, you hear vibrato. When it runs at audio speed, you hear a new, richer tone instead of a wobble. New frequencies (sidebands) appear above and below the carrier, spaced by the modulator's frequency.",
-        "When the modulator's frequency is a whole-number multiple of the carrier's (1:1, 2:1, 3:1...), the result is harmonic: a normal-sounding pitched tone, with its pitch at the carrier frequency. Ratios that are not whole numbers give inharmonic (\"enharmonic\") sounds, which can be clangy or bell-like.",
+        "When the modulator's frequency is a whole-number multiple of the carrier's (1:1, 2:1, 3:1...), the result is harmonic. That means a normal-sounding pitched tone, with its pitch at the carrier frequency. Other ratios, such as 1.4:1, often give inharmonic (\"enharmonic\") sounds, which can be clangy or bell-like.",
         "Two simple cases, written modulator:carrier. 1:1 produces all harmonics and sounds like a softened sawtooth. 2:1 produces only odd harmonics and sounds like a softened square."
       ]
     },
@@ -48,7 +48,7 @@
       "heading": "",
       "paragraphs": [
         "Turning the modulation index up adds more sidebands, so the tone gets brighter and more complex. Turning it down returns toward a plain sine. A filter removes harmonics; FM adds them.",
-        "The algorithm decides which operators modulate which, and which are heard directly (the carriers). The Yamaha DX7 popularised this with six operators and 32 preset algorithms.",
+        "An FM instrument has several operators, each an oscillator with its own envelope. The algorithm decides which operators modulate which, and which are heard directly (the carriers). The Yamaha DX7 popularised this with six operators and 32 preset algorithms.",
         "John Chowning developed FM synthesis at Stanford University from the late 1960s, and his paper was published in 1973. Yamaha licensed it, and the DX7 (1983) made FM popular in the 1980s."
       ]
     },
@@ -57,7 +57,7 @@
       "paragraphs": [
         "The bridge \"slow modulator = vibrato, audio-rate modulator = new tone\" is our own framing.",
         "Chowning's paper itself was not read, only its library record and abstract.",
-        "Operator definitions vary. LANDR says operators typically use a sine. This lesson defines an operator as an oscillator plus its envelope."
+        "Operator definitions vary. One source says operators typically use a sine. Here an operator means an oscillator plus its envelope."
       ]
     }
   ],
@@ -80,7 +80,7 @@
       "at": 5,
       "until": 11,
       "kind": "lfo",
-      "caption": "A slow 1 Hz modulator: the carrier wave bunches and stretches: vibrato",
+      "caption": "A slow 1 Hz modulator makes the carrier wave bunch and stretch: vibrato",
       "data": {
         "target": "pitch",
         "rate": 1.0,

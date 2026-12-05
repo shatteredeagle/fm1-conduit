@@ -3,7 +3,7 @@
   "title": "Sound is vibration",
   "minutes": 4,
   "track": "synth",
-  "goal": "Learn that sound is a vibration, that its speed (frequency, in Hz) sets the pitch, and that its size (amplitude) sets the loudness.",
+  "goal": "Learn that sound is a vibration. How fast it vibrates (frequency, in Hz) sets the pitch; how big it vibrates (amplitude) sets the loudness.",
   "terms": [
     {
       "term": "Vibration",
@@ -35,8 +35,8 @@
       "heading": "",
       "paragraphs": [
         "Every sound starts with something vibrating: a guitar string, a speaker cone, a throat. The vibration pushes the air back and forth, and your ear picks up the movement.",
-        "A low note might vibrate 100 times a second (100 Hz). A high note vibrates thousands of times a second. More cycles per second sounds higher in pitch.",
-        "With the frequency fixed, a bigger amplitude sounds louder.",
+        "How fast the vibration repeats is its frequency. A low note might vibrate 100 times a second (100 Hz). A high note vibrates thousands of times a second. More cycles per second sounds higher in pitch.",
+        "The size of each swing is its amplitude. With the frequency fixed, a bigger amplitude sounds louder.",
         "Pitch and loudness are what you hear; frequency and amplitude are what you measure. They match closely but not perfectly. For example, doubling the amplitude does not sound exactly twice as loud."
       ]
     },
@@ -194,7 +194,7 @@
       "needs": "notes"
     }
   ],
-  "tryIt": "- Play a note, then the same-named note 12 semitones (12 keys, black keys included) higher. It sounds like the same note, higher.\n- Turn the volume knob on a held note: pitch stays, loudness changes.\n- Hum low, then high, and feel your throat change.",
+  "tryIt": "- Play a note, then the same-named note 12 half steps (12 keys, black keys included) higher. It sounds like the same note, higher.\n- Turn the volume knob on a held note: pitch stays, loudness changes.\n- Hum low, then high, and feel your throat change.",
   "check": {
     "q": "A note is 220 Hz. What is the frequency of the same note one octave higher?",
     "a": "440 Hz (double)."

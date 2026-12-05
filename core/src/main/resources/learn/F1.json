@@ -55,7 +55,7 @@
       "heading": "",
       "paragraphs": [
         "A note is one sound. Press one key and hold it, and you play one note. Every note has a pitch and a duration.",
-        "Notes are named with seven letters: A, B, C, D, E, F, G. Some countries use other names, such as do re mi, for the same notes. After G the pattern starts again at A, higher up. On a keyboard the white keys carry these letters.",
+        "In English, notes are named with seven letters: A, B, C, D, E, F, G. Some countries use other names, such as do re mi, for the same notes. After G the pattern starts again at A, higher up. On a keyboard the white keys carry these letters.",
         "The black keys come in groups of two and then three. The white key just left of a group of two black keys is always a C. From C the white keys go C D E F G A B, and then the next C begins."
       ]
     },
@@ -404,7 +404,7 @@
       "needs": "notes"
     }
   ],
-  "tryIt": "Find a group of two black keys and press the white key just left of it, which is C. Play each white key up from there to the next C, saying the letters aloud. If your keyboard has an octave shift, press it up once and play C again: same letter, higher.",
+  "tryIt": "Find a group of two black keys and press the white key just left of it, which is C. Play the very next key to the right, the black key C#. Then play each white key up from C to the next C, saying the letters aloud. If your keyboard has an octave shift, press it up once and play C again: same letter, higher. The display may call it C3, C4 or something else; you only need to hear that it is higher.",
   "check": {
     "q": "What two things make up a note?",
     "a": "Pitch (how high or low) and duration (how long)."

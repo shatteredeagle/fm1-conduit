@@ -3,7 +3,7 @@
   "title": "Waveforms",
   "minutes": 6,
   "track": "synth",
-  "goal": "Learn the four basic synth waveforms (sine, triangle, sawtooth, square) and pulse width, how each sounds, and why they differ.",
+  "goal": "Learn the four basic synth waveforms (sine, triangle, sawtooth, square) and pulse width, roughly how each sounds, and why they differ.",
   "terms": [
     {
       "term": "Waveform",
@@ -31,15 +31,15 @@
       "heading": "",
       "paragraphs": [
         "A pure sine wave is one smooth vibration with only the fundamental. It sounds plain, and many people find it dull.",
-        "Any steady, pitched tone is a fundamental sine plus extra sines at 2x, 3x, 4x its frequency. These are the harmonics. Many strong high harmonics make a tone bright or buzzy. Few make it soft or mellow.",
+        "Any steady, pitched tone can be described as a fundamental sine plus extra sines at 2x, 3x, 4x its frequency. These are the harmonics. Many strong high harmonics make a tone bright or buzzy. Few make it soft or mellow. The pitch stays the same; only the timbre changes. A sine sounds pure because it has no harmonics; a saw sounds bright because it has all of them.",
         "Some sounds, such as bells, also contain frequencies that are not whole-number multiples, and those are not harmonics.",
-        "- Sine: the fundamental only.\n- Triangle: the fundamental plus odd harmonics only (3x, 5x, 7x...). They fade very fast, as 1 divided by the harmonic number squared (1/9, 1/25...). It sounds softer than a square, closer to a sine.\n- Square: the fundamental plus odd harmonics only, fading as 1 divided by the harmonic number (1/3, 1/5...). The sound is hollow and \"reedy\", often compared to a clarinet.\n- Sawtooth: every harmonic, fading as 1 divided by the harmonic number. This richness sounds bright, \"harsh and clear\". It is a common starting point for subtractive synthesis.\n- Pulse: a square wave is the 50% pulse wave. Changing the width (for example 10% or 25%) changes which harmonics are strong. The timbre moves from hollow to thin and nasal. Moving the width automatically is called pulse width modulation (PWM)."
+        "- Sine: the fundamental only.\n- Triangle: the fundamental plus odd harmonics only (3x, 5x, 7x...). They fade very fast, as 1 divided by the harmonic number squared (1/9, 1/25...). It sounds softer than a square, closer to a sine.\n- Square: the fundamental plus odd harmonics only, fading as 1 divided by the harmonic number (1/3, 1/5...). The sound is hollow and \"reedy\", often compared to a clarinet.\n- Sawtooth: every harmonic, fading as 1 divided by the harmonic number. This richness sounds bright; one source calls it \"harsh and clear\". It is a common starting point for subtractive synthesis.\n- Pulse: a square wave is the 50% pulse wave. Changing the width (for example 10% or 25%) changes which harmonics are strong. The timbre moves from hollow to thin and nasal. Moving the width automatically is called pulse width modulation (PWM)."
       ]
     },
     {
       "heading": "Still being checked",
       "paragraphs": [
-        "Which harmonics vanish at a given pulse width, such as 25%, is not checked, so the lesson makes no claim.",
+        "Which harmonics vanish at a given pulse width, such as 25%, has not been checked, so no claim is made about it.",
         "One source describes the triangle vaguely as \"the fundamental and a few high harmonics\". Two others say odd harmonics only."
       ]
     }
@@ -64,7 +64,7 @@
       "at": 5,
       "until": 12,
       "kind": "wave",
-      "caption": "Triangle: odd harmonics 1, 3, 5, dropping very fast",
+      "caption": "Triangle: the fundamental plus odd harmonics 3, 5, dropping very fast",
       "data": {
         "shape": "triangle",
         "cycles": 1,
@@ -81,7 +81,7 @@
       "at": 12,
       "until": 19,
       "kind": "wave",
-      "caption": "Square: odd harmonics 1, 3, 5, 7, dropping more slowly",
+      "caption": "Square: the fundamental plus odd harmonics 3, 5, 7, dropping more slowly",
       "data": {
         "shape": "square",
         "cycles": 1,

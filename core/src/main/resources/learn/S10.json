@@ -3,7 +3,7 @@
   "title": "MIDI basics",
   "minutes": 7,
   "track": "synth",
-  "goal": "Learn that MIDI sends messages, not sound: note on/off with a note number and velocity, on one of 16 channels, plus control change messages that move a knob only if the instrument is built to respond.",
+  "goal": "Learn that MIDI sends messages, not sound. Note on/off messages carry a note number and velocity on one of 16 channels. Control change messages move a knob only if the instrument is built to respond.",
   "terms": [
     {
       "term": "MIDI",
@@ -47,8 +47,8 @@
       "heading": "",
       "paragraphs": [
         "MIDI is messages, not audio. A MIDI cable or file carries instructions (\"play this note, this hard\"). The instrument that receives them makes the sound.",
-        "Note On and Note Off each carry a note number and a velocity.",
-        "There are 128 notes. Middle C is note 60. Octave names differ between makers. Note 60 is called C4 in scientific pitch naming (used by this app). Some equipment calls it C3 (for example Yamaha) and some C5. The note number is always 60; only the label changes."
+        "Pressing a key sends Note On; releasing it sends Note Off. Each carries a note number and a velocity.",
+        "There are 128 notes, numbered 0 to 127. Middle C is note 60. Octave names differ between makers. Note 60 is called C4 in scientific pitch naming (used by this app). Some equipment calls it C3 (for example Yamaha) and some C5. The note number is always 60; only the label changes."
       ]
     },
     {
@@ -56,14 +56,14 @@
       "paragraphs": [
         "A Note On with velocity 0 counts as a Note Off. Keyboards that cannot sense key force send a fixed 64. What velocity changes (loudness, brightness, or nothing) depends on the sound.",
         "Messages are tagged with a channel, so one cable can carry several instruments' parts. Your screen shows channels 1 to 16. Inside the message they are numbered 0 to 15 (channel 1 is 0).",
-        "Wheels, pedals and knobs on a keyboard send CC. Controller numbers 120 to 127 are reserved for special \"channel mode\" messages, so ordinary controls use 0 to 119.",
+        "Many keyboard controls, such as the mod wheel, pedals and knobs, send CC. Controller numbers 120 to 127 are reserved for special \"channel mode\" messages, so ordinary controls use 0 to 119.",
         "What a given CC does depends on the instrument. Some numbers have common meanings, but devices do not respond to every MIDI message. A CC moves a setting only if the instrument is made, or set up, to respond to that number. The instrument's manual has a \"MIDI implementation\" chart saying which it does."
       ]
     },
     {
       "heading": "",
       "paragraphs": [
-        "Today USB is a very common connection to computers, tablets and phones. USB-MIDI devices are \"class compliant\": the operating system's built-in driver can handle them without extra software.",
+        "Today USB is a very common connection to computers, tablets and phones. Most USB-MIDI devices are \"class compliant\": the operating system's built-in driver can handle them without extra software.",
         "USB is much faster than the 5-pin cable, so one USB cable can carry multiple ports of 16 channels. A 5-pin cable carries one set of 16 channels."
       ]
     },
@@ -80,7 +80,7 @@
       "at": 0,
       "until": 5,
       "kind": "text",
-      "caption": "A keyboard sends a cable message to a synth: not sound",
+      "caption": "A keyboard sends a message down a cable to a synth: a message, not sound",
       "data": {
         "diagram": "keyboard > cable > synth"
       }

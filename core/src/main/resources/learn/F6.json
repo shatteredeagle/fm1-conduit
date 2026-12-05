@@ -15,7 +15,7 @@
     },
     {
       "term": "Roman numeral",
-      "def": "a numeral such as I, IV or V that names a chord by the scale degree it is built on, so one pattern works in any key. Example: in C major, I is the chord built on C."
+      "def": "a numeral such as I, IV or V that names a chord by the scale degree it is built on. One pattern then works in any key. Example: in C major, I is the chord built on C."
     },
     {
       "term": "I, IV, V",
@@ -39,14 +39,14 @@
       "heading": "",
       "paragraphs": [
         "Capital Roman numerals mean major chords. Lowercase would mean minor.",
-        "So I-IV-V-I in C major is C, F, G, C. Play them in order. To most listeners the first C feels like home, F moves away, and G makes you expect a return home. The last C feels like arriving. Many simple songs use only the I, IV and V chords of a key. That makes this a classic first progression.",
+        "So I-IV-V-I in C major is C, F, G, C. Play them in order. To most listeners the first C feels like home, F moves away, and G makes you expect a return home. The last C feels like arriving. Many simple songs can be accompanied with only the I, IV and V chords of a key. That makes this a classic first progression.",
         "The simplest way to play it is one measure per chord at a steady tempo. In 4/4 that gives four measures, sixteen beats in all. A melody can go on top; the demo plays a short one made only of notes from the C major scale."
       ]
     },
     {
       "heading": "Still being checked",
       "paragraphs": [
-        "No source quotes \"F moves away\". It is a plain-language, feeling-based way to say IV is not the tonic.",
+        "\"F moves away\" describes a feeling in plain words: IV is not the home chord. No source puts it this way.",
         "The demo melody is an illustration, not taken from any source, and is not claimed to be \"correct\"."
       ]
     }
