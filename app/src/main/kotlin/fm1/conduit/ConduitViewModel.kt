@@ -393,8 +393,9 @@ class ConduitViewModel(app: Application) : AndroidViewModel(app) {
     /** GR!MM: a read-only backup first when there is none from the last half hour; other firmwares open straight away. */
     fun openEditorSafely(e: CatalogEntry) {
         if (editor != null || flow != null) return
-        val fresh = backups.any { (f, b) -> b?.family == "grimm" && System.currentTimeMillis() - f.lastModified() < 30 * 60_000 }
-        if (e.product == GrimmBackup.IDENTITY && !fresh) { pendingEditor = e; backupNow() } else openEditor(e)
+        val fam = Backups.family(e.product)
+        val fresh = backups.any { (f, b) -> b?.family == fam && System.currentTimeMillis() - f.lastModified() < 30 * 60_000 }
+        if (fam != null && !fresh) { pendingEditor = e; backupNow() } else openEditor(e)
     }
     fun openEditor(e: CatalogEntry) { if (flow == null) { pendingEditor = null; editor = e } }
     fun closeEditor() { editor = null; readDevice() }
@@ -416,13 +417,14 @@ class ConduitViewModel(app: Application) : AndroidViewModel(app) {
             try {
                 wl.acquire(5 * 60 * 1000L)
                 InstallService.start(ctx)
-                val r = GrimmBackup.take(transport, onProgress = { f, t -> flow = Flow.BackingUp(f, t); InstallService.update(ctx, "Backing up: $t", f) })
+                val ident = (probe as? Probe.Running)?.identity?.text
+                val r = Backups.take(transport, ident, onProgress = { f, t -> flow = Flow.BackingUp(f, t); InstallService.update(ctx, "Backing up: $t", f) })
                 flow = when (r) {
                     is BackupResult.Done -> {
-                        val name = "grimm-" + java.text.SimpleDateFormat("yyyyMMdd-HHmmss", java.util.Locale.US).format(java.util.Date()) + ".conduit-backup.json"
+                        val name = r.file.family + "-" + java.text.SimpleDateFormat("yyyyMMdd-HHmmss", java.util.Locale.US).format(java.util.Date()) + ".conduit-backup.json"
                         withContext(Dispatchers.IO) { backupDir.mkdirs(); File(backupDir, name).writeText(r.file.toJson()) }
                         refreshBackups()
-                        Flow.BackupDone(true, "Saved ${r.file.objects.size} items and ${r.file.samples.size} sample(s) from GR!MM ${r.file.firmware}. Find it under Library, Backups.")
+                        Flow.BackupDone(true, "Saved ${r.file.objects.size} items and ${r.file.samples.size} sample(s) from ${Backups.label(r.file.family)} ${r.file.firmware}. Find it under Library, Backups.")
                     }
                     is BackupResult.Refused -> Flow.BackupDone(false, r.message)
                     is BackupResult.Failed -> Flow.BackupDone(false, r.message)

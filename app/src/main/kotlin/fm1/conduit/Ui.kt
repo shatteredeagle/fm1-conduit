@@ -34,7 +34,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import fm1.core.*
-import fm1.core.backup.GrimmBackup
+import fm1.core.backup.Backups
 
 private data class Tab(val label: String, val icon: androidx.compose.ui.graphics.vector.ImageVector)
 private val Tabs = listOf(Tab("Home", Icons.Filled.Home), Tab("Browse", Icons.Filled.Star), Tab("Library", Icons.AutoMirrored.Filled.List))
@@ -219,19 +219,19 @@ private fun HomeScreen(vm: ConduitViewModel, goBrowse: () -> Unit) {
                     Surface(onClick = { vm.openEditorSafely(e) }, color = cs.surfaceContainer, shape = MaterialTheme.shapes.large) {
                         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                             Text("Open the ${e.name} editor", style = MaterialTheme.typography.titleMedium)
-                            Text(if (e.product == GrimmBackup.IDENTITY) "The maker's own editor, inside Conduit. Conduit makes a read-only backup first." else "The maker's own editor, inside Conduit. Its own Backup tab can save your work; Conduit's backup for this firmware is not built yet.",
+                            Text(if (Backups.supports(e.product)) "The maker's own editor, inside Conduit. Conduit makes a read-only backup first." else "The maker's own editor, inside Conduit. Its own Backup tab can save your work; Conduit's backup for this firmware is not built yet.",
                                 style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
                         }
                     }
                 }
             }
         }
-        if (p is Probe.Running && p.identity.text == GrimmBackup.IDENTITY) {
+        if (p is Probe.Running && Backups.supports(p.identity.text)) {
             SectionTitle("Maintenance")
             Surface(onClick = { vm.backupNow() }, color = cs.surfaceContainer, shape = MaterialTheme.shapes.large) {
                 Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text("Back up this unit", style = MaterialTheme.typography.titleMedium)
-                    Text("Saves your GR!MM sounds, slots, settings and samples. Read-only: nothing on the unit changes.", style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
+                    Text("Saves your sounds, songs, settings and samples from the firmware on the unit. Read-only: nothing on the unit changes.", style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
                 }
             }
         }
@@ -518,7 +518,7 @@ private fun LibraryScreen(vm: ConduitViewModel) {
                 Surface(color = cs.surfaceContainer, shape = MaterialTheme.shapes.large) {
                     Row(Modifier.fillMaxWidth().padding(start = 16.dp, top = 8.dp, bottom = 8.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
-                            Text(if (b != null) "${b.family.uppercase()} ${b.firmware}" else "Unreadable backup", style = MaterialTheme.typography.titleSmall)
+                            Text(if (b != null) "${Backups.label(b.family)} ${b.firmware}" else "Unreadable backup", style = MaterialTheme.typography.titleSmall)
                             Text(if (b != null) "${b.created.take(16).replace('T', ' ')} UTC · ${b.objects.size} items, ${b.samples.size} samples · ${f.length() / 1024} KB" else f.name,
                                 style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant)
                         }

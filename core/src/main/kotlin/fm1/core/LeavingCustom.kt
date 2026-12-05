@@ -1,6 +1,6 @@
 package fm1.core
 
-import fm1.core.backup.GrimmBackup
+import fm1.core.backup.Backups
 
 /** The warning shown before an install replaces a running custom firmware. Pure, so it can be tested. */
 object LeavingCustom {
@@ -10,8 +10,8 @@ object LeavingCustom {
     fun applies(current: Identity?): Boolean =
         current != null && !current.isLoader && !Preflight.isStockProduct(current.text) && !current.text.startsWith("FM-1_8")
 
-    /** Conduit can read GR!MM's data back off the unit; for the other firmwares the maker's editor is the only backup. */
-    fun hasConduitBackup(current: Identity?): Boolean = current?.text == GrimmBackup.IDENTITY
+    /** Conduit can read GR!MM, JIANT and SLOOP data off the unit; for the other firmwares the maker's editor is the only backup. */
+    fun hasConduitBackup(current: Identity?): Boolean = Backups.supports(current?.text)
 
     /** The name of the firmware the unit runs: the catalog entry whose product matches, else the raw identity. */
     fun firmwareName(identity: String, entries: List<CatalogEntry>): String =

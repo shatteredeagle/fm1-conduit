@@ -26,6 +26,7 @@ class LeavingCustomTest {
         val p = LeavingCustom.problem(Identity("FM-1_966"), listOf(entry("FM-1_966", "GR!MM")))!!
         assertTrue("Back up first" in p.message); assertFalse("Backup tab" in p.message)
         assertTrue(LeavingCustom.hasConduitBackup(Identity("FM-1_966")))
+        assertTrue(LeavingCustom.hasConduitBackup(Identity("FM-1_909")))
         assertFalse(LeavingCustom.hasConduitBackup(Identity("FM-1_910")))
     }
 }

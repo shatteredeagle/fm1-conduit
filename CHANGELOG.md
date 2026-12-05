@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+- **Back up this unit** now covers GR!MM, JIANT and SLOOP (read-only; each object is read twice and checked against the unit's own checksum). The editors take a backup first for all three.
+- Warning before leaving a custom firmware: says what will be lost or look scrambled, offers **Back up first** when Conduit can read that firmware, and points to Restore factory voices.
+- Web editors can no longer send the firmware-update trigger or the base erase/write messages to the unit.
+
 ## 0.4.1
 - The app update feed is built in: no field to fill in. Settings has **Check for updates** and **Open GitHub** buttons, and the daily alert now also tells you when a new Conduit version is out.
 
