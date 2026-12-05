@@ -3,11 +3,11 @@
   "title": "The LFO",
   "minutes": 4,
   "track": "synth",
-  "goal": "Learn that an LFO is a slow oscillator that moves other settings automatically, with a rate (speed) and a depth (amount).",
+  "goal": "Learn that an LFO is a slow oscillator that moves other settings.",
   "terms": [
     {
       "term": "LFO (low-frequency oscillator)",
-      "def": "an oscillator that runs slowly, usually too slow to hear as a pitch, used to control something else."
+      "def": "an oscillator too slow to hear as a pitch, used to control something else."
     },
     {
       "term": "Modulation",
@@ -19,7 +19,7 @@
     },
     {
       "term": "Depth",
-      "def": "how much the LFO changes the target. (Also called amount or intensity; naming varies.)"
+      "def": "how much the LFO changes its target. Also called amount or intensity."
     },
     {
       "term": "Vibrato",
@@ -34,20 +34,19 @@
     {
       "heading": "",
       "paragraphs": [
-        "An LFO is the same idea as the audio oscillator, but slow. It's typically below about 20 Hz, so you don't hear it as a note. You hear what it does to something else. Two controls set it: rate (how many wobbles per second) and depth (how big each wobble is).",
-        "What it can steer:\n- Pitch: gives vibrato.\n- Amplitude (volume): gives tremolo.\n- Filter cutoff: slow rates give a gradual sweep; faster rates give a wobble or wah-wah sound."
+        "An LFO typically runs below about 20 Hz, too slow to hear as a note. It can steer:\n- Pitch: vibrato.\n- Volume: tremolo.\n- Filter cutoff: a sweep or wah-wah."
       ]
     },
     {
       "heading": "",
       "paragraphs": [
-        "Expressive movements are slow: a singer's vibrato is roughly 4 to 7 wobbles per second. If the LFO ran at audio speed, it would create new tones instead. That's the idea behind FM (lesson S7)."
+        "A singer's vibrato is roughly 4 to 7 wobbles per second. At audio speed an LFO makes new tones: that's FM (S7)."
       ]
     },
     {
       "heading": "On the FM-1",
       "paragraphs": [
-        "On the FM-1 (stock firmware): press LFO to open page 1. It has Speed and the waves Triangle, Saw Down, Saw Up, Square, Sine and Sample & Hold."
+        "On the FM-1 (stock firmware): press LFO to open page 1: Speed, and the waves Triangle, Saw Down, Saw Up, Square, Sine and Sample & Hold."
       ]
     },
     {
@@ -107,7 +106,7 @@
       "at": 22,
       "until": 28,
       "kind": "lfo",
-      "caption": "Rate: 0.5 to 5 cycles per second. Depth: curve height doubles",
+      "caption": "Rate: 0.5 to 5 per second. Depth: height doubles",
       "data": {
         "target": "pitch",
         "rate": 5.0,
@@ -135,7 +134,7 @@
       "needs": "notes"
     }
   ],
-  "tryIt": "- If your keyboard has a modulation wheel, try it on a held note. It often controls vibrato depth, but the assignment varies by instrument.\n- With an LFO on pitch, turn the rate up slowly. Listen for where the wobble blurs into something new.",
+  "tryIt": "- Try the mod wheel on a held note. It often controls vibrato depth, but that varies.\n- With an LFO on pitch, raise the rate slowly. Listen for where the wobble becomes a new tone.",
   "check": {
     "q": "What does the \"depth\" control change?",
     "a": "How much the LFO changes its target (how big the wobble is)."

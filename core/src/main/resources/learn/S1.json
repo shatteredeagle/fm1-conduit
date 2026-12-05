@@ -3,7 +3,7 @@
   "title": "Sound is vibration",
   "minutes": 4,
   "track": "synth",
-  "goal": "Learn that sound is a vibration whose frequency (in Hz) sets the pitch and whose amplitude sets the loudness.",
+  "goal": "Learn that frequency sets pitch and amplitude sets loudness.",
   "terms": [
     {
       "term": "Vibration",
@@ -15,36 +15,33 @@
     },
     {
       "term": "Frequency",
-      "def": "how many cycles happen each second, measured in hertz (Hz). 1 Hz is 1 cycle per second."
+      "def": "cycles per second, in hertz (Hz). 1 Hz is 1 cycle per second."
     },
     {
       "term": "Pitch",
-      "def": "how high or low a note sounds. A higher frequency gives a higher pitch."
+      "def": "how high or low a note sounds. Higher frequency, higher pitch."
     },
     {
       "term": "Amplitude",
-      "def": "how big the vibration is. A bigger amplitude sounds louder."
+      "def": "how big the vibration is. Bigger amplitude sounds louder."
     },
     {
       "term": "Octave",
-      "def": "the musical gap between a note and the note with double its frequency."
+      "def": "the gap between a note and the note with double its frequency."
     }
   ],
   "sections": [
     {
       "heading": "",
       "paragraphs": [
-        "Every sound starts with something vibrating: a guitar string, a speaker cone, a throat. The vibration pushes the air back and forth, and your ear picks up the movement.",
-        "How fast the vibration repeats is its frequency. A low note might vibrate 100 times a second (100 Hz). A high note vibrates thousands of times a second.",
-        "The size of each swing is its amplitude. With the frequency fixed, a bigger amplitude sounds louder.",
-        "Pitch and loudness are what you hear; frequency and amplitude are what you measure. They match closely but not perfectly: doubling the amplitude doesn't sound exactly twice as loud."
+        "Sound starts with something vibrating, like a guitar string. The vibration pushes the air, and your ear picks it up.",
+        "How fast it repeats is the frequency: a low note might be 100 Hz, a high one thousands. The size of each swing is the amplitude."
       ]
     },
     {
       "heading": "",
       "paragraphs": [
-        "Musicians use a reference: the A above middle C (A4) is 440 Hz. Double a frequency and the note keeps its name, one octave higher: 880 Hz is A5. Halve it to go one octave down: 220 Hz is the A below A4.",
-        "People hear roughly 20 Hz to 20,000 Hz. Below about 20 Hz you hear separate pulses instead of a pitch."
+        "The A above middle C (A4) is 440 Hz. Double a frequency and you get the same note one octave higher: 880 Hz is A5."
       ]
     },
     {
@@ -81,7 +78,7 @@
       "at": 5.5,
       "until": 8,
       "kind": "wave",
-      "caption": "4 cycles in the same second: 4 Hz, a tighter curve",
+      "caption": "4 cycles in 1 second: 4 Hz",
       "data": {
         "shape": "sine",
         "cycles": 4,
@@ -104,7 +101,7 @@
       "at": 12,
       "until": 18,
       "kind": "wave",
-      "caption": "220 Hz (A3), 440 Hz (A4), 880 Hz (A5): an octave apart",
+      "caption": "220, 440, 880 Hz: each an octave apart",
       "data": {
         "shape": "sine",
         "cycles": 1,
@@ -194,7 +191,7 @@
       "needs": "notes"
     }
   ],
-  "tryIt": "- Play a note, then the same-named note 12 half steps (12 keys, black keys included) higher. It sounds like the same note, higher.\n- Turn the volume knob on a held note: pitch stays, loudness changes.\n- Hum low, then high, and feel your throat change.",
+  "tryIt": "- Play a note, then the same note 12 keys higher (black keys count). It sounds like the same note, higher.\n- Turn the volume on a held note: pitch stays, loudness changes.",
   "check": {
     "q": "A note is 220 Hz. What is the frequency of the same note one octave higher?",
     "a": "440 Hz (double)."
