@@ -11,11 +11,11 @@
     },
     {
       "term": "Attack",
-      "def": "the time to rise from silence to the peak level after the key goes down."
+      "def": "the time the level takes to rise from silence to its peak after the key goes down."
     },
     {
       "term": "Decay",
-      "def": "the time to fall from the peak to the sustain level."
+      "def": "the time it takes to fall from the peak to the sustain level."
     },
     {
       "term": "Sustain",
@@ -23,7 +23,7 @@
     },
     {
       "term": "Release",
-      "def": "the time to fade to silence after the key is let go."
+      "def": "the time the level takes to fade to silence once you let go of the key."
     }
   ],
   "sections": [
@@ -31,21 +31,21 @@
       "heading": "",
       "paragraphs": [
         "Attack, Decay and Release are times. Sustain is a level (a height, such as 0 to 100%).",
-        "What happens on one note:\n1. You press the key. The level climbs from silence to its peak. Attack is how long that takes.\n2. The level falls from the peak to the sustain level. Decay is how long that takes.\n3. While you hold the key, the level stays at the sustain level, however long you hold it. Sustain has no length of its own; your finger sets it.\n4. When you let go, the level falls to silence. Release is how long that takes.",
+        "What happens on one note:\n1. You press the key. The level climbs from silence to its peak. Attack is how long that takes.\n2. The level falls from the peak to the sustain level over the decay time.\n3. While you hold the key, the level stays at the sustain level, however long you hold it. Sustain has no length of its own; your finger sets it.\n4. When you let go, the level falls to silence over the release time.",
         "If sustain is at maximum, the level never drops after the peak, so decay has nothing to do. If sustain is at zero, the sound dies away after the decay even while you hold the key. That gives a piano-like envelope."
       ]
     },
     {
       "heading": "",
       "paragraphs": [
-        "A pluck uses a short attack, a medium decay and minimal sustain. A pad (a slow, floating sound) uses a long attack and a long release. One example pad used about 500 ms attack, 5 s decay, 9 s release and maximum sustain. Treat these numbers as one example, not a rule.",
+        "A pluck uses a short attack, a medium decay and minimal sustain. A pad (a slow, floating sound) uses a long attack and a long release. One example pad used about 500 ms attack, 5 s decay, 9 s release and maximum sustain. These numbers are one example, not a rule.",
         "Envelopes most often shape volume but can also shape other things, such as filter cutoff."
       ]
     },
     {
       "heading": "On the FM-1",
       "paragraphs": [
-        "On the FM-1 (stock firmware): press ENV to set Attack, Decay, Sustain and Release. They sit on Knobs 1 to 4, in that order. The bottom bar of the screen names each knob."
+        "On the FM-1 (stock firmware): press ENV, and Attack, Decay, Sustain and Release sit on Knobs 1 to 4, in that order. The bottom bar of the screen names each knob."
       ]
     },
     {

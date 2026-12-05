@@ -41,7 +41,7 @@
     {
       "heading": "",
       "paragraphs": [
-        "Resonance boosts a narrow band of frequencies right at the cutoff frequency. Low settings are subtle, and high settings give a pronounced, whistly peak.",
+        "Resonance boosts a narrow band right at the cutoff. Low settings are subtle; high settings give a pronounced, whistly peak.",
         "A high-pass filter removes the lows. As you raise its cutoff, it removes the fundamental first, then the lower harmonics, leaving the upper harmonics.",
         "Sweeping the cutoff while a note plays, by hand or automatically, gives the familiar \"wow\" of opening and closing. With high resonance the sweep is more obvious, because each harmonic stands out as the peak passes it."
       ]
@@ -49,7 +49,7 @@
     {
       "heading": "On the FM-1",
       "paragraphs": [
-        "On the FM-1 (stock firmware): the filter is one of six effects, not a fixed stage. Press FX, then turn SELECT to reach it. Its types are Low Pass, Band Pass and High Pass."
+        "On the FM-1 (stock firmware): the filter is one of six effects, not a fixed stage. Press FX and turn SELECT to reach it. It comes in Low Pass, Band Pass and High Pass types."
       ]
     },
     {

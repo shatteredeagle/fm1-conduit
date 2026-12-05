@@ -3,7 +3,7 @@
   "title": "Sound is vibration",
   "minutes": 4,
   "track": "synth",
-  "goal": "Learn that sound is a vibration: how fast it vibrates (frequency, in Hz) sets the pitch, and how big the vibration is (amplitude) sets the loudness.",
+  "goal": "Learn that sound is a vibration whose frequency (in Hz) sets the pitch and whose amplitude sets the loudness.",
   "terms": [
     {
       "term": "Vibration",
@@ -15,15 +15,15 @@
     },
     {
       "term": "Frequency",
-      "def": "how many cycles happen each second. Measured in hertz (Hz). 1 Hz = 1 cycle per second."
+      "def": "how many cycles happen each second, measured in hertz (Hz). 1 Hz is 1 cycle per second."
     },
     {
       "term": "Pitch",
-      "def": "how high or low a note sounds. Higher frequency = higher pitch."
+      "def": "how high or low a note sounds. A higher frequency gives a higher pitch."
     },
     {
       "term": "Amplitude",
-      "def": "how big the vibration is. Bigger amplitude = louder sound."
+      "def": "how big the vibration is. A bigger amplitude sounds louder."
     },
     {
       "term": "Octave",

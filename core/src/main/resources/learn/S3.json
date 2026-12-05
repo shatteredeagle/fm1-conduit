@@ -3,19 +3,19 @@
   "title": "The oscillator and a voice",
   "minutes": 4,
   "track": "synth",
-  "goal": "Follow the classic subtractive path: a key sets an oscillator's pitch, a filter shapes the colour, and an envelope-driven amplifier shapes the volume over time.",
+  "goal": "Follow the classic subtractive path: key to oscillator pitch, filter for colour, envelope-driven amplifier for volume.",
   "terms": [
     {
       "term": "Oscillator",
-      "def": "the part that generates a repeating waveform; the raw sound source."
+      "def": "generates a repeating waveform; it's the raw sound source."
     },
     {
       "term": "Filter",
-      "def": "a part that removes (or reduces) some frequencies from a sound."
+      "def": "removes (or reduces) some frequencies from a sound."
     },
     {
       "term": "Amplifier",
-      "def": "the part that sets how loud the signal is."
+      "def": "sets how loud the signal is."
     },
     {
       "term": "Envelope",
@@ -41,7 +41,7 @@
     {
       "heading": "On the FM-1",
       "paragraphs": [
-        "On the FM-1 (stock firmware): a voice isn't one oscillator feeding a filter. It uses six sine wave operators. The ALGORITHM encoder sets how they connect, and EDIT shapes each one. The filter is one of six effects, found with the FX button."
+        "On the FM-1 (stock firmware): a voice has six sine wave operators, not one oscillator feeding a filter. The ALGORITHM encoder sets how they connect, and EDIT shapes each one. The filter is one of six effects, which you find with the FX button."
       ]
     },
     {
@@ -152,7 +152,7 @@
       "needs": "notes"
     }
   ],
-  "tryIt": "- Play three different keys. Only the pitch changes.\n- If your synth has a waveform choice, a filter cutoff knob and envelope knobs, find each and name its place in the chain.",
+  "tryIt": "- Play three different keys. Only the pitch changes.\n- If your synth has a waveform choice, a filter cutoff and envelope knobs, name where each sits in the chain.",
   "check": {
     "q": "In the classic chain, which part decides the pitch you hear and which part decides how the volume changes over time?",
     "a": "The oscillator (driven by the key) sets pitch; the amplifier, controlled by the envelope, sets the volume over time."

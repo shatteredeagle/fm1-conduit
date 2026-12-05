@@ -3,7 +3,7 @@
   "title": "MIDI basics",
   "minutes": 7,
   "track": "synth",
-  "goal": "Learn that MIDI sends messages, not sound: note on/off with a note number and velocity on one of 16 channels, and control changes that work only if the instrument responds.",
+  "goal": "Learn that MIDI sends messages, not sound: notes with number and velocity on 16 channels, and control changes only a responding instrument obeys.",
   "terms": [
     {
       "term": "MIDI",
@@ -31,7 +31,7 @@
     },
     {
       "term": "Control Change (CC)",
-      "def": "a message that moves a control (like a knob). It has a controller number (0 to 119 for ordinary controls; 120 to 127 are reserved, see below) and a value (0 to 127)."
+      "def": "a message that moves a control (like a knob). The controller number runs 0 to 119 for ordinary controls, with 120 to 127 reserved (see below). The value runs 0 to 127."
     },
     {
       "term": "USB-MIDI",
@@ -48,7 +48,7 @@
       "paragraphs": [
         "MIDI carries messages, not audio. A MIDI cable or file holds instructions (\"play this note, this hard\"), and the instrument that receives them makes the sound.",
         "Pressing a key sends Note On; releasing it sends Note Off. Each carries a note number and a velocity.",
-        "There are 128 notes, numbered 0 to 127. Middle C is note 60. Octave names differ between makers. Scientific pitch naming (used by this app) calls note 60 C4. Some gear calls it C3 or C5. The note number is always 60; only the label changes."
+        "MIDI has 128 notes, numbered 0 to 127. Middle C is note 60. Octave names differ between makers. Scientific pitch naming (used by this app) calls note 60 C4. Some gear calls it C3 or C5, but the note number is always 60."
       ]
     },
     {
@@ -57,14 +57,14 @@
         "A Note On with velocity 0 counts as a Note Off. Keyboards that can't sense key force send a fixed 64. What velocity changes (loudness, brightness, or nothing) depends on the sound.",
         "Messages are tagged with a channel, so one cable can carry several instruments' parts. Your screen shows channels 1 to 16. Inside the message they're numbered 0 to 15 (channel 1 is 0).",
         "Many keyboard controls, such as the mod wheel, pedals and knobs, send CC. Controller numbers 120 to 127 are reserved for special \"channel mode\" messages, so ordinary controls use 0 to 119.",
-        "What a given CC does depends on the instrument. Some numbers have common meanings, but devices don't respond to every MIDI message. A CC moves a setting only if the instrument is made, or set up, to respond to that number. The instrument's manual has a \"MIDI implementation\" chart that lists which it does."
+        "Some numbers have common meanings, but devices don't respond to every MIDI message. A CC moves a setting only if the instrument is made, or set up, to respond to that number. The manual's \"MIDI implementation\" chart lists which numbers it responds to."
       ]
     },
     {
       "heading": "On the FM-1",
       "paragraphs": [
-        "On the FM-1 (stock firmware): USB-C is a class-compliant MIDI device, and Bluetooth LE MIDI works. The 3.5 mm MIDI IN needs an adapter that isn't included. There's no MIDI OUT jack.",
-        "It sends notes with velocity on the Note Channel, 1 to 16, set in GLO. It receives notes with velocity and pitch bend."
+        "On the FM-1 (stock firmware): USB-C is a class-compliant MIDI device, and Bluetooth LE MIDI works. The 3.5 mm MIDI IN needs an adapter that isn't included, and there's no MIDI OUT jack.",
+        "Notes with velocity go out on the Note Channel, 1 to 16, which you set in GLO. It receives notes with velocity and pitch bend."
       ]
     },
     {
