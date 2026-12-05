@@ -1,7 +1,7 @@
 # Changelog
 
 ## Unreleased
-- Conduit recognises a unit in m-bootloader's MIDI mode (the one that opens by itself when the firmware cannot start). Home shows "m-bootloader 3.1" instead of "an install was interrupted", the advice says what to do, and installing any firmware from there keeps m-bootloader. Only a device named exactly "FM-1 Update" is ever asked the extra question.
+- Conduit recognises a unit in m-bootloader's MIDI mode (the one that opens by itself when the firmware cannot start). Home shows "m-bootloader 3.1" instead of "an install was interrupted", the advice says what to do, and installing any firmware from there keeps m-bootloader. Only a device named exactly "FM-1 Update" is ever asked the extra question. Tested on a real FM-1 with m-bootloader 3.1.
 
 ## 0.5.2
 - **m-bootloader** (Settings, Bootloader): install Julius Vitkauskas's open-source bootloader from the app. Conduit lists the published releases, offers the latest stable one first (pre-releases are behind a checkbox), downloads it and checks its SHA-256 before anything is sent. It needs the unit on stock V15, and it writes the boot area, which nothing else in Conduit does. Tested on a real FM-1: installed 3.1 from stock V15, and the bootloader's recovery menu opened with PLAY at power-on.
