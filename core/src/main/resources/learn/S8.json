@@ -54,7 +54,7 @@
       ]
     },
     {
-      "heading": "What is not verified",
+      "heading": "Still being checked",
       "paragraphs": [
         "Pre-delay and the room-size knob each have only one source. Other sources support only that spaces differ in decay time.",
         "Terms vary by maker. Reverb \"size\" may be called room size, decay, time, or type. Delay \"time\" may be tempo-synced (note values) rather than in ms."
