@@ -3,54 +3,54 @@
   "title": "Beat, tempo, measure and time signature",
   "minutes": 6,
   "track": "fundamentals",
-  "goal": "Learn what the beat, tempo, measure and time signature are, and what the two numbers in 4/4 mean.",
+  "goal": "Learn what beat, tempo, measure and time signature mean, including what the two numbers in 4/4 say.",
   "terms": [
     {
       "term": "Beat",
-      "def": "One tick of the steady pulse in music. Example: what you tap your foot to."
+      "def": "one pulse of the steady, repeating pulse in music. Example: the thing you tap your foot to."
     },
     {
       "term": "Tempo",
-      "def": "How fast the beats go. Example: a fast song has a high tempo."
+      "def": "how fast the beats go. Example: a fast song has a high tempo."
     },
     {
       "term": "BPM (beats per minute)",
-      "def": "The number that states the tempo. Example: 60 BPM is one beat every second, and 120 BPM is two."
+      "def": "the number that states the tempo. Example: 60 BPM is one beat every second; 120 BPM is two beats every second."
     },
     {
       "term": "Measure (also called a bar)",
-      "def": "One group of beats, set off from the next by a vertical bar line in written music. Example: in 4/4, a measure holds four beats."
+      "def": "one group of beats, set off from the next group by a vertical line (bar line) on written music. Example: in 4/4, one measure holds four beats."
     },
     {
       "term": "Time signature",
-      "def": "Two stacked numbers at the start of the music. The top says how many beats are in each measure. The bottom says which note length counts as one beat. Example: 4/4. This reading fits 2/4, 3/4 and 4/4. Signatures such as 6/8 count differently, and we skip them."
+      "def": "two stacked numbers written at the start of the music. The top number says how many beats are in each measure; the bottom number says which note length counts as one beat. Example: 4/4. This is how 2/4, 3/4 and 4/4 work. Signatures such as 6/8 count differently and are skipped here."
     },
     {
       "term": "Quarter note",
-      "def": "The note length that counts as one beat when the bottom number is 4. Example: in 4/4, each beat is a quarter note."
+      "def": "the note length that counts as one beat when the bottom number is 4; F5 covers more. Example: in 4/4, each beat is a quarter note."
     }
   ],
   "sections": [
     {
       "heading": "",
       "paragraphs": [
-        "Most music has a steady pulse, like a heartbeat or a ticking clock. Each tick is a beat. You do not play a note on every beat, but you can feel them and tap along.",
-        "Tempo is measured in beats per minute (BPM). At 60 BPM there is one beat per second. At 120 BPM there are two per second, so everything goes twice as fast. A metronome clicks at the BPM you choose.",
-        "Beats are grouped, usually in twos, threes or fours. Each group is a measure, or bar. In written music a vertical bar line separates one measure from the next. Musicians count inside the measure (1 2 3 4, 1 2 3 4) to keep their place. The first beat of each measure usually feels strongest."
+        "Most music has a steady pulse, like a heartbeat or a ticking clock. Each tick is a beat. You do not play a note on every beat, but you can usually feel it and tap along.",
+        "Tempo is how fast the beats go by. A metronome is a device that clicks at a chosen BPM. At 60 BPM it clicks once per second. At 120 BPM it clicks twice per second, so everything goes twice as fast.",
+        "Beats are grouped, usually in twos, threes or fours. Each group is a measure, or bar. Musicians count inside the measure, \"1 2 3 4, 1 2 3 4\", to keep their place. The first beat of each measure usually feels the strongest."
       ]
     },
     {
       "heading": "",
       "paragraphs": [
-        "In a time signature, a 4 on the bottom means a quarter note (note lengths come in F5). So 4/4 is four beats per measure, with a quarter note getting each beat. 4/4 is also called common time. It is one of the most widely used time signatures.",
-        "4/4 is not the only one. 3/4 has three beats per measure, counted 1 2 3, 1 2 3, and is the usual time signature of a waltz. 2/4 has two beats per measure. Others include 6/8 and 5/4. In 6/8 the numbers read differently, and it is usually felt as two beats per measure, not six. We skip that here. Four beats per measure is very common, but it is not a rule of music.",
-        "These lessons use 4/4 unless they say otherwise. It is so common, and a 16-step sequencer (F7) fits exactly one measure of it."
+        "The time signature tells you how the beats are grouped. The top number is how many beats are in each measure. The bottom number says which note length counts as one beat. A 4 on the bottom means a quarter note, covered in F5. So 4/4 means four beats in each measure, with a quarter note getting each beat. It is also called common time, and it is one of the most widely used time signatures.",
+        "4/4 is not the only one. 3/4 has three beats in each measure, counted \"1 2 3, 1 2 3\". It is the usual time signature of a waltz. 2/4 has two beats per measure. Signatures such as 6/8 or 5/4 also exist. In 6/8 the numbers are read differently: it is usually felt as two beats per measure, not six. So four beats per measure is very common, but it is not a rule of music.",
+        "These lessons use 4/4 unless they say otherwise. It is very common, and a 16-step sequencer (F7) fits exactly one measure of it."
       ]
     },
     {
-      "heading": "Still being checked",
+      "heading": "What is not verified",
       "paragraphs": [
-        "That a measure is also called a bar comes from one source we did not re-check, and two other sources support it."
+        "The page cited for measures (bars) was not re-fetched by the checker. Two other sources cover the claim."
       ]
     }
   ],
@@ -59,7 +59,7 @@
       "at": 0,
       "until": 4,
       "kind": "beats",
-      "caption": "A steady pulse: one click per second at 60 BPM",
+      "caption": "Beat: a steady pulse, one click per second (60 BPM)",
       "data": {
         "bpm": 60,
         "signature": [
@@ -80,7 +80,7 @@
       "at": 4,
       "until": 8,
       "kind": "beats",
-      "caption": "Tempo is speed: 60 BPM, then 120 BPM",
+      "caption": "Tempo: 60 BPM, then 120 BPM, a click every 0.5 s",
       "data": {
         "bpm": 120,
         "signature": [
@@ -102,7 +102,7 @@
       "at": 8,
       "until": 14,
       "kind": "beats",
-      "caption": "Measures: 1 2 3 4 | 1 2 3 4",
+      "caption": "Measure (bar): 1 2 3 4 | 1 2 3 4",
       "data": {
         "signature": [
           4,
@@ -126,7 +126,7 @@
       "at": 14,
       "until": 19,
       "kind": "beats",
-      "caption": "4/4: four beats per measure, a quarter note per beat",
+      "caption": "4/4: four beats per measure; a quarter note gets one beat",
       "data": {
         "signature": [
           4,
@@ -146,7 +146,7 @@
       "at": 19,
       "until": 26,
       "kind": "beats",
-      "caption": "3/4, waltz time: 1 2 3 | 1 2 3, loud-soft-soft",
+      "caption": "3/4 is waltz time: 1 2 3 | 1 2 3, loud-soft-soft",
       "data": {
         "signature": [
           3,
@@ -168,14 +168,14 @@
       "at": 26,
       "until": 29,
       "kind": "text",
-      "caption": "4/4 is very common. Other time signatures exist.",
+      "caption": "4/4 is very common, but not the only one",
       "data": {}
     }
   ],
   "demos": [
     {
       "id": "F4-a",
-      "label": "Clicks at 60 BPM in 4/4, two measures",
+      "label": "Click track, 60 BPM, 4/4, two measures",
       "tempoBpm": 60,
       "events": [
         {
@@ -247,7 +247,7 @@
     },
     {
       "id": "F4-b",
-      "label": "Clicks at 120 BPM in 4/4, two measures",
+      "label": "Click track, 120 BPM, 4/4, two measures",
       "tempoBpm": 120,
       "events": [
         {
@@ -319,7 +319,7 @@
     },
     {
       "id": "F4-c",
-      "label": "Clicks at 90 BPM in 3/4, two measures",
+      "label": "Click track, 90 BPM, 3/4, two measures",
       "tempoBpm": 90,
       "events": [
         {
@@ -374,10 +374,10 @@
       "needs": "notes"
     }
   ],
-  "tryIt": "Tap a steady speed on the table and count 1 2 3 4 aloud, restarting at each 1 and making it a little louder. That is 4/4, and counting 1 2 3 instead gives 3/4. Then play any one key on the keyboard on every beat while the app clicks.",
+  "tryIt": "Tap a steady beat on the table and count \"1 2 3 4\", making each 1 a little louder: that is 4/4. Count \"1 2 3\" instead for 3/4. Then play one key on every beat while the app clicks.",
   "check": {
     "q": "What do the top and bottom numbers of 4/4 mean?",
-    "a": "The top 4 means four beats in each measure. The bottom 4 means a quarter note counts as one beat."
+    "a": "The top 4 means four beats in each measure; the bottom 4 means a quarter note counts as one beat."
   },
   "sources": [
     {
