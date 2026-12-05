@@ -30,7 +30,7 @@
     {
       "heading": "",
       "paragraphs": [
-        "A melody is a series of notes played one after another that you hear as a single line: the tune. When you hum a song, you hum its melody. Each note has its own pitch and its own length, so note lengths (F5) matter.",
+        "A melody is a series of notes, played one after another, that you hear as a single line: the tune. When you hum a song, you hum its melody. Each note has its own pitch and its own length (F5).",
         "A chord is several notes played together (F3). Under a melody, chords give support and a sense of where the music is going.",
         "Roman numerals name a chord by the scale note it is built on. In F2 the notes of C major were numbered C=1, D=2, E=3, F=4, G=5, A=6, B=7. Build a triad (F3) on each note using only scale notes. The chords on 1, 4 and 5 are all major. In C major those are:\n- I = C major (C-E-G)\n- IV = F major (F-A-C)\n- V = G major (G-B-D)"
       ]
@@ -39,8 +39,8 @@
       "heading": "",
       "paragraphs": [
         "Capital Roman numerals mean major chords. Lowercase would mean minor.",
-        "So I-IV-V-I in C major is C, F, G, C. Play them in order. To most listeners the first C feels like home, F moves away, and G makes you expect a return home. The last C feels like arriving. Many simple songs can be accompanied with only the I, IV and V chords of a key. That makes this a classic first progression.",
-        "The simplest way to play it is one measure per chord at a steady tempo. In 4/4 that gives four measures, sixteen beats in all. A melody can go on top; the demo plays a short one made only of notes from the C major scale."
+        "So I-IV-V-I in C major is C, F, G, C. Play them in order. To most listeners the first C feels like home, F moves away, G makes you expect a return home, and the last C feels like arriving. Many simple songs can be accompanied with only the I, IV and V chords of a key.",
+        "Play it one measure per chord at a steady tempo. In 4/4 that's four measures, sixteen beats in all. A melody can go on top: the demo plays a short one made only of notes from the C major scale."
       ]
     },
     {

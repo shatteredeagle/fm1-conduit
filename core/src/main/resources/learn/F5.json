@@ -39,7 +39,7 @@
       "heading": "",
       "paragraphs": [
         "In 4/4 a quarter note gets one beat, and each note length is half of the one before it.",
-        "The whole note is the starting point. A half note is half as long as a whole note. A quarter note is half a half note, so a quarter of the whole. An eighth is half of a quarter, and a sixteenth is half of an eighth."
+        "Start from the whole note. A half note is half as long. A quarter note is half a half note, so a quarter of the whole. An eighth is half of a quarter, and a sixteenth is half of an eighth."
       ]
     },
     {
@@ -47,7 +47,7 @@
       "paragraphs": [
         "One 4/4 measure has 4 beats. It fits 1 whole note, 2 half notes, 4 quarter notes, 8 eighth notes or 16 sixteenth notes. You can also mix lengths that add up to 4 beats. One half note plus two quarter notes makes 2 + 1 + 1 = 4.",
         "Every note length has a matching rest, and rests count toward the measure like notes. An eighth rest is half a beat of silence. Two quarter notes and a half rest make 1 + 1 + 2 = 4.",
-        "Lengths are relative. A quarter note is not a fixed number of seconds; that depends on the tempo. At 60 BPM a quarter note lasts 1 second. At 120 BPM it lasts half a second."
+        "Lengths are relative: a quarter note isn't a fixed number of seconds, because that depends on the tempo. At 60 BPM a quarter note lasts 1 second. At 120 BPM it lasts half a second."
       ]
     },
     {
@@ -524,7 +524,7 @@
       "needs": "notes"
     }
   ],
-  "tryIt": "Start the 60 BPM click track from F4. Tap one key once per beat: those are quarter notes, four per measure. Tap twice per beat for eighth notes, eight per measure. Leave out beats 3 and 4 on purpose to play a half rest.",
+  "tryIt": "Start the 60 BPM click track from F4. Tap one key once per beat: those are quarter notes, four per measure. Tap twice per beat for eighth notes, eight per measure, or leave out beats 3 and 4 to play a half rest.",
   "check": {
     "q": "In 4/4, how many eighth notes fit in one measure, and how many beats is each?",
     "a": "Eight eighth notes fit; each lasts half a beat."

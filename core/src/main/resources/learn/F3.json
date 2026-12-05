@@ -39,16 +39,16 @@
       "heading": "",
       "paragraphs": [
         "A chord is several notes played at the same time. Most textbooks say three or more; some also count two. The simplest and most common kind is the triad: three notes stacked in thirds. To stack in thirds, take a note, skip one, take the next, skip one, take the next.",
-        "The C major scale is C D E F G A B. Its degree 1 is C, degree 3 is E and degree 5 is G. Together, C-E-G is a triad. The notes are the root (C), the third (E) and the fifth (G). The names count letter names up from the root, with the root as 1: C=1, D=2, E=3, F=4, G=5.",
-        "Count half steps on the keyboard. C to E is 4 half steps (C, C#, D, D#, E). E to G is 3. C to G is 7 in all. A third 4 half steps above the root is a major third, and it makes a major triad."
+        "In the C major scale (C D E F G A B), degree 1 is C, degree 3 is E and degree 5 is G. Together, C-E-G is a triad. Its notes are the root (C), the third (E) and the fifth (G). The names count letters up from the root as 1: C=1, D=2, E=3, F=4, G=5.",
+        "Count half steps on the keyboard. C to E is 4 half steps (C, C#, D, D#, E), E to G is 3, and C to G is 7 in all. A third 4 half steps above the root is a major third, and it makes a major triad."
       ]
     },
     {
       "heading": "",
       "paragraphs": [
-        "Now lower the middle note one half step, from E to Eb. C to Eb is 3 half steps, and Eb to G is 4. The fifth is still 7 half steps above the root. A third 3 half steps above the root is a minor third, and it makes a minor triad. The two triads differ in one note only: the third.",
+        "Lower the middle note one half step, from E to Eb. C to Eb is 3 half steps and Eb to G is 4, so the fifth is still 7 half steps above the root. A third 3 half steps above the root is a minor third, and it makes a minor triad.",
         "A triad is named by its root and the quality of its third. C-E-G is \"C major\", often written C. C-Eb-G is \"C minor\", often written Cm.",
-        "Play both and listen. They share two notes, and one note moves by a half step, yet they feel different. Many listeners hear major as brighter and minor as darker or sadder. That is how it often sounds to people, not a rule, so decide for yourself."
+        "Play both and listen. They share two notes, and the third moves by a half step, yet they sound different. Many listeners hear major as brighter and minor as darker or sadder. That's how it often sounds to people, not a rule, so decide for yourself."
       ]
     },
     {
@@ -303,7 +303,7 @@
       "needs": "notes"
     }
   ],
-  "tryIt": "Press C, E and G together on the white keys: that is C major. Move only the middle finger one key left, onto the black key Eb between D and E: that is C minor. Switch back and forth three times and listen.",
+  "tryIt": "Press C, E and G together on the white keys: that's C major. Move only the middle finger one key left, onto the black key Eb between D and E: that's C minor. Switch back and forth three times and listen.",
   "check": {
     "q": "Which note of a C triad changes between C major and C minor, and by how much?",
     "a": "The middle note (the third) goes from E to Eb, one half step lower; the root C and fifth G stay."

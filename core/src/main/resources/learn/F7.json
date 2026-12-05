@@ -3,7 +3,7 @@
   "title": "What is a sequence",
   "minutes": 7,
   "track": "fundamentals",
-  "goal": "Learn what \"sequence\" means in this app and how a step sequencer plays a row of on and off steps. Music theory uses the word differently.",
+  "goal": "Learn what \"sequence\" means in this app (music theory uses the word differently) and how a step sequencer plays a row of on and off steps.",
   "terms": [
     {
       "term": "Sequence (this app's meaning)",
@@ -34,17 +34,17 @@
     {
       "heading": "",
       "paragraphs": [
-        "The word \"sequence\" has more than one meaning in music. In music theory, a melodic sequence restates a short idea (a motif or phrase) at a higher or lower pitch. For example: C-D-E, then D-E-F, then E-F-G. This app does not mean that. It uses meanings (a) and (b) below.",
-        "Meaning (a): in this app, and in music technology generally, a sequence is a series of notes in time. Play C, then D, then E, each in turn, and you have a sequence of three notes. A note has a pitch and a duration (F1). A sequence is just notes plus where they start in time.",
-        "Meaning (b): a step sequencer is a tool that makes such a sequence easy to build. Instead of playing notes yourself, you set up a row of equal-length steps. Each step is either on, and plays its sound when the playhead reaches it, or off and silent."
+        "The word \"sequence\" has more than one meaning in music. In music theory, a melodic sequence restates a short idea (a motif or phrase) at a higher or lower pitch, such as C-D-E, then D-E-F, then E-F-G. This app doesn't use that meaning. It uses meanings (a) and (b) below.",
+        "Meaning (a): in this app, and in music technology generally, a sequence is a series of notes in time. Play C, then D, then E in turn, and you have a sequence of three notes. A note has a pitch and a duration (F1), so a sequence is notes plus where they start in time.",
+        "Meaning (b): a step sequencer is a tool that makes such a sequence easy to build. Instead of playing notes yourself, you set up a row of equal-length steps. Each step is on (it plays its sound when the playhead reaches it) or off (silent)."
       ]
     },
     {
       "heading": "",
       "paragraphs": [
-        "On most drum machines the row has 16 steps. One step is one sixteenth note (F5), and 16 of them fill exactly one measure of 4/4 (F4). So the whole row is one measure. Steps 1, 5, 9 and 13 land on the four beats, because there are 4 steps between beats. After step 16 the sequencer jumps back to step 1 and plays the pattern again.",
+        "On most drum machines the row has 16 steps. One step is one sixteenth note (F5), and 16 of them fill exactly one measure of 4/4 (F4). Steps 1, 5, 9 and 13 land on the four beats, because beats are 4 steps apart. After step 16 the sequencer jumps back to step 1 and plays the pattern again.",
         "Switch steps 1, 5, 9 and 13 on for a kick drum. You get a kick on every beat: the classic \"four on the floor\". Add a snare on steps 5 and 13 (beats 2 and 4) for a basic drum beat. Each row of steps is one sound, and its on/off dots make the pattern.",
-        "A step sequencer can play any note, not only drums. For a melody, each step also holds a pitch. Some machines offer other step counts, such as 8, 32 or 64. 16 is the usual default, not a rule."
+        "A step sequencer can play any note, not only drums: for a melody, each step also holds a pitch. Some machines offer other step counts, such as 8, 32 or 64; 16 is the usual default, not a rule."
       ]
     },
     {
@@ -585,7 +585,7 @@
       "needs": "notes"
     }
   ],
-  "tryIt": "On a drum machine or sequencer app with 16 steps, switch steps 1, 5, 9 and 13 on and press play: you hear one hit on each beat. Put steps 3, 7, 11 and 15 on another sound to hear hits halfway between the beats. Or play C, D, E on a keyboard, one note per beat to a click: that is a three-note sequence.",
+  "tryIt": "In a 16-step sequencer, switch on steps 1, 5, 9 and 13 and press play to hear one hit per beat. Put steps 3, 7, 11 and 15 on another sound to hear hits halfway between the beats. Or play C, D, E on a keyboard, one note per beat to a click: that's a three-note sequence.",
   "check": {
     "q": "In a 16-step sequencer playing in 4/4, how long is one step, and which steps fall on the four beats?",
     "a": "One step is a sixteenth note (a quarter of a beat). Steps 1, 5, 9 and 13 fall on the beats."
