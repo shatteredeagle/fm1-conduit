@@ -679,6 +679,7 @@ private fun ColumnScope.ConfirmPane(vm: ConduitViewModel, f: Flow.Confirm) {
             }
         }
         f.problems.forEach { NoteRow(it.message, it.severity) }
+        if (LeavingCustom.hasConduitBackup(f.leaving)) OutlinedButton({ vm.backupFirst() }, Modifier.fillMaxWidth().height(48.dp), shape = MaterialTheme.shapes.large) { Text("Back up first", style = MaterialTheme.typography.titleSmall) }
         if (!blocked) Row(Modifier.clickable { ack = !ack }, verticalAlignment = Alignment.CenterVertically) {
             Checkbox(ack, { ack = it })
             Text("The FM-1 is charged or on its own power, the cable is secure, and I understand a failed write can leave it unresponsive.", style = MaterialTheme.typography.bodySmall)
@@ -869,6 +870,8 @@ private fun ColumnScope.BackupDonePane(vm: ConduitViewModel, f: Flow.BackupDone)
     }
     val waiting = vm.pendingEditor
     if (waiting != null) Button({ vm.dismiss(); vm.openEditor(waiting) }, Modifier.fillMaxWidth().height(54.dp), shape = MaterialTheme.shapes.large) { Text(if (f.ok) "Open ${waiting.name} editor" else "Open the editor anyway", style = MaterialTheme.typography.titleSmall) }
-    if (!f.ok) Button({ vm.dismiss(); vm.backupNow() }, Modifier.fillMaxWidth().height(54.dp), shape = MaterialTheme.shapes.large) { Text("Try again", style = MaterialTheme.typography.titleSmall) }
+    if (vm.reviewPending) Button({ vm.backToReview() }, Modifier.fillMaxWidth().height(54.dp), shape = MaterialTheme.shapes.large) { Text("Back to the install", style = MaterialTheme.typography.titleSmall) }
+    if (!f.ok && vm.reviewPending) OutlinedButton({ vm.retryBackupFirst() }, Modifier.fillMaxWidth().height(54.dp), shape = MaterialTheme.shapes.large) { Text("Try again", style = MaterialTheme.typography.titleSmall) }
+    else if (!f.ok) Button({ vm.dismiss(); vm.backupNow() }, Modifier.fillMaxWidth().height(54.dp), shape = MaterialTheme.shapes.large) { Text("Try again", style = MaterialTheme.typography.titleSmall) }
     TextButton({ vm.dismiss() }, Modifier.align(Alignment.CenterHorizontally)) { Text(if (f.ok) "Done" else "Close") }
 }
