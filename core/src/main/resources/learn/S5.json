@@ -35,7 +35,7 @@
       "heading": "",
       "paragraphs": [
         "A synth tone with many harmonics passes through a filter. The most common is the low-pass. It reduces frequencies above the cutoff, so the high harmonics fade and the sound gets duller or softer. Turn the cutoff up and more harmonics come through, so the sound gets brighter. Turn it down and the sound gets darker, \"muffled\".",
-        "The cutoff is not a brick wall. The sound is reduced gradually beyond that point. For a simple filter, engineers define the cutoff as the point where the level has already dropped by 3 dB."
+        "The cutoff is not a brick wall. The sound is reduced gradually beyond that point."
       ]
     },
     {

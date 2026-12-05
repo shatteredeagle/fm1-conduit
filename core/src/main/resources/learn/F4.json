@@ -23,7 +23,7 @@
     },
     {
       "term": "Time signature",
-      "def": "two stacked numbers written at the start of the music. The top number says how many beats are in each measure; the bottom number says which note length counts as one beat. Example: 4/4. This is how 2/4, 3/4 and 4/4 work. Signatures such as 6/8 count differently and are skipped here."
+      "def": "two stacked numbers written at the start of the music. The top number says how many beats are in each measure; the bottom number says which note length counts as one beat. Example: 4/4. This is how 2/4, 3/4 and 4/4 work."
     },
     {
       "term": "Quarter note",
@@ -43,7 +43,7 @@
       "heading": "",
       "paragraphs": [
         "The time signature tells you how the beats are grouped. The top number is how many beats are in each measure. The bottom number says which note length counts as one beat. A 4 on the bottom means a quarter note, covered in F5. So 4/4 means four beats in each measure, with a quarter note getting each beat. It is also called common time, and it is one of the most widely used time signatures.",
-        "4/4 is not the only one. 3/4 has three beats in each measure, counted \"1 2 3, 1 2 3\". It is the usual time signature of a waltz. 2/4 has two beats per measure. Signatures such as 6/8 or 5/4 also exist. In 6/8 the numbers are read differently: it is usually felt as two beats per measure, not six. So four beats per measure is very common, but it is not a rule of music.",
+        "4/4 is not the only one. 3/4 has three beats in each measure, counted \"1 2 3, 1 2 3\". It is the usual time signature of a waltz. 2/4 has two beats per measure. Other signatures exist, so four beats per measure is common but not a rule.",
         "These lessons use 4/4 unless they say otherwise. It is very common, and a 16-step sequencer (F7) fits exactly one measure of it."
       ]
     },
