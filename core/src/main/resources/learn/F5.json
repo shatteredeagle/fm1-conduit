@@ -1,0 +1,575 @@
+{
+  "id": "F5",
+  "title": "Note lengths and rests",
+  "minutes": 6,
+  "track": "fundamentals",
+  "goal": "Learn the five basic note lengths (whole, half, quarter, eighth, sixteenth), how many of each fit in one measure of 4/4, and what a rest is.",
+  "terms": [
+    {
+      "term": "Note value (note length)",
+      "def": "the name for how long a written note lasts, measured relative to the beat and to other note values. Example: a quarter note."
+    },
+    {
+      "term": "Whole note",
+      "def": "the longest of the five basic lengths here. In 4/4 it lasts 4 beats, one full measure. Example: one note held for a whole measure."
+    },
+    {
+      "term": "Half note",
+      "def": "half as long as a whole note: 2 beats in 4/4. Example: two of them fill a measure."
+    },
+    {
+      "term": "Quarter note",
+      "def": "one quarter of a whole note: 1 beat in 4/4. Example: four of them fill a measure."
+    },
+    {
+      "term": "Eighth note",
+      "def": "one eighth of a whole note: half a beat in 4/4. Example: eight of them fill a measure."
+    },
+    {
+      "term": "Sixteenth note",
+      "def": "one sixteenth of a whole note: a quarter of a beat in 4/4. Example: sixteen of them fill a measure."
+    },
+    {
+      "term": "Rest",
+      "def": "a written silence with a specific length. Example: a quarter rest is one beat of silence."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "",
+      "paragraphs": [
+        "In the last lesson we learned that in 4/4 a quarter note gets one beat. Every other note length is defined in relation to the others. Each length is half of the one before it.",
+        "The whole note is the starting point. A half note is half as long as a whole note. A quarter note is half as long as a half note, which makes it a quarter of the whole. An eighth is half of a quarter, and a sixteenth is half of an eighth.",
+        "Put numbers on this in 4/4, where the quarter note is one beat:\n- whole note = 4 beats (fills the measure alone),\n- half note = 2 beats,\n- quarter note = 1 beat,\n- eighth note = half a beat,\n- sixteenth note = a quarter of a beat."
+      ]
+    },
+    {
+      "heading": "",
+      "paragraphs": [
+        "So in one 4/4 measure (4 beats) you can fit 1 whole note, or 2 half notes, or 4 quarter notes, or 8 eighth notes, or 16 sixteenth notes. You can also mix lengths as long as they add up to 4 beats: for example one half note plus two quarter notes (2 + 1 + 1 = 4).",
+        "A rest is a silence, and it has its own length, just like notes. Every note length has a matching rest of the same length: a quarter rest is one beat of silence, an eighth rest is half a beat of silence, and so on. Rests count towards the measure exactly like notes do. A measure of 4/4 might have two quarter notes and a half rest (1 + 1 + 2 = 4).",
+        "These lengths are relative. A quarter note is not a fixed number of seconds; how long it takes depends on the tempo. At 60 BPM a quarter note lasts 1 second; at 120 BPM it lasts half a second. We will skip the dotted notes and ties (note lengths that add half again, or join two notes) for now."
+      ]
+    },
+    {
+      "heading": "What is not verified",
+      "paragraphs": [
+        "Note: The rule \"rests count towards the measure like notes\" is standard but no exact quote was captured; the OMT text says rests are durations of silence.",
+        "Note: Second sources for the halving chain are the same OMT family (PGCC course is an OMT adaptation) plus arithmetic; no independent textbook was read for it. This is standard notation and not in real doubt."
+      ]
+    }
+  ],
+  "animation": [
+    {
+      "at": 0,
+      "until": 3,
+      "kind": "beats",
+      "caption": "1 measure = 4 beats",
+      "data": {
+        "bpm": 60,
+        "signature": [
+          4,
+          4
+        ],
+        "measures": 1,
+        "subdivision": 1,
+        "filled": []
+      }
+    },
+    {
+      "at": 3,
+      "until": 7,
+      "kind": "beats",
+      "caption": "whole note = 4 beats",
+      "data": {
+        "bpm": 60,
+        "signature": [
+          4,
+          4
+        ],
+        "measures": 1,
+        "subdivision": 1,
+        "filled": [
+          0
+        ],
+        "blocks": 1
+      }
+    },
+    {
+      "at": 7,
+      "until": 11,
+      "kind": "beats",
+      "caption": "half note = 2 beats (2 blocks)",
+      "data": {
+        "bpm": 60,
+        "signature": [
+          4,
+          4
+        ],
+        "measures": 1,
+        "subdivision": 1,
+        "filled": [
+          0,
+          2
+        ],
+        "blocks": 2
+      }
+    },
+    {
+      "at": 11,
+      "until": 15,
+      "kind": "beats",
+      "caption": "quarter note = 1 beat (4 blocks)",
+      "data": {
+        "bpm": 60,
+        "signature": [
+          4,
+          4
+        ],
+        "measures": 1,
+        "subdivision": 1,
+        "filled": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "blocks": 4
+      }
+    },
+    {
+      "at": 15,
+      "until": 19,
+      "kind": "beats",
+      "caption": "eighth note = 1/2 beat (8 blocks)",
+      "data": {
+        "bpm": 60,
+        "signature": [
+          4,
+          4
+        ],
+        "measures": 1,
+        "subdivision": 2,
+        "filled": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "blocks": 8
+      }
+    },
+    {
+      "at": 19,
+      "until": 23,
+      "kind": "beats",
+      "caption": "sixteenth note = 1/4 beat (16 blocks)",
+      "data": {
+        "bpm": 60,
+        "signature": [
+          4,
+          4
+        ],
+        "measures": 1,
+        "subdivision": 4,
+        "filled": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "blocks": 16
+      }
+    },
+    {
+      "at": 23,
+      "until": 28,
+      "kind": "text",
+      "caption": "Per measure: 1 whole, 2 halves, 4 quarters, 8 eighths, 16 sixteenths",
+      "data": {
+        "table": [
+          [
+            1,
+            "whole"
+          ],
+          [
+            2,
+            "halves"
+          ],
+          [
+            4,
+            "quarters"
+          ],
+          [
+            8,
+            "eighths"
+          ],
+          [
+            16,
+            "sixteenths"
+          ]
+        ]
+      }
+    },
+    {
+      "at": 28,
+      "until": 34,
+      "kind": "beats",
+      "caption": "rest = silence: tick, tick, silence, silence (4 s)",
+      "data": {
+        "bpm": 60,
+        "signature": [
+          4,
+          4
+        ],
+        "measures": 1,
+        "subdivision": 1,
+        "filled": [
+          0,
+          1
+        ],
+        "rests": [
+          2,
+          3
+        ]
+      }
+    }
+  ],
+  "demos": [
+    {
+      "id": "F5-a",
+      "label": "Whole, half, quarter, eighth and sixteenth notes, then a half rest (notes at 90 percent of their length)",
+      "tempoBpm": 60,
+      "events": [
+        {
+          "beat": 0,
+          "kind": "note",
+          "ch": 1,
+          "a": 60,
+          "b": 80,
+          "lenBeats": 3.6
+        },
+        {
+          "beat": 4,
+          "kind": "note",
+          "ch": 1,
+          "a": 60,
+          "b": 80,
+          "lenBeats": 1.8
+        },
+        {
+          "beat": 6,
+          "kind": "note",
+          "ch": 1,
+          "a": 60,
+          "b": 80,
+          "lenBeats": 1.8
+        },
+        {
+          "beat": 8,
+          "kind": "note",
+          "ch": 1,
+          "a": 60,
+          "b": 80,
+          "lenBeats": 0.9
+        },
+        {
+          "beat": 9,
+          "kind": "note",
+          "ch": 1,
+          "a": 60,
+          "b": 80,
+          "lenBeats": 0.9
+        },
+        {
+          "beat": 10,
+          "kind": "note",
+          "ch": 1,
+          "a": 60,
+          "b": 80,
+          "lenBeats": 0.9
+        },
+        {
+          "beat": 11,
+          "kind": "note",
+          "ch": 1,
+          "a": 60,
+          "b": 80,
+          "lenBeats": 0.9
+        },
+        {
+          "beat": 12.0,
+          "kind": "note",
+          "ch": 1,
+          "a": 60,
+          "b": 80,
+          "lenBeats": 0.45
+        },
+        {
+          "beat": 12.5,
+          "kind": "note",
+          "ch": 1,
+          "a": 60,
+          "b": 80,
+          "lenBeats": 0.45
+        },
+        {
+          "beat": 13.0,
+          "kind": "note",
+          "ch": 1,
+          "a": 60,
+          "b": 80,
+          "lenBeats": 0.45
+        },
+        {
+          "beat": 13.5,
+          "kind": "note",
+          "ch": 1,
+          "a": 60,
+          "b": 80,
+          "lenBeats": 0.45
+        },
+        {
+          "beat": 14.0,
+          "kind": "note",
+          "ch": 1,
+          "a": 60,
+          "b": 80,
+          "lenBeats": 0.45
+        },
+        {
+          "beat": 14.5,
+          "kind": "note",
+          "ch": 1,
+          "a": 60,
+          "b": 80,
+          "lenBeats": 0.45
+        },
+        {
+          "beat": 15.0,
+          "kind": "note",
+          "ch": 1,
+          "a": 60,
+          "b": 80,
+          "lenBeats": 0.45
+        },
+        {
+          "beat": 15.5,
+          "kind": "note",
+          "ch": 1,
+          "a": 60,
+          "b": 80,
+          "lenBeats": 0.45
+        },
+        {
+          "beat": 16.0,
+          "kind": "note",
+          "ch": 1,
+          "a": 60,
+          "b": 80,
+          "lenBeats": 0.225
+        },
+        {
+          "beat": 16.25,
+          "kind": "note",
+          "ch": 1,
+          "a": 60,
+          "b": 80,
+          "lenBeats": 0.225
+        },
+        {
+          "beat": 16.5,
+          "kind": "note",
+          "ch": 1,
+          "a": 60,
+          "b": 80,
+          "lenBeats": 0.225
+        },
+        {
+          "beat": 16.75,
+          "kind": "note",
+          "ch": 1,
+          "a": 60,
+          "b": 80,
+          "lenBeats": 0.225
+        },
+        {
+          "beat": 17.0,
+          "kind": "note",
+          "ch": 1,
+          "a": 60,
+          "b": 80,
+          "lenBeats": 0.225
+        },
+        {
+          "beat": 17.25,
+          "kind": "note",
+          "ch": 1,
+          "a": 60,
+          "b": 80,
+          "lenBeats": 0.225
+        },
+        {
+          "beat": 17.5,
+          "kind": "note",
+          "ch": 1,
+          "a": 60,
+          "b": 80,
+          "lenBeats": 0.225
+        },
+        {
+          "beat": 17.75,
+          "kind": "note",
+          "ch": 1,
+          "a": 60,
+          "b": 80,
+          "lenBeats": 0.225
+        },
+        {
+          "beat": 18.0,
+          "kind": "note",
+          "ch": 1,
+          "a": 60,
+          "b": 80,
+          "lenBeats": 0.225
+        },
+        {
+          "beat": 18.25,
+          "kind": "note",
+          "ch": 1,
+          "a": 60,
+          "b": 80,
+          "lenBeats": 0.225
+        },
+        {
+          "beat": 18.5,
+          "kind": "note",
+          "ch": 1,
+          "a": 60,
+          "b": 80,
+          "lenBeats": 0.225
+        },
+        {
+          "beat": 18.75,
+          "kind": "note",
+          "ch": 1,
+          "a": 60,
+          "b": 80,
+          "lenBeats": 0.225
+        },
+        {
+          "beat": 19.0,
+          "kind": "note",
+          "ch": 1,
+          "a": 60,
+          "b": 80,
+          "lenBeats": 0.225
+        },
+        {
+          "beat": 19.25,
+          "kind": "note",
+          "ch": 1,
+          "a": 60,
+          "b": 80,
+          "lenBeats": 0.225
+        },
+        {
+          "beat": 19.5,
+          "kind": "note",
+          "ch": 1,
+          "a": 60,
+          "b": 80,
+          "lenBeats": 0.225
+        },
+        {
+          "beat": 19.75,
+          "kind": "note",
+          "ch": 1,
+          "a": 60,
+          "b": 80,
+          "lenBeats": 0.225
+        },
+        {
+          "beat": 20,
+          "kind": "note",
+          "ch": 1,
+          "a": 60,
+          "b": 80,
+          "lenBeats": 0.9
+        },
+        {
+          "beat": 21,
+          "kind": "note",
+          "ch": 1,
+          "a": 60,
+          "b": 80,
+          "lenBeats": 0.9
+        }
+      ],
+      "needs": "notes"
+    }
+  ],
+  "tryIt": "Set the app's tempo to 60 BPM. Tap one key once per beat with the click: those are quarter notes, four per measure. Then play twice as many taps, two per beat: eighth notes, eight per measure. Try leaving out beat 3 and 4 on purpose: that is a half rest.",
+  "check": {
+    "q": "In 4/4, how many eighth notes fit in one measure, and how many beats is each?",
+    "a": "Eight eighth notes fit; each lasts half a beat."
+  },
+  "sources": [
+    {
+      "claim": "Each basic note value is half of the previous one (whole, half, quarter, eighth, sixteenth)",
+      "urls": [
+        "https://human.libretexts.org/Courses/Prince_Georges_Community_College/PGCC_Open_Music_Theory-Fundamentals/02:_Basics_of_Rhtythm/2.01:_Rhythmic_and_Rest_Values",
+        "https://viva.pressbooks.pub/openmusictheory/back-matter/glossary/"
+      ]
+    },
+    {
+      "claim": "A whole note equals two halves, four quarters, eight eighths, sixteen sixteenths",
+      "urls": [
+        "https://human.libretexts.org/Courses/Prince_Georges_Community_College/PGCC_Open_Music_Theory-Fundamentals/02:_Basics_of_Rhtythm/2.01:_Rhythmic_and_Rest_Values"
+      ]
+    },
+    {
+      "claim": "In 4/4 the quarter note is the beat, so a measure holds four quarter notes",
+      "urls": [
+        "https://human.libretexts.org/Bookshelves/Music/Music_Theory/Open_Music_Theory_2e_(Gotham_et_al.)/01:_Fundamentals/1.09:_Simple_Meter_and_Time_Signatures",
+        "https://courses.lumenlearning.com/suny-musicappreciationtheory/chapter/time-signature/"
+      ]
+    },
+    {
+      "claim": "Per-measure counts (1, 2, 4, 8, 16) and beat lengths (4, 2, 1, 0.5, 0.25)",
+      "urls": [
+        "https://en.wikipedia.org/wiki/Time_signature"
+      ]
+    },
+    {
+      "claim": "Every note value has a matching rest; a rest is a silence",
+      "urls": [
+        "https://viva.pressbooks.pub/openmusictheorycopy/chapter/rhythmic-rest-values/"
+      ]
+    },
+    {
+      "claim": "A quarter note's length in seconds depends on the tempo (60 BPM = 1 s)",
+      "urls": [
+        "https://en.wikipedia.org/wiki/Tempo",
+        "https://human.libretexts.org/Bookshelves/Music/Music_Theory/Music_Theory_(LibreTexts)/01:_The_Elements_of_Rhythm-_Sound_Symbol_and_Time/1.02:_Pulse_Tempo_and_Meter"
+      ]
+    }
+  ],
+  "status": "checked"
+}

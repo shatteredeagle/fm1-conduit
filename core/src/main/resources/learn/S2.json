@@ -1,0 +1,264 @@
+{
+  "id": "S2",
+  "title": "Waveforms",
+  "minutes": 6,
+  "track": "synth",
+  "goal": "Know the four basic synth waveforms (sine, triangle, sawtooth, square, plus pulse width), roughly how each sounds, and why they sound different.",
+  "terms": [
+    {
+      "term": "Waveform",
+      "def": "the shape of one cycle of the vibration."
+    },
+    {
+      "term": "Fundamental",
+      "def": "the lowest, main frequency of a tone; it gives the pitch you hear."
+    },
+    {
+      "term": "Harmonic",
+      "def": "an extra sine wave inside a tone whose frequency is a whole-number multiple of the fundamental (2x, 3x, 4x...)."
+    },
+    {
+      "term": "Timbre",
+      "def": "the tone colour that makes two instruments playing the same note sound different."
+    },
+    {
+      "term": "Pulse width",
+      "def": "for a square-ish wave, how long each cycle stays \"high\" compared with the whole cycle."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "",
+      "paragraphs": [
+        "A pure sine wave is a single smooth vibration with only the fundamental. It sounds pure and plain, and many find it dull after a while.",
+        "Any steady, pitched tone can be thought of as a sine at the fundamental plus extra sines at 2x, 3x, 4x that frequency. These are the harmonics. (Some sounds, such as bells, also contain frequencies that are not whole-number multiples; those are not harmonics.) Many strong high harmonics make a tone bright or buzzy; few make it soft or mellow. The pitch stays the same; the timbre changes.",
+        "- **Sine**: fundamental only.\n- **Triangle**: fundamental plus only odd harmonics (3x, 5x, 7x...) that get quiet very quickly (1 divided by the harmonic number squared: 1/9, 1/25...), so it sounds softer than a square and closer to a sine.\n- **Square**: fundamental plus only odd harmonics, fading as 1 divided by harmonic number (1/3, 1/5...), so more slowly than in a triangle. A hollow, \"reedy\" sound often compared to a clarinet.\n- **Sawtooth**: every harmonic is present, fading as 1 divided by harmonic number. This richness makes it sound bright (one source calls it \"harsh and clear\"), and it is a common starting point for subtractive synthesis.\n- **Pulse**: a square wave is the 50% case of a pulse wave. Changing the width (for example 10% or 25%) changes which harmonics are strong, so the timbre changes from hollow to thin and nasal. Moving the width automatically is called pulse width modulation (PWM)."
+      ]
+    },
+    {
+      "heading": "",
+      "paragraphs": [
+        "Why a saw sounds bright and a sine pure: brightness is what you hear when there are strong harmonics well above the fundamental. A sine has none. A saw has all of them."
+      ]
+    },
+    {
+      "heading": "What is not verified",
+      "paragraphs": [
+        "Note: Which harmonics vanish for a given pulse width (e.g. 25%) was NOT verified; the lesson does not claim it.",
+        "Note: SOS Synth School 1 describes the triangle as \"the fundamental and a few high harmonics\", vaguer than \"odd only\"; Wikipedia and SOS sound-synthesis-part-1 both say odd only."
+      ]
+    }
+  ],
+  "animation": [
+    {
+      "at": 0,
+      "until": 5,
+      "kind": "wave",
+      "caption": "One sine cycle: fundamental only (one tall bar)",
+      "data": {
+        "shape": "sine",
+        "cycles": 1,
+        "harmonics": true,
+        "bars": [
+          1
+        ],
+        "note": "each step plays the same note, about 2 s"
+      }
+    },
+    {
+      "at": 5,
+      "until": 12,
+      "kind": "wave",
+      "caption": "Triangle: odd harmonics (1, 3, 5), quiet, dropping very fast",
+      "data": {
+        "shape": "triangle",
+        "cycles": 1,
+        "harmonics": true,
+        "bars": [
+          1,
+          3,
+          5
+        ],
+        "note": "each step plays the same note, about 2 s"
+      }
+    },
+    {
+      "at": 12,
+      "until": 19,
+      "kind": "wave",
+      "caption": "Square: odd harmonics only (1, 3, 5, 7), dropping more slowly",
+      "data": {
+        "shape": "square",
+        "cycles": 1,
+        "harmonics": true,
+        "bars": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "note": "each step plays the same note, about 2 s"
+      }
+    },
+    {
+      "at": 19,
+      "until": 27,
+      "kind": "wave",
+      "caption": "Saw: all harmonics, heights 1, 1/2, 1/3...",
+      "data": {
+        "shape": "saw",
+        "cycles": 1,
+        "harmonics": true,
+        "bars": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "note": "each step plays the same note, about 2 s"
+      }
+    },
+    {
+      "at": 27,
+      "until": 35,
+      "kind": "wave",
+      "caption": "Pulse wave: the high portion changes from 50% to 25% to 10%: pulse width",
+      "data": {
+        "shape": "square",
+        "cycles": 1,
+        "harmonics": true,
+        "pulseWidth": [
+          0.5,
+          0.25,
+          0.1
+        ],
+        "note": "each step plays the same note, about 2 s"
+      }
+    }
+  ],
+  "demos": [
+    {
+      "id": "S2-a",
+      "label": "Generic plan: one low note (C3) per waveform block; choose the waveform on the instrument (sine, triangle, saw, square)",
+      "tempoBpm": 120,
+      "events": [
+        {
+          "beat": 0,
+          "kind": "note",
+          "ch": 1,
+          "a": 48,
+          "b": 100,
+          "lenBeats": 3.5
+        },
+        {
+          "beat": 4,
+          "kind": "note",
+          "ch": 1,
+          "a": 48,
+          "b": 100,
+          "lenBeats": 3.5
+        },
+        {
+          "beat": 8,
+          "kind": "note",
+          "ch": 1,
+          "a": 48,
+          "b": 100,
+          "lenBeats": 3.5
+        },
+        {
+          "beat": 12,
+          "kind": "note",
+          "ch": 1,
+          "a": 48,
+          "b": 100,
+          "lenBeats": 3.5
+        }
+      ],
+      "needs": "notes"
+    }
+  ],
+  "tryIt": "- If your instrument has a waveform selector, play one held note and switch through the choices. Describe each in your own words.\n- If there is a pulse width control, hold a note and turn it slowly.",
+  "check": {
+    "q": "Which of these waveforms has only the fundamental and no harmonics?",
+    "a": "The sine wave."
+  },
+  "sources": [
+    {
+      "claim": "Harmonics are whole-number multiples of the fundamental",
+      "urls": [
+        "https://www.soundonsound.com/techniques/introduction-additive-synthesis",
+        "https://www.soundonsound.com/techniques/synth-school-part-1"
+      ]
+    },
+    {
+      "claim": "Sine = fundamental only; sounds pure",
+      "urls": [
+        "https://www.soundonsound.com/techniques/synth-school-part-1",
+        "https://www.soundonsound.com/techniques/introduction-additive-synthesis"
+      ]
+    },
+    {
+      "claim": "Sawtooth has every harmonic, amplitude 1/n",
+      "urls": [
+        "https://en.wikipedia.org/wiki/Waveform"
+      ]
+    },
+    {
+      "claim": "Square = odd harmonics only",
+      "urls": [
+        "https://en.wikipedia.org/wiki/Square_wave_(waveform)"
+      ]
+    },
+    {
+      "claim": "Triangle = odd harmonics only, 1/n squared, weaker than square",
+      "urls": [
+        "https://en.wikipedia.org/wiki/Triangle_wave",
+        "https://www.soundonsound.com/techniques/sound-synthesis-part-1"
+      ]
+    },
+    {
+      "claim": "Square harmonics fall as 1/n",
+      "urls": [
+        "https://en.wikipedia.org/wiki/Square_wave_(waveform)",
+        "https://www.soundonsound.com/techniques/synth-school-part-1"
+      ]
+    },
+    {
+      "claim": "Saw harmonics fall as 1/n (second source)",
+      "urls": [
+        "https://www.soundonsound.com/techniques/synth-school-part-1",
+        "https://www.soundonsound.com/techniques/introduction-additive-synthesis"
+      ]
+    },
+    {
+      "claim": "Narrow pulse sounds thin and nasal",
+      "urls": [
+        "https://en.wikipedia.org/wiki/Pulse_wave",
+        "https://www.soundonsound.com/techniques/synth-school-part-1",
+        "https://www.thomann.de/be/onlineexpert_page_synthesizers_subtractive_synthesis.html"
+      ]
+    },
+    {
+      "claim": "Brightness = strong high harmonics",
+      "urls": [
+        "https://www.soundonsound.com/techniques/introduction-additive-synthesis"
+      ]
+    },
+    {
+      "claim": "Square is the 50% case of a pulse wave; width changes harmonics/timbre",
+      "urls": [
+        "https://en.wikipedia.org/wiki/Pulse_wave"
+      ]
+    },
+    {
+      "claim": "Saw is a common base for subtractive synthesis",
+      "urls": [
+        "https://en.wikipedia.org/wiki/Sawtooth_wave",
+        "https://www.thomann.de/be/onlineexpert_page_synthesizers_subtractive_synthesis.html"
+      ]
+    }
+  ],
+  "status": "checked"
+}

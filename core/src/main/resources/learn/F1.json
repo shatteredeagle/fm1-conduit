@@ -1,0 +1,508 @@
+{
+  "id": "F1",
+  "title": "What is a note",
+  "minutes": 7,
+  "track": "fundamentals",
+  "goal": "Learn that a note is one sound with a pitch (how high or low) and a duration (how long), and learn how notes are named on a keyboard.",
+  "terms": [
+    {
+      "term": "Pitch",
+      "def": "how high or low a sound is. Example: the left end of a keyboard makes low pitches, the right end high pitches."
+    },
+    {
+      "term": "Duration",
+      "def": "how long a sound lasts. Example: a note held for two seconds has a longer duration than one held for half a second."
+    },
+    {
+      "term": "Note",
+      "def": "one sound with a particular pitch and a particular duration. Example: one key pressed and held for one second."
+    },
+    {
+      "term": "Letter name",
+      "def": "one of seven letters, A B C D E F G, used to name notes. Example: the note called \"C\"."
+    },
+    {
+      "term": "Key (on a keyboard)",
+      "def": "one of the pressable levers. White keys and black keys are the two kinds. Example: the key just left of a group of two black keys is a C."
+    },
+    {
+      "term": "Half step",
+      "def": "the smallest distance between two notes on a standard keyboard, from one key to the very next key (white or black). Example: C to the black key right of it."
+    },
+    {
+      "term": "Sharp (#)",
+      "def": "a sign meaning \"one half step higher\". Example: C# is the black key just above C."
+    },
+    {
+      "term": "Flat (b)",
+      "def": "a sign meaning \"one half step lower\". Example: Db is the black key just below D. It is the same key as C#."
+    },
+    {
+      "term": "Octave",
+      "def": "the distance from one note to the next note that has the same letter name, above or below. Example: from one C to the next C. Between them there are twelve half steps."
+    },
+    {
+      "term": "Middle C",
+      "def": "the C near the middle of a piano keyboard, used as a reference point. In this app it is called C4."
+    },
+    {
+      "term": "MIDI note number",
+      "def": "the whole number (0 to 127) that MIDI uses to say which key was played. Example: middle C is 60."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "",
+      "paragraphs": [
+        "A note is one sound. Every note has two basic properties. The first is pitch: how high or low it sounds. The second is duration: how long it lasts. If you press one key and hold it, you are playing one note.",
+        "To talk about notes we give them names. In English (and in this app) notes are named with seven letters: A, B, C, D, E, F, G. (Some countries use other names, such as do re mi; they mean the same notes.) After G the pattern starts again at A, higher up. On a keyboard the white keys carry these letters.",
+        "The black keys come in groups of two and then three. Look for a group of two black keys: the white key just to the left of that group is always a C. From C the white keys go C D E F G A B, and then the next C begins again."
+      ]
+    },
+    {
+      "heading": "",
+      "paragraphs": [
+        "Black keys have names too, made from the white-key names plus a sign. A sharp (#) means \"one half step higher\" and a flat (b) means \"one half step lower\". The black key between C and D is called C# when you think of it as C raised, or Db when you think of it as D lowered. It is the same physical key with two names.",
+        "You may notice that E and F have no black key between them, and neither do B and C. That is because those pairs of white keys are already one half step apart. Every other neighbouring pair of white keys has a black key in between.",
+        "An octave is the jump from a note to the next note with the same letter name. From one C up to the next C is an octave, and it contains twelve half steps. Notes an octave apart sound like \"the same note\" at different heights, and the higher one vibrates twice as fast."
+      ]
+    },
+    {
+      "heading": "",
+      "paragraphs": [
+        "Because the same letter names repeat on every octave, we add a number to say which one. This is called scientific pitch notation. The C near the middle of a piano is called C4 (and \"middle C\"), the next C up is C5, the one below is C3. The octave counts from C up to the B above it, then the number goes up at the next C.",
+        "MIDI is the common language synths and keyboards use to talk to each other. In MIDI each key has a number from 0 to 127. Middle C is note 60. Each half step up adds 1, so C#4 is 61, D4 is 62, and so on up to C5 which is 72.",
+        "One warning: all makers agree middle C is MIDI note 60, but not all agree what to call it. Most books, and this app, call it C4. A few makers call the same key C3 (some Yamaha keyboards do this; their manuals say C3 is middle C). If a keyboard or app shows names that are one octave off from this lesson, that is the reason; the key and the MIDI number 60 are the same."
+      ]
+    }
+  ],
+  "animation": [
+    {
+      "at": 0,
+      "until": 2,
+      "kind": "keyboard",
+      "caption": "A moving sound wave above a key: pitch = high/low",
+      "data": {
+        "from": 48,
+        "to": 72,
+        "highlight": [
+          60
+        ],
+        "labels": "none"
+      }
+    },
+    {
+      "at": 2,
+      "until": 4,
+      "kind": "keyboard",
+      "caption": "A low key and a high key light up in turn: low / high",
+      "data": {
+        "from": 48,
+        "to": 72,
+        "highlight": [
+          48,
+          72
+        ],
+        "labels": "none",
+        "sequence": [
+          48,
+          72
+        ],
+        "cycles": 2,
+        "noteSeconds": 0.5
+      }
+    },
+    {
+      "at": 4,
+      "until": 6,
+      "kind": "keyboard",
+      "caption": "duration = how long: a short bar, then a long bar",
+      "data": {
+        "from": 48,
+        "to": 72,
+        "highlight": [
+          60
+        ],
+        "labels": "none",
+        "durationBar": [
+          "short",
+          "long"
+        ]
+      }
+    },
+    {
+      "at": 6,
+      "until": 8,
+      "kind": "text",
+      "caption": "note = pitch + duration",
+      "data": {}
+    },
+    {
+      "at": 8,
+      "until": 13,
+      "kind": "keyboard",
+      "caption": "White keys C4 to B4 get letter labels one by one, 0.6 s apart: C D E F G A B. Then C5: C again",
+      "data": {
+        "from": 60,
+        "to": 72,
+        "highlight": [
+          60,
+          62,
+          64,
+          65,
+          67,
+          69,
+          71,
+          72
+        ],
+        "labels": "letters",
+        "stepSeconds": 0.6
+      }
+    },
+    {
+      "at": 13,
+      "until": 16,
+      "kind": "keyboard",
+      "caption": "2 black keys, then 3 black keys. The white key to the left of the twin group is C",
+      "data": {
+        "from": 60,
+        "to": 83,
+        "highlight": [
+          60,
+          61,
+          63,
+          66,
+          68,
+          70
+        ],
+        "labels": "letters"
+      }
+    },
+    {
+      "at": 16,
+      "until": 20,
+      "kind": "keyboard",
+      "caption": "octave = 12 half steps (count 1-12 from C#4 up to C5, 0.25 s each)",
+      "data": {
+        "from": 60,
+        "to": 72,
+        "highlight": [
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72
+        ],
+        "labels": "none",
+        "bracket": [
+          60,
+          72
+        ],
+        "count": 12,
+        "countSeconds": 0.25
+      }
+    },
+    {
+      "at": 20,
+      "until": 23,
+      "kind": "keyboard",
+      "caption": "C# (C sharp) and Db (D flat): one key, two names",
+      "data": {
+        "from": 60,
+        "to": 72,
+        "highlight": [
+          61
+        ],
+        "labels": "letters",
+        "names": [
+          "C# (C sharp)",
+          "Db (D flat)"
+        ]
+      }
+    },
+    {
+      "at": 23,
+      "until": 26,
+      "kind": "keyboard",
+      "caption": "E-F and B-C outlined: no black key between, already a half step",
+      "data": {
+        "from": 60,
+        "to": 72,
+        "highlight": [
+          64,
+          65,
+          71,
+          72
+        ],
+        "labels": "letters"
+      }
+    },
+    {
+      "at": 26,
+      "until": 30,
+      "kind": "keyboard",
+      "caption": "Octave numbers under each C: C3, C4 (middle C), C5. MIDI 60",
+      "data": {
+        "from": 48,
+        "to": 72,
+        "highlight": [
+          48,
+          60,
+          72
+        ],
+        "labels": "midi",
+        "octaveLabels": {
+          "48": "C3",
+          "60": "C4 (middle C)",
+          "72": "C5"
+        }
+      }
+    }
+  ],
+  "demos": [
+    {
+      "id": "F1-a",
+      "label": "One note's pitch and duration (C4 short, C4 longer, C5)",
+      "tempoBpm": 60,
+      "events": [
+        {
+          "beat": 0,
+          "kind": "note",
+          "ch": 1,
+          "a": 60,
+          "b": 80,
+          "lenBeats": 1
+        },
+        {
+          "beat": 2,
+          "kind": "note",
+          "ch": 1,
+          "a": 60,
+          "b": 80,
+          "lenBeats": 3
+        },
+        {
+          "beat": 6,
+          "kind": "note",
+          "ch": 1,
+          "a": 72,
+          "b": 80,
+          "lenBeats": 1
+        }
+      ],
+      "needs": "notes"
+    },
+    {
+      "id": "F1-b",
+      "label": "Letter names, white keys C to C",
+      "tempoBpm": 60,
+      "events": [
+        {
+          "beat": 0.0,
+          "kind": "note",
+          "ch": 1,
+          "a": 60,
+          "b": 80,
+          "lenBeats": 1.0
+        },
+        {
+          "beat": 1.0,
+          "kind": "note",
+          "ch": 1,
+          "a": 62,
+          "b": 80,
+          "lenBeats": 1.0
+        },
+        {
+          "beat": 2.0,
+          "kind": "note",
+          "ch": 1,
+          "a": 64,
+          "b": 80,
+          "lenBeats": 1.0
+        },
+        {
+          "beat": 3.0,
+          "kind": "note",
+          "ch": 1,
+          "a": 65,
+          "b": 80,
+          "lenBeats": 1.0
+        },
+        {
+          "beat": 4.0,
+          "kind": "note",
+          "ch": 1,
+          "a": 67,
+          "b": 80,
+          "lenBeats": 1.0
+        },
+        {
+          "beat": 5.0,
+          "kind": "note",
+          "ch": 1,
+          "a": 69,
+          "b": 80,
+          "lenBeats": 1.0
+        },
+        {
+          "beat": 6.0,
+          "kind": "note",
+          "ch": 1,
+          "a": 71,
+          "b": 80,
+          "lenBeats": 1.0
+        },
+        {
+          "beat": 7.0,
+          "kind": "note",
+          "ch": 1,
+          "a": 72,
+          "b": 80,
+          "lenBeats": 1.0
+        }
+      ],
+      "needs": "notes"
+    },
+    {
+      "id": "F1-c",
+      "label": "One black key: C4, C#4/Db4, D4",
+      "tempoBpm": 60,
+      "events": [
+        {
+          "beat": 0.0,
+          "kind": "note",
+          "ch": 1,
+          "a": 60,
+          "b": 80,
+          "lenBeats": 1.0
+        },
+        {
+          "beat": 1.0,
+          "kind": "note",
+          "ch": 1,
+          "a": 61,
+          "b": 80,
+          "lenBeats": 1.0
+        },
+        {
+          "beat": 2.0,
+          "kind": "note",
+          "ch": 1,
+          "a": 62,
+          "b": 80,
+          "lenBeats": 1.0
+        }
+      ],
+      "needs": "notes"
+    }
+  ],
+  "tryIt": "On the keyboard, find a group of two black keys. Press the white key just to its left: that is a C. Play C, then play the very next key to the right (a black key, C#). Then play each white key going up from C to the next C and say the letters out loud. If your keyboard has an octave shift, press it up once and play C again: same letter, higher. Whether the display shows it as C3, C4 or something else depends on the keyboard; you only need to notice that it sounds higher.",
+  "check": {
+    "q": "What two things make up a note?",
+    "a": "Pitch (how high or low) and duration (how long)."
+  },
+  "sources": [
+    {
+      "claim": "A note is a sound with a pitch and a duration",
+      "urls": [
+        "https://human.libretexts.org/Bookshelves/Music/Music_Theory/Understanding_Basic_Music_Theory_(Schmidt-Jones)/04%3A_Defintions/4.03%3A_Melody",
+        "https://en.wikipedia.org/wiki/Musical_note"
+      ]
+    },
+    {
+      "claim": "Pitch is how high or low a sound is",
+      "urls": [
+        "https://human.libretexts.org/Bookshelves/Music/Music_Theory/Fundamentals_Function_and_Form_(Mount)/01%3A_Fundamentals/1.05%3A_Pitch",
+        "https://human.libretexts.org/Bookshelves/Music/Music_Fundamentals_(Ewell_and_Schmidt-Jones)/01:_Pitch_and_Major_Scales_and_Keys/1.04:_Pitch-_Sharp,_Flat,_and_Natural_Notes"
+      ]
+    },
+    {
+      "claim": "Seven letter names A-G repeat",
+      "urls": [
+        "https://human.libretexts.org/Bookshelves/Music/Music_Theory/Music_Fundamentals_(Ewell_and_Schmidt-Jones)/01%3A_Pitch_and_Major_Scales_and_Keys/1.03%3A_Introduction_to_the_Piano_Keyboard",
+        "https://en.wikipedia.org/wiki/Musical_note"
+      ]
+    },
+    {
+      "claim": "Black keys are in groups of two and three; C is left of the group of two",
+      "urls": [
+        "https://human.libretexts.org/Bookshelves/Music/Music_Theory/Open_Music_Theory_2e_(Gotham_et_al.)/01:_Fundamentals/1.04:_The_Keyboard_and_the_Grand_Staff"
+      ]
+    },
+    {
+      "claim": "Sharp raises, flat lowers by a half step",
+      "urls": [
+        "https://human.libretexts.org/Bookshelves/Music/Music_Theory/Open_Music_Theory_2e_(Gotham_et_al.)/01:_Fundamentals/1.05:_Half_Steps_Whole_Steps_and_Accidentals"
+      ]
+    },
+    {
+      "claim": "E-F and B-C have no black key between them (already half steps)",
+      "urls": [
+        "https://human.libretexts.org/Bookshelves/Music/Music_Theory/Open_Music_Theory_2e_(Gotham_et_al.)/01:_Fundamentals/1.05:_Half_Steps_Whole_Steps_and_Accidentals",
+        "https://human.libretexts.org/Bookshelves/Music/Music_Theory/Music_Fundamentals_(Ewell_and_Schmidt-Jones)/01%3A_Pitch_and_Major_Scales_and_Keys/1.03%3A_Introduction_to_the_Piano_Keyboard"
+      ]
+    },
+    {
+      "claim": "One black key has two names (C#/Db)",
+      "urls": [
+        "https://human.libretexts.org/Bookshelves/Music/Music_Theory/Music_Fundamentals_(Ewell_and_Schmidt-Jones)/01:_Pitch_and_Major_Scales_and_Keys/1.10:_Enharmonic_Spelling"
+      ]
+    },
+    {
+      "claim": "Octave = next note with the same name; 12 half steps",
+      "urls": [
+        "https://en.wikipedia.org/wiki/Musical_note"
+      ]
+    },
+    {
+      "claim": "Middle C is C4 in scientific pitch notation",
+      "urls": [
+        "https://human.libretexts.org/Bookshelves/Music/Music_Theory/Open_Music_Theory_1e_(Wharton_and_Shaffer_Eds)/01:_Fundamentals/1.08:_Pitches_and_Octave_Designations",
+        "https://en.wikipedia.org/wiki/Middle_C"
+      ]
+    },
+    {
+      "claim": "Middle C = MIDI note 60",
+      "urls": [
+        "https://midi.org/community/midi-specifications/midi-octave-and-note-numbering-standard",
+        "https://people.ece.cornell.edu/land/courses/ece4760/FinalProjects/s2000/selan/midi.html"
+      ]
+    },
+    {
+      "claim": "MIDI note numbers run 0 to 127",
+      "urls": [
+        "https://midi.org/summary-of-midi-1-0-messages"
+      ]
+    },
+    {
+      "claim": "Different makers label middle C differently (C3, C4, C5)",
+      "urls": [
+        "https://midi.org/community/midi-specifications/midi-octave-and-note-numbering-standard",
+        "https://en.wikipedia.org/wiki/C_(musical_note)"
+      ]
+    },
+    {
+      "claim": "Some Yamaha keyboards call middle C \"C3\" (checker added)",
+      "urls": [
+        "https://www.deepsonic.ch/deep/docs_manuals/yamaha_sy85_manual_2_of_2.pdf",
+        "https://music.stackexchange.com/questions/70519"
+      ]
+    },
+    {
+      "claim": "Notes an octave apart: higher one vibrates twice as fast (checker added)",
+      "urls": [
+        "https://en.wikipedia.org/wiki/Octave",
+        "https://newt.phys.unsw.edu.au/jw/notes.html"
+      ]
+    }
+  ],
+  "status": "checked"
+}

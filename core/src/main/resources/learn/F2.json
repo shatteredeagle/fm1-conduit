@@ -1,0 +1,491 @@
+{
+  "id": "F2",
+  "title": "What is a scale",
+  "minutes": 7,
+  "track": "fundamentals",
+  "goal": "Learn that a scale is a set of notes in a fixed pattern of steps, play the C major scale on the white keys, and hear how natural minor differs.",
+  "terms": [
+    {
+      "term": "Half step",
+      "def": "the distance from one key to the very next key, white or black. Example: E to F, or C to C#."
+    },
+    {
+      "term": "Whole step",
+      "def": "two half steps. Example: C to D (there is the black key C# in between)."
+    },
+    {
+      "term": "Scale",
+      "def": "notes arranged in order, going up or down, using a pattern of whole steps and half steps. Example: C D E F G A B C."
+    },
+    {
+      "term": "Tonic",
+      "def": "the first note of a scale, the \"home\" note. Example: C in the C major scale."
+    },
+    {
+      "term": "Scale degree",
+      "def": "the position of a note in the scale, numbered from the tonic. Example: in C major, E is degree 3."
+    },
+    {
+      "term": "Major scale",
+      "def": "the scale with the step pattern whole, whole, half, whole, whole, whole, half. Example: C major."
+    },
+    {
+      "term": "Natural minor scale",
+      "def": "the scale with the step pattern whole, half, whole, whole, half, whole, whole. Example: A natural minor."
+    },
+    {
+      "term": "Key",
+      "def": "the home note (tonic) and the scale a piece of music is built around. Example: a song \"in C major\" is built on the C major scale and feels settled when it lands on C."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "",
+      "paragraphs": [
+        "Recall from the last lesson that a half step is the smallest move on the keyboard, and a whole step is two half steps. A scale is a list of notes in order, built by following a pattern of whole and half steps. Starting on a note and following the pattern gives you a scale that begins and ends on the same letter, one octave apart.",
+        "The most familiar pattern is the major scale: whole, whole, half, whole, whole, whole, half (written W W H W W W H). Start on C and follow it:\nC to D is a whole step. D to E is a whole step. E to F is a half step. F to G, G to A and A to B are whole steps. B to C is a half step. That gives C D E F G A B C. Check the keyboard: every one of these notes is a white key, and the two half steps fall exactly where there is no black key (E to F and B to C). So C major is the major scale you can play with only white keys.",
+        "Start on any other note and follow the same pattern, and you must use some black keys to keep the pattern right. The pattern, not the letters, is what makes a scale major."
+      ]
+    },
+    {
+      "heading": "",
+      "paragraphs": [
+        "The natural minor scale uses a different pattern: whole, half, whole, whole, half, whole, whole (W H W W H W W). If you start on A and follow it you get A B C D E F G A, again all white keys. The main difference from major is the third note: in the A major scale the third note is C#, four half steps above A, while in A natural minor it is C, only three half steps above A. Many people hear the minor scale as darker or sadder than the major, but that is how it sounds to people, not part of its definition.",
+        "Each note of a scale has a number, its scale degree, counted from the tonic: 1 is the tonic, 2 the next note, and so on up to 7, and then the tonic comes back as 8 (or 1 again an octave higher). We will use these numbers in the next lesson to build chords.",
+        "A key is the home note plus the scale. A song \"in the key of C major\" mostly uses the notes of the C major scale and feels settled, at rest, when it lands on C. Other scales and keys exist (there are also other kinds of minor scale, which we skip); this lesson only needs the two patterns above."
+      ]
+    },
+    {
+      "heading": "What is not verified",
+      "paragraphs": [
+        "Note: Several second-source items were seen only in search excerpts (flagged inline), not on fully fetched pages."
+      ]
+    }
+  ],
+  "animation": [
+    {
+      "at": 0,
+      "until": 3,
+      "kind": "keyboard",
+      "caption": "half step (C-C#); whole step = 2 half steps (C to D, C# inside)",
+      "data": {
+        "from": 57,
+        "to": 72,
+        "highlight": [
+          60,
+          61,
+          62
+        ],
+        "labels": "letters"
+      }
+    },
+    {
+      "at": 3,
+      "until": 5,
+      "kind": "text",
+      "caption": "W W H W W W H",
+      "data": {
+        "letterSeconds": 0.3
+      }
+    },
+    {
+      "at": 5,
+      "until": 13,
+      "kind": "keyboard",
+      "caption": "A dot hops along the pattern from C4; degrees 1 to 7 and 8 appear above the landing keys",
+      "data": {
+        "from": 57,
+        "to": 72,
+        "highlight": [
+          60,
+          62,
+          64,
+          65,
+          67,
+          69,
+          71,
+          72
+        ],
+        "labels": "letters",
+        "degrees": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "hops": "WWHWWWH"
+      }
+    },
+    {
+      "at": 13,
+      "until": 16,
+      "kind": "keyboard",
+      "caption": "C major = all white keys (a small H on E-F and B-C)",
+      "data": {
+        "from": 57,
+        "to": 72,
+        "highlight": [
+          60,
+          62,
+          64,
+          65,
+          67,
+          69,
+          71,
+          72
+        ],
+        "labels": "letters",
+        "halfSteps": [
+          [
+            64,
+            65
+          ],
+          [
+            71,
+            72
+          ]
+        ]
+      }
+    },
+    {
+      "at": 16,
+      "until": 19,
+      "kind": "keyboard",
+      "caption": "C4 to C5 ascending, 0.35 s per note",
+      "data": {
+        "from": 57,
+        "to": 72,
+        "highlight": [
+          60,
+          62,
+          64,
+          65,
+          67,
+          69,
+          71,
+          72
+        ],
+        "labels": "letters",
+        "noteSeconds": 0.35
+      }
+    },
+    {
+      "at": 19,
+      "until": 26,
+      "kind": "keyboard",
+      "caption": "A natural minor: W H W W H W W, starting on A3. A B C D E F G A, all white keys",
+      "data": {
+        "from": 57,
+        "to": 72,
+        "highlight": [
+          57,
+          59,
+          60,
+          62,
+          64,
+          65,
+          67,
+          69
+        ],
+        "labels": "letters",
+        "hops": "WHWWHWW"
+      }
+    },
+    {
+      "at": 26,
+      "until": 30,
+      "kind": "keyboard",
+      "caption": "Third note: E (major, from C) vs C (minor, from A): minor has a smaller gap between note 1 and note 3: 3 half steps vs 4",
+      "data": {
+        "from": 57,
+        "to": 72,
+        "highlight": [
+          60,
+          64,
+          57
+        ],
+        "labels": "letters",
+        "compare": [
+          "C major",
+          "A minor"
+        ]
+      }
+    }
+  ],
+  "demos": [
+    {
+      "id": "F2-a",
+      "label": "C major, ascending then descending",
+      "tempoBpm": 90,
+      "events": [
+        {
+          "beat": 0.0,
+          "kind": "note",
+          "ch": 1,
+          "a": 60,
+          "b": 80,
+          "lenBeats": 1.0
+        },
+        {
+          "beat": 1.0,
+          "kind": "note",
+          "ch": 1,
+          "a": 62,
+          "b": 80,
+          "lenBeats": 1.0
+        },
+        {
+          "beat": 2.0,
+          "kind": "note",
+          "ch": 1,
+          "a": 64,
+          "b": 80,
+          "lenBeats": 1.0
+        },
+        {
+          "beat": 3.0,
+          "kind": "note",
+          "ch": 1,
+          "a": 65,
+          "b": 80,
+          "lenBeats": 1.0
+        },
+        {
+          "beat": 4.0,
+          "kind": "note",
+          "ch": 1,
+          "a": 67,
+          "b": 80,
+          "lenBeats": 1.0
+        },
+        {
+          "beat": 5.0,
+          "kind": "note",
+          "ch": 1,
+          "a": 69,
+          "b": 80,
+          "lenBeats": 1.0
+        },
+        {
+          "beat": 6.0,
+          "kind": "note",
+          "ch": 1,
+          "a": 71,
+          "b": 80,
+          "lenBeats": 1.0
+        },
+        {
+          "beat": 7.0,
+          "kind": "note",
+          "ch": 1,
+          "a": 72,
+          "b": 80,
+          "lenBeats": 1.0
+        },
+        {
+          "beat": 8.0,
+          "kind": "note",
+          "ch": 1,
+          "a": 71,
+          "b": 80,
+          "lenBeats": 1.0
+        },
+        {
+          "beat": 9.0,
+          "kind": "note",
+          "ch": 1,
+          "a": 69,
+          "b": 80,
+          "lenBeats": 1.0
+        },
+        {
+          "beat": 10.0,
+          "kind": "note",
+          "ch": 1,
+          "a": 67,
+          "b": 80,
+          "lenBeats": 1.0
+        },
+        {
+          "beat": 11.0,
+          "kind": "note",
+          "ch": 1,
+          "a": 65,
+          "b": 80,
+          "lenBeats": 1.0
+        },
+        {
+          "beat": 12.0,
+          "kind": "note",
+          "ch": 1,
+          "a": 64,
+          "b": 80,
+          "lenBeats": 1.0
+        },
+        {
+          "beat": 13.0,
+          "kind": "note",
+          "ch": 1,
+          "a": 62,
+          "b": 80,
+          "lenBeats": 1.0
+        },
+        {
+          "beat": 14.0,
+          "kind": "note",
+          "ch": 1,
+          "a": 60,
+          "b": 80,
+          "lenBeats": 1.0
+        }
+      ],
+      "needs": "notes"
+    },
+    {
+      "id": "F2-b",
+      "label": "A natural minor, ascending",
+      "tempoBpm": 90,
+      "events": [
+        {
+          "beat": 0.0,
+          "kind": "note",
+          "ch": 1,
+          "a": 57,
+          "b": 80,
+          "lenBeats": 1.0
+        },
+        {
+          "beat": 1.0,
+          "kind": "note",
+          "ch": 1,
+          "a": 59,
+          "b": 80,
+          "lenBeats": 1.0
+        },
+        {
+          "beat": 2.0,
+          "kind": "note",
+          "ch": 1,
+          "a": 60,
+          "b": 80,
+          "lenBeats": 1.0
+        },
+        {
+          "beat": 3.0,
+          "kind": "note",
+          "ch": 1,
+          "a": 62,
+          "b": 80,
+          "lenBeats": 1.0
+        },
+        {
+          "beat": 4.0,
+          "kind": "note",
+          "ch": 1,
+          "a": 64,
+          "b": 80,
+          "lenBeats": 1.0
+        },
+        {
+          "beat": 5.0,
+          "kind": "note",
+          "ch": 1,
+          "a": 65,
+          "b": 80,
+          "lenBeats": 1.0
+        },
+        {
+          "beat": 6.0,
+          "kind": "note",
+          "ch": 1,
+          "a": 67,
+          "b": 80,
+          "lenBeats": 1.0
+        },
+        {
+          "beat": 7.0,
+          "kind": "note",
+          "ch": 1,
+          "a": 69,
+          "b": 80,
+          "lenBeats": 1.0
+        }
+      ],
+      "needs": "notes"
+    }
+  ],
+  "tryIt": "On your keyboard find C (the white key left of the two black keys), and play C D E F G A B C going up with one finger per note, slowly. Then start on A (two white keys below C) and play A B C D E F G A going up. Listen for how the second one sounds different, even though you use the same white keys.",
+  "check": {
+    "q": "Which step pattern makes a major scale, and why does C major use only white keys?",
+    "a": "Whole, whole, half, whole, whole, whole, half. Starting on C, the two half steps land on E-F and B-C, the places on the keyboard where there is no black key, so all notes are white keys."
+  },
+  "sources": [
+    {
+      "claim": "A half step is the distance between adjacent keys; a whole step is two half steps",
+      "urls": [
+        "https://human.libretexts.org/Bookshelves/Music/Music_Theory/Open_Music_Theory_2e_(Gotham_et_al.)/01:_Fundamentals/1.05:_Half_Steps_Whole_Steps_and_Accidentals",
+        "https://human.libretexts.org/Bookshelves/Music/Music_Theory/Fundamentals_Function_and_Form_(Mount)/01%3A_Fundamentals/1.05%3A_Pitch"
+      ]
+    },
+    {
+      "claim": "A scale is an ordered series of notes built from whole and half steps",
+      "urls": [
+        "https://human.libretexts.org/Bookshelves/Music/Music_Theory/Open_Music_Theory_2e_(Gotham_et_al.)/01:_Fundamentals/1.12:_Major_Scales_Scale_Degrees_and_Key_Signatures",
+        "https://human.libretexts.org/Bookshelves/Music/Music_Theory/Music_Fundamentals_(Ewell_and_Schmidt-Jones)/01%3A_Pitch_and_Major_Scales_and_Keys/1.08%3A_Major_Keys_and_Scales"
+      ]
+    },
+    {
+      "claim": "Major pattern W W H W W W H",
+      "urls": [
+        "https://human.libretexts.org/Bookshelves/Music/Music_Theory/Open_Music_Theory_2e_(Gotham_et_al.)/01:_Fundamentals/1.12:_Major_Scales_Scale_Degrees_and_Key_Signatures",
+        "https://human.libretexts.org/Bookshelves/Music/Music_Theory/Music_Fundamentals_(Ewell_and_Schmidt-Jones)/01%3A_Pitch_and_Major_Scales_and_Keys/1.08%3A_Major_Keys_and_Scales"
+      ]
+    },
+    {
+      "claim": "Natural minor pattern W H W W H W W",
+      "urls": [
+        "https://human.libretexts.org/Bookshelves/Music/Music_Theory/Open_Music_Theory_2e_(Gotham_et_al.)/01:_Fundamentals/1.13:_Minor_Scales_Scale_Degrees_and_Key_Signatures",
+        "https://human.libretexts.org/Bookshelves/Music/Music_Theory/Music_Fundamentals_(Ewell_and_Schmidt-Jones)/03%3A_Minor_Scales_and_Keys/3.01%3A_Minor_Keys_and_Scales"
+      ]
+    },
+    {
+      "claim": "Major often heard as bright, minor as sad/darker (perception, hedged)",
+      "urls": [
+        "https://human.libretexts.org/Bookshelves/Music/Music_Theory/Music_Fundamentals_(Ewell_and_Schmidt-Jones)/01%3A_Pitch_and_Major_Scales_and_Keys/1.08%3A_Major_Keys_and_Scales",
+        "https://human.libretexts.org/Bookshelves/Music/Music_Theory/Music_Fundamentals_(Ewell_and_Schmidt-Jones)/03%3A_Minor_Scales_and_Keys/3.01%3A_Minor_Keys_and_Scales"
+      ]
+    },
+    {
+      "claim": "C major has no sharps or flats (all white keys)",
+      "urls": [
+        "https://human.libretexts.org/Bookshelves/Music/Music_Theory/Open_Music_Theory_2e_(Gotham_et_al.)/01:_Fundamentals/1.12:_Major_Scales_Scale_Degrees_and_Key_Signatures",
+        "https://human.libretexts.org/Bookshelves/Music/Music_Theory/Music_Fundamentals_(Ewell_and_Schmidt-Jones)/01%3A_Pitch_and_Major_Scales_and_Keys/1.08%3A_Major_Keys_and_Scales"
+      ]
+    },
+    {
+      "claim": "A natural minor uses only white keys; it is C major's relative minor",
+      "urls": [
+        "https://human.libretexts.org/Bookshelves/Music/Music_Theory/Open_Music_Theory_2e_(Gotham_et_al.)/01:_Fundamentals/1.13:_Minor_Scales_Scale_Degrees_and_Key_Signatures",
+        "https://human.libretexts.org/Bookshelves/Music/Music_Theory/Fundamentals_Function_and_Form_(Mount)/01%3A_Fundamentals/1.05%3A_Pitch"
+      ]
+    },
+    {
+      "claim": "Tonic is the first note of the scale; scale degrees numbered",
+      "urls": [
+        "https://human.libretexts.org/Bookshelves/Music/Music_Theory/Open_Music_Theory_2e_(Gotham_et_al.)/01:_Fundamentals/1.12:_Major_Scales_Scale_Degrees_and_Key_Signatures",
+        "https://human.libretexts.org/Bookshelves/Music/Music_Theory/Music_Fundamentals_(Ewell_and_Schmidt-Jones)/01%3A_Pitch_and_Major_Scales_and_Keys/1.08%3A_Major_Keys_and_Scales"
+      ]
+    },
+    {
+      "claim": "A key is the tonic plus its scale",
+      "urls": [
+        "https://en.wikipedia.org/wiki/Key_(music)"
+      ]
+    }
+  ],
+  "status": "checked"
+}

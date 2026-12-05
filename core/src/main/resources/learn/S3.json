@@ -1,0 +1,183 @@
+{
+  "id": "S3",
+  "title": "The oscillator and a voice",
+  "minutes": 4,
+  "track": "synth",
+  "goal": "See the classic subtractive path: an oscillator makes a raw tone, a filter shapes its colour, an amplifier controlled by an envelope shapes its volume over time, and the key you press sets the pitch.",
+  "terms": [
+    {
+      "term": "Oscillator",
+      "def": "the part that generates a repeating waveform; the raw sound source."
+    },
+    {
+      "term": "Filter",
+      "def": "a part that removes (or reduces) some frequencies from a sound."
+    },
+    {
+      "term": "Amplifier",
+      "def": "the part that sets how loud the signal is."
+    },
+    {
+      "term": "Envelope",
+      "def": "how something (usually loudness) changes over time after a key is pressed."
+    },
+    {
+      "term": "Voice",
+      "def": "one complete signal path (oscillator, filter, amplifier) playing one note."
+    },
+    {
+      "term": "Subtractive synthesis",
+      "def": "starting with a harmonically rich tone and cutting parts away with a filter."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "",
+      "paragraphs": [
+        "Think of one note as a short assembly line.\n1. **Oscillator**: creates the raw tone, such as a sawtooth. The key you press decides its frequency (its pitch). One source describes needing \"some method ... to control their pitch from a keyboard\".\n2. **Filter**: cuts away frequencies you do not want, which changes the brightness (next lessons).\n3. **Amplifier**: sets the volume. An **envelope generator** drives the amplifier so the volume rises and falls over time the way a real instrument's does.",
+        "Because the filter removes (\"subtracts\") from a rich tone, this design is called subtractive synthesis. Most synthesizers follow a broadly similar architecture. Other designs (such as FM, covered later) build sound differently; this lesson describes the classic one."
+      ]
+    },
+    {
+      "heading": "What is not verified",
+      "paragraphs": [
+        "Note: Order of oscillator, filter, amplifier is the classic one; not every synth uses this order or these parts.",
+        "Note: The envelope role has one source here plus the ADSR lesson sources (S4)."
+      ]
+    }
+  ],
+  "animation": [
+    {
+      "at": 0,
+      "until": 4,
+      "kind": "keyboard",
+      "caption": "A key lights up; an arrow labelled pitch goes to the oscillator box",
+      "data": {
+        "from": 48,
+        "to": 72,
+        "highlight": [
+          60
+        ],
+        "labels": "none",
+        "arrow": "pitch -> oscillator"
+      }
+    },
+    {
+      "at": 4,
+      "until": 9,
+      "kind": "wave",
+      "caption": "The oscillator box shows a sawtooth shape travelling right along a line",
+      "data": {
+        "shape": "saw",
+        "cycles": 3
+      }
+    },
+    {
+      "at": 9,
+      "until": 14,
+      "kind": "filter",
+      "caption": "Filter box: removes some high frequencies (the sawtooth exits slightly smoother)",
+      "data": {
+        "type": "lowpass",
+        "cutoff": 0.7,
+        "resonance": 0.0
+      }
+    },
+    {
+      "at": 14,
+      "until": 20,
+      "kind": "adsr",
+      "caption": "Amplifier box: an envelope curve controls a volume dial; the wave grows then shrinks in size over time",
+      "data": {
+        "a": 0.1,
+        "d": 0.2,
+        "s": 0.6,
+        "r": 0.4,
+        "gate": 0.8
+      }
+    },
+    {
+      "at": 20,
+      "until": 24,
+      "kind": "text",
+      "caption": "one voice: keyboard (pitch) > oscillator > filter > amplifier (envelope) > speaker",
+      "data": {
+        "chain": [
+          "pitch",
+          "oscillator",
+          "filter",
+          "amplifier",
+          "speaker"
+        ]
+      }
+    }
+  ],
+  "demos": [
+    {
+      "id": "S3-a",
+      "label": "Pitch comes from the key: C4, E4, G4, each held 1 beat",
+      "tempoBpm": 120,
+      "events": [
+        {
+          "beat": 0,
+          "kind": "note",
+          "ch": 1,
+          "a": 60,
+          "b": 100,
+          "lenBeats": 1
+        },
+        {
+          "beat": 1,
+          "kind": "note",
+          "ch": 1,
+          "a": 64,
+          "b": 100,
+          "lenBeats": 1
+        },
+        {
+          "beat": 2,
+          "kind": "note",
+          "ch": 1,
+          "a": 67,
+          "b": 100,
+          "lenBeats": 1
+        }
+      ],
+      "needs": "notes"
+    }
+  ],
+  "tryIt": "- Play three different keys. Notice only the pitch changed.\n- If your synth has an oscillator waveform choice, a filter cutoff knob and envelope knobs, find each and name its place in the chain.",
+  "check": {
+    "q": "In the classic chain, which part decides the pitch you hear and which part decides how the volume changes over time?",
+    "a": "The oscillator (driven by the key) sets pitch; the amplifier, controlled by the envelope, sets the volume over time."
+  },
+  "sources": [
+    {
+      "claim": "Oscillator generates the basic sound; filter; amplifier controls volume over time; envelope drives amplifier",
+      "urls": [
+        "https://www.thomann.de/be/onlineexpert_page_synthesizers_subtractive_synthesis.html",
+        "https://help.apple.com/logicpro-instruments/mac/10.1/en.lproj/lgsife41a22f.html"
+      ]
+    },
+    {
+      "claim": "Filter cuts away unwanted parts of sound",
+      "urls": [
+        "https://www.soundonsound.com/techniques/synth-school-part-1"
+      ]
+    },
+    {
+      "claim": "Pitch is controlled from the keyboard",
+      "urls": [
+        "https://www.soundonsound.com/techniques/sound-synthesis-part-1"
+      ]
+    },
+    {
+      "claim": "Most synths follow a similar subtractive-based signal flow",
+      "urls": [
+        "https://www.thomann.de/be/onlineexpert_page_synthesizers_subtractive_synthesis.html",
+        "https://help.apple.com/logicpro-instruments/mac/10.1/en.lproj/lgsife41a22f.html"
+      ]
+    }
+  ],
+  "status": "checked"
+}

@@ -1,0 +1,242 @@
+{
+  "id": "S4",
+  "title": "The envelope: ADSR",
+  "minutes": 5,
+  "track": "synth",
+  "goal": "Understand Attack, Decay, Sustain and Release, including that sustain is a level while the other three are times.",
+  "terms": [
+    {
+      "term": "Envelope",
+      "def": "how a sound's level changes over time from key press to silence."
+    },
+    {
+      "term": "Attack",
+      "def": "the time to rise from silence to the peak level after the key goes down."
+    },
+    {
+      "term": "Decay",
+      "def": "the time to fall from the peak to the sustain level."
+    },
+    {
+      "term": "Sustain",
+      "def": "the LEVEL held while the key stays down. It is a level, not a time."
+    },
+    {
+      "term": "Release",
+      "def": "the time to fade to silence after the key is let go."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "",
+      "paragraphs": [
+        "Convention used in this lesson: Attack, Decay and Release are times; Sustain is a level (a height, such as 0 to 100%). Some documents loosely list sustain among \"times\" (for example one glossary's intro), but their detailed definitions treat it as a level, and so do we.",
+        "What happens on one note:\n1. You press the key. The level climbs from silence to its peak. How long that takes is the **attack**.\n2. The level then falls from the peak to the **sustain** level. How long that fall takes is the **decay**.\n3. While you hold the key, the level stays at the sustain level, however long you hold it. Sustain has no length of its own; your finger sets it.\n4. When you let go, the level falls to silence. That time is the **release**.",
+        "Consequences: if sustain is at maximum, the level never drops after the peak, so decay has nothing to do. If sustain is at zero, the sound dies away after the decay even while you hold the key (piano-like)."
+      ]
+    },
+    {
+      "heading": "",
+      "paragraphs": [
+        "Examples (an example patch from Native Instruments): a **pluck** uses a short attack, a medium decay and minimal sustain. A **pad** (slow, floating sound) uses a long attack and long release; their pad example used about 500 ms attack, 5 s decay, 9 s release and maximum sustain. Treat numbers as one example, not a rule.",
+        "Envelopes are most often used on volume but can also shape other things such as filter cutoff."
+      ]
+    },
+    {
+      "heading": "What is not verified",
+      "paragraphs": [
+        "Note: Second source for the pluck vs pad examples is missing; the lesson treats them as illustrations.",
+        "Note: The sentence \"sustain has no length of its own\" is the lesson's paraphrase, consistent with the SOS glossary but not quoted.",
+        "Note: Some systems use attack/release only or add delay/hold stages; the app should not promise four stages on every instrument.",
+        "Note: Level scales differ (0-100%, 0-127, dB); not researched."
+      ]
+    }
+  ],
+  "animation": [
+    {
+      "at": 0,
+      "until": 3,
+      "kind": "adsr",
+      "caption": "Axes: time across, level up; a keyboard icon below shows key up",
+      "data": {
+        "stage": "axes",
+        "a": 0.1,
+        "d": 0.2,
+        "s": 0.6,
+        "r": 0.4,
+        "gate": 0.0
+      }
+    },
+    {
+      "at": 3,
+      "until": 6,
+      "kind": "adsr",
+      "caption": "Key goes down. A line rises to a peak: Attack (time)",
+      "data": {
+        "stage": "attack",
+        "a": 0.1,
+        "d": 0.2,
+        "s": 0.6,
+        "r": 0.4,
+        "gate": 0.8
+      }
+    },
+    {
+      "at": 6,
+      "until": 9,
+      "kind": "adsr",
+      "caption": "The line falls to a dashed line: Decay (time) to Sustain (level)",
+      "data": {
+        "stage": "decay",
+        "a": 0.1,
+        "d": 0.2,
+        "s": 0.6,
+        "r": 0.4,
+        "gate": 0.8
+      }
+    },
+    {
+      "at": 9,
+      "until": 13,
+      "kind": "adsr",
+      "caption": "The line stays flat while the key stays down: as long as you hold",
+      "data": {
+        "stage": "sustain",
+        "a": 0.1,
+        "d": 0.2,
+        "s": 0.6,
+        "r": 0.4,
+        "gate": 0.8
+      }
+    },
+    {
+      "at": 13,
+      "until": 16,
+      "kind": "adsr",
+      "caption": "Key released; the line falls to zero: Release (time)",
+      "data": {
+        "stage": "release",
+        "a": 0.1,
+        "d": 0.2,
+        "s": 0.6,
+        "r": 0.4,
+        "gate": 0.8
+      }
+    },
+    {
+      "at": 16,
+      "until": 20,
+      "kind": "adsr",
+      "caption": "Replay with a pluck: short attack, zero sustain",
+      "data": {
+        "a": 0.01,
+        "d": 0.2,
+        "s": 0.0,
+        "r": 0.1,
+        "gate": 0.3,
+        "example": "pluck"
+      }
+    },
+    {
+      "at": 20,
+      "until": 24,
+      "kind": "adsr",
+      "caption": "Replay with a pad: slow attack, long release",
+      "data": {
+        "a": 1.0,
+        "d": 0.3,
+        "s": 0.8,
+        "r": 1.5,
+        "gate": 1.0,
+        "example": "pad"
+      }
+    }
+  ],
+  "demos": [
+    {
+      "id": "S4-a",
+      "label": "Hear the envelope of the loaded patch: a staccato note, then a note held 4 beats",
+      "tempoBpm": 120,
+      "events": [
+        {
+          "beat": 0,
+          "kind": "note",
+          "ch": 1,
+          "a": 60,
+          "b": 100,
+          "lenBeats": 0.25
+        },
+        {
+          "beat": 2,
+          "kind": "note",
+          "ch": 1,
+          "a": 60,
+          "b": 100,
+          "lenBeats": 4
+        }
+      ],
+      "needs": "notes"
+    }
+  ],
+  "tryIt": "- Hold a key a long time, then tap it. Notice which sounds carry on and which die away.\n- If your synth has four envelope knobs, set a pluck: short attack, short or medium decay, sustain at zero. Then a pad: long attack, high sustain, long release.",
+  "check": {
+    "q": "Which ADSR stage is a level, not a time?",
+    "a": "Sustain."
+  },
+  "sources": [
+    {
+      "claim": "Attack = time from 0 to peak",
+      "urls": [
+        "https://help.apple.com/logicpro-instruments/mac/10.1/en.lproj/lgsife419620.html",
+        "https://www.soundonsound.com/glossary/adsr-attack-decay-sustain-release"
+      ]
+    },
+    {
+      "claim": "Decay = time to fall to the sustain level",
+      "urls": [
+        "https://www.soundonsound.com/glossary/adsr-attack-decay-sustain-release",
+        "https://help.apple.com/logicpro-instruments/mac/10.1/en.lproj/lgsife419620.html"
+      ]
+    },
+    {
+      "claim": "Sustain is a level held while key is down",
+      "urls": [
+        "https://www.soundonsound.com/glossary/adsr-attack-decay-sustain-release",
+        "https://help.apple.com/logicpro-instruments/mac/10.1/en.lproj/lgsife419620.html"
+      ]
+    },
+    {
+      "claim": "Release = time to fade to zero after key release",
+      "urls": [
+        "https://www.soundonsound.com/glossary/adsr-attack-decay-sustain-release",
+        "https://help.apple.com/logicpro-instruments/mac/10.1/en.lproj/lgsife419620.html"
+      ]
+    },
+    {
+      "claim": "Same definitions in a third source (sustain = how loud while held)",
+      "urls": [
+        "https://blog.native-instruments.com/adsr-explained/"
+      ]
+    },
+    {
+      "claim": "Pluck: short attack, medium decay, minimal sustain; pad: longer attack/decay/release",
+      "urls": [
+        "https://blog.native-instruments.com/adsr-explained/"
+      ]
+    },
+    {
+      "claim": "Sustain is a level (third source)",
+      "urls": [
+        "https://www.thomann.de/be/onlineexpert_page_synthesizers_subtractive_synthesis.html"
+      ]
+    },
+    {
+      "claim": "Sustain 0 = piano-like even while held",
+      "urls": [
+        "https://www.soundonsound.com/glossary/adsr-attack-decay-sustain-release",
+        "https://help.apple.com/logicpro-instruments/mac/10.1/en.lproj/lgsife419620.html"
+      ]
+    }
+  ],
+  "status": "checked"
+}
