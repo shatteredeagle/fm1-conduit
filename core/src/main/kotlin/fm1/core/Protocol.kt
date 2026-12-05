@@ -4,6 +4,8 @@ package fm1.core
 object Cmd {
     const val IDENTITY = 0x11
     const val READ = 0x30
+    /** m-bootloader's own query (its MIDI mode and RAM stage only). Never sent to anything else: stock firmware's update service uses this command space. */
+    const val MBOOT = 0x12
 }
 
 object Sysex {
@@ -66,3 +68,28 @@ object Identities {
     fun matches(reported: String, product: String): Boolean =
         reported == product || (reported.length >= product.substringBefore('_').length + 4 && product.startsWith(reported) && reported.contains('_'))
 }
+
+/**
+ * What m-bootloader's MIDI mode answers to command 0x12: "MBOOT", protocol 1, kind (1 bootloader, 2 RAM stage), flags, chip key (u16),
+ * capacity (u32), JEDEC id (u32), the flash's unique id (8 bytes), two zeros, then the version as NUL-ended text.
+ */
+data class MbootInfo(val isStage: Boolean, val version: String) {
+    companion object {
+        fun request(): ByteArray = Frame(Cmd.MBOOT, ByteArray(0)).encode()
+
+        fun parse(body: ByteArray): MbootInfo? {
+            if (body.size < 29 || String(body, 0, 5, Charsets.ISO_8859_1) != "MBOOT" || body[5].toInt() != 1) return null
+            val kind = body[6].toInt()
+            if (kind != 1 && kind != 2) return null
+            var end = 28
+            while (end < body.size && body[end].toInt() != 0) end++
+            val v = String(body, 28, end - 28, Charsets.ISO_8859_1)
+            if (v.isEmpty() || v.any { it.code !in 32..126 }) return null
+            return MbootInfo(kind == 2, v)
+        }
+    }
+}
+
+/** The USB name m-bootloader's MIDI mode gives itself. Only a device with this exact name is ever sent the m-bootloader query. */
+fun DeviceDesc.looksLikeMbootloader(): Boolean =
+    name.equals("FM-1 Update", ignoreCase = true) && (vendorId == null || productId == null || (vendorId == 0x1209 && productId == 0x0002))

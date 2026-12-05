@@ -11,6 +11,10 @@ object Recovery {
             "An install was interrupted. The FM-1 is waiting in update mode and is safe while powered.",
             "Press Resume to finish the same install, or choose Return to stock V15.",
             "Do not power-cycle it twice in a row.")
+        p is Probe.InUpdateMode && p.mboot != null -> listOf(
+            "m-bootloader ${p.mboot?.version} is waiting for firmware over USB (its MIDI mode${if (p.mboot?.isStage == true) ", started from running firmware" else ""}).",
+            "Install any firmware: stock V15 or one from Browse. m-bootloader stays in place.",
+            "To leave without installing, switch the unit off and on. Hold PLAY while switching on for its recovery menu.")
         p is Probe.InUpdateMode -> listOf(
             "The FM-1 is waiting in update mode (black screen, three key-light flashes).",
             "Choose Return to stock V15 to get back to a normal state, or pick the firmware you were installing.",

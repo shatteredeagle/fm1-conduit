@@ -310,9 +310,10 @@ class ConduitViewModel(app: Application) : AndroidViewModel(app) {
                 val known = pkg.sha256 == STOCK_V15_SHA || catalog?.entries?.any { it.sha256 == pkg.sha256 } == true || meta.source == "url-verified"
                 val extra = if (known) emptyList() else listOf(Problem(Severity.WARN, "unverified",
                     "This package is not on the verified firmware list (SHA-256 ${pkg.sha256.take(16)}…). Only install firmware you trust: it runs on your FM-1."))
+                val mb = (p as? Probe.InUpdateMode)?.mboot
                 val base = if (plan != null) Preflight.check(Identity("FM-1_015"), pkg, chip) + Problem(Severity.INFO, "via-stock",
                     "Switching from ${id?.text} to $title goes through stock V15 first: two writes, about two minutes. If the second write fails, the unit stays on working stock firmware.")
-                    else if (meta.installerOnly) Preflight.checkBootloader(id, pkg) else Preflight.check(id, pkg, chip)
+                    else if (meta.installerOnly) Preflight.checkBootloader(id, pkg, mb) else Preflight.check(id, pkg, chip, mboot = mb)
                 val leaving = if (meta.installerOnly) null else (p as? Probe.Running)?.identity?.takeIf { LeavingCustom.applies(it) }
                 val warn = listOfNotNull(LeavingCustom.problem(leaving, catalog?.entries ?: emptyList(), historyList.lastOrNull()?.entryId))
                 flow = Flow.Confirm(title, pkg, base + warn + extra + batteryProblems(), chip, meta, plan, leaving)

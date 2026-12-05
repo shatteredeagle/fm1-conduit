@@ -53,6 +53,11 @@ class MockFm1(private val scope: CoroutineScope, private var image: FirmwarePack
     var dieBeforeFinalAnswer = false
     /** The staged package is an installer: after staging the unit restarts once and runs its old identity (no step-2 loader). */
     var installerPackage = false
+    /** When set, the loader answers m-bootloader's 0x12 query with this version; [mbootQueries] counts every 0x12 it received. */
+    var mbootVersion: String? = null
+    var mbootQueries = 0
+    private fun mbootBody(v: String) = ("MBOOT".toByteArray() + byteArrayOf(1, 1, 0, 0x0F, 0x98.toByte(), 0, 0, 0x10, 0, 0x14, 0x60, 0x85.toByte(), 0) +
+        ByteArray(8) + byteArrayOf(0, 0) + v.toByteArray() + byteArrayOf(0))
     private var nextId = 1
     var normalDesc = DeviceDesc("FM-1", 0x4C4A, 0xC755)
 
@@ -104,6 +109,7 @@ class MockFm1(private val scope: CoroutineScope, private var image: FirmwarePack
             if (Sysex.isUpgrade(msg)) { loaderUpgradeCount++; break }
             val f = runCatching { Frame.decode(msg) }.getOrNull() ?: continue
             if (f.cmd == Cmd.IDENTITY) e.toHost.send(Frame(Cmd.IDENTITY, "ota-${image.product}".toByteArray().copyOf(27)).encode())
+            if (f.cmd == Cmd.MBOOT) { mbootQueries++; mbootVersion?.let { e.toHost.send(Frame(Cmd.MBOOT, mbootBody(it)).encode()) } }
         }
         var reads = 0
         val img = image.logical

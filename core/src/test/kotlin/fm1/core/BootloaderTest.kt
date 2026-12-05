@@ -53,4 +53,56 @@ class BootloaderTest {
         assertTrue(r is UpdateResult.Refused && r.problems.any { it.code == "needs-stock" })
         assertEquals(0, dev.upgradeCount)
     }
+
+    private fun mbootBody(kind: Int, v: String, proto: Int = 1) = "MBOOT".toByteArray() + byteArrayOf(proto.toByte(), kind.toByte(), 0) + ByteArray(2 + 4 + 4 + 8 + 2) + v.toByteArray() + byteArrayOf(0)
+
+    @Test fun parsesTheQueryAnswerAndRefusesJunk() {
+        assertEquals(MbootInfo(false, "3.1"), MbootInfo.parse(mbootBody(1, "3.1")))
+        assertEquals(MbootInfo(true, "2.4-395e6cc"), MbootInfo.parse(mbootBody(2, "2.4-395e6cc")))
+        assertNull(MbootInfo.parse(mbootBody(1, "3.1", proto = 2)))
+        assertNull(MbootInfo.parse(mbootBody(3, "3.1")))
+        assertNull(MbootInfo.parse(mbootBody(1, "")))
+        assertNull(MbootInfo.parse("NOPE".toByteArray()))
+    }
+
+    @Test fun onlyADeviceNamedLikeMbootloaderIsEverAsked() {
+        assertTrue(DeviceDesc("FM-1 Update", 0x1209, 0x0002).looksLikeMbootloader())
+        assertFalse(DeviceDesc("ota-FM-1_015", 0x4D4A, 0x4155).looksLikeMbootloader())
+        assertFalse(DeviceDesc("386DX 386DX FM-1", 0x1209, 0x0002).looksLikeMbootloader())
+        assertFalse(DeviceDesc("FM-1", 0x4C4A, 0xC755).looksLikeMbootloader())
+        assertFalse(DeviceDesc("FM-1 Update", 0x4D4A, 0x4155).looksLikeMbootloader())
+    }
+
+    @Test fun probeRecognisesMbootloaderMidiMode() = runTest {
+        val dev = MockFm1(backgroundScope, makePackage("FM-1_015"), "FM-1_015").also {
+            it.loaderDesc = DeviceDesc("FM-1 Update", 0x1209, 0x0002); it.mbootVersion = "3.1"; it.start(inLoader = true) }
+        val p = probeDevice(dev, identityMs = 500)
+        assertEquals(Probe.InUpdateMode("ota-FM-1_015", MbootInfo(false, "3.1")), p)
+        assertEquals(1, dev.mbootQueries)
+    }
+
+    @Test fun otherLoadersAndRunningFirmwareAreNeverSentTheQuery() = runTest {
+        val loader = MockFm1(backgroundScope, makePackage("FM-1_015"), "FM-1_015").also { it.mbootVersion = "3.1"; it.start(inLoader = true) }  // ota-FM-1_015, 4D4A:4155
+        assertEquals(Probe.InUpdateMode("ota-FM-1_015", null), probeDevice(loader, identityMs = 500))
+        assertEquals(0, loader.mbootQueries)
+        val running = MockFm1(backgroundScope, makePackage("FM-1_015"), "FM-1_015").also { it.mbootVersion = "3.1"; it.start() }
+        assertTrue(probeDevice(running, identityMs = 500) is Probe.Running)
+        assertEquals(0, running.mbootQueries)
+    }
+
+    @Test fun nameMatchWithoutAnAnswerStaysAGenericLoader() = runTest {
+        val dev = MockFm1(backgroundScope, makePackage("FM-1_015"), "FM-1_015").also {
+            it.loaderDesc = DeviceDesc("FM-1 Update", 0x1209, 0x0002); it.start(inLoader = true) }            // never answers 0x12
+        assertEquals(Probe.InUpdateMode("ota-FM-1_015", null), probeDevice(dev, identityMs = 300))
+    }
+
+    @Test fun adviceAndChecksKnowAboutMbootloader() {
+        val mb = MbootInfo(false, "3.1")
+        val adv = Recovery.forProbe(Probe.InUpdateMode("ota-FM-1_900", mb), false, false)
+        assertTrue(adv.first().contains("m-bootloader 3.1") && adv.any { it.contains("PLAY") })
+        val pkg = makePackage("FM-1_910")
+        val pf = Preflight.check(Identity("ota-FM-1_900"), pkg, mboot = mb)
+        assertFalse(Preflight.blocked(pf)); assertTrue(pf.any { it.code == "mboot-mode" }); assertTrue(pf.none { it.code == "loader-pairing" })
+        assertTrue(Preflight.checkBootloader(Identity("ota-FM-1_900"), makePackage("FM-1_099"), mb).any { it.code == "mboot-running" })
+    }
 }

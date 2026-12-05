@@ -26,10 +26,15 @@ object Preflight {
      * [jedecId] is the flash chip ID if the running firmware reported it (null = unknown); [chipClass] is the
      * catalog's chip compatibility tag for the package ("old", "new" or "any").
      */
-    fun check(current: Identity?, pkg: FirmwarePackage, chipClass: String = "any", jedecId: Int? = null): List<Problem> {
+    fun check(current: Identity?, pkg: FirmwarePackage, chipClass: String = "any", jedecId: Int? = null, mboot: MbootInfo? = null): List<Problem> {
         val out = ArrayList<Problem>()
         if (current == null) {
             out += Problem(Severity.BLOCK, "no-device", "No FM-1 found. Connect it over USB and turn it on.")
+            return out
+        }
+        if (current.isLoader && mboot != null) {
+            out += Problem(Severity.INFO, "mboot-mode", "m-bootloader ${mboot.version} is waiting for firmware. This installs the package and keeps m-bootloader: unlike an official update it does not replace the boot area.")
+            out += Problem(Severity.WARN, "power", POWER_ADVICE)
             return out
         }
         if (current.isLoader) {
@@ -62,9 +67,11 @@ object Preflight {
      * m-bootloader's package holds no firmware, only its own installer, which M-VAVE's updater stores and the bootloader then runs.
      * So the unit must run firmware M-VAVE's updater can update: stock V15 here. Felucca-family firmware stores only its own updaters.
      */
-    fun checkBootloader(current: Identity?, pkg: FirmwarePackage): List<Problem> {
+    fun checkBootloader(current: Identity?, pkg: FirmwarePackage, mboot: MbootInfo? = null): List<Problem> {
         val out = ArrayList<Problem>()
         if (current == null) return listOf(Problem(Severity.BLOCK, "no-device", "No FM-1 found. Connect it over USB and turn it on."))
+        if (current.isLoader && mboot != null) return listOf(Problem(Severity.BLOCK, "mboot-running",
+            "m-bootloader ${mboot.version} is already running (its MIDI mode). Switch the FM-1 off and on, then install stock V15 first if you want a different version."))
         if (current.isLoader) return listOf(Problem(Severity.BLOCK, "in-update-mode",
             "The FM-1 is in update mode. Finish or cancel that first: power it off and on once, then try again."))
         if (current.model != pkg.model) out += Problem(Severity.BLOCK, "wrong-model", "This package is for ${pkg.model}, but the connected unit reports ${current.text}.")

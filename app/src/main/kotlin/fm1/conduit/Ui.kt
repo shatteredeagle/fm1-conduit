@@ -144,6 +144,7 @@ private fun HomeScreen(vm: ConduitViewModel, goBrowse: () -> Unit) {
     val st = when {
         p is Probe.Running -> DevState("CONNECTED", p.identity.text,
             if (p.identity.isStock) "Stock M-VAVE firmware" else "Custom firmware", Brand.Ok)
+        p is Probe.InUpdateMode && p.mboot != null -> DevState("UPDATE MODE", "m-bootloader ${p.mboot?.version}", "Its MIDI mode: waiting for firmware. Install any firmware, or switch the unit off and on to leave.", Brand.Amber)
         p is Probe.InUpdateMode -> DevState("UPDATE MODE", "Waiting for data", "An install was interrupted. It answered as ${p.identity ?: "no identity"}.", Brand.Amber)
         p == Probe.Silent -> DevState("NO ANSWER", "MIDI device found", "It did not answer the identity request.", Brand.Amber)
         vm.probing -> DevState("CHECKING", "Looking…", "Asking the FM-1 who it is", cs.outline)
