@@ -17,6 +17,15 @@ class CatalogTest {
         assertTrue(c.entries.filter { it.linkOnly || it.externalInstall }.none { it in c.fm1 })
     }
 
+    @Test fun searchFindsBetaFirmwareEvenWhenBetaIsHidden() {
+        val base = CatalogParser.parse(sample).fm1
+        val all = base.mapIndexed { i, e -> e.copy(beta = i == 0) }          // the sample has no beta entry; make one
+        assertTrue(all.size > 1 && all.count { it.beta } == 1)
+        assertTrue(all.forBrowse(hideBeta = true, searching = false).none { it.beta })   // shelves and lists hide beta
+        assertEquals(all.size, all.forBrowse(hideBeta = true, searching = true).size)    // a search sees everything
+        assertEquals(all.size, all.forBrowse(hideBeta = false, searching = false).size)
+    }
+
     @Test fun refreshesAtMostOncePerDay() {
         val f = File.createTempFile("cat", ".json").also { it.delete() }
         var fetches = 0; var t = 1_000_000_000L

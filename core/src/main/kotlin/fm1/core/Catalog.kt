@@ -28,6 +28,10 @@ data class Catalog(val updated: String, val attribution: String, val entries: Li
         .sortedWith(compareBy({ it.name.lowercase() }))
 }
 
+/** Browse hides beta firmware when asked, except while the user is searching: a name search must always find it. */
+fun List<CatalogEntry>.forBrowse(hideBeta: Boolean, searching: Boolean): List<CatalogEntry> =
+    if (searching || !hideBeta) this else filter { !it.beta }
+
 object CatalogParser {
     private fun JsonObject.str(k: String) = (this[k] as? JsonPrimitive)?.takeIf { it.isString }?.content
     private fun JsonObject.bool(k: String) = (this[k] as? JsonPrimitive)?.booleanOrNull ?: false

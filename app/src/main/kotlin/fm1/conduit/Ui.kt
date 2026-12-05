@@ -288,7 +288,7 @@ private fun BrowseScreen(vm: ConduitViewModel) {
     var kind by rememberSaveable { mutableStateOf<String?>(null) }
     var sheet by remember { mutableStateOf(false) }
     val all = vm.catalog?.fm1 ?: emptyList()
-    val visible = all.filter { !(vm.hideBeta && it.beta) }
+    val visible = all.forBrowse(vm.hideBeta, false)
     val kinds = all.map { it.kind }.filter { it.isNotEmpty() }.groupingBy { it }.eachCount().entries.sortedByDescending { it.value }.map { it.key }.take(10)
     val filtering = q.isNotBlank() || kind != null
     // Name matches first (exact, prefix, substring), then author, then description; the chosen sort order breaks ties.
@@ -303,7 +303,8 @@ private fun BrowseScreen(vm: ConduitViewModel) {
         norm(e.author).contains(nq) -> 3
         else -> 4
     }
-    val results = vm.sortOrder.apply(visible.filter { (kind == null || it.kind == kind) &&
+    // Beta firmware stays hidden on the shelves, but a search always finds it (it carries a BETA badge).
+    val results = vm.sortOrder.apply(all.forBrowse(vm.hideBeta, nq.isNotEmpty()).filter { (kind == null || it.kind == kind) &&
         (nq.isEmpty() || norm(it.name).contains(nq) || norm(it.author).contains(nq) || it.what.contains(q.trim(), true)) }).sortedBy { rank(it) }
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.padding(start = 16.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {

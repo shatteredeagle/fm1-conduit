@@ -2,8 +2,9 @@
 
 ## Unreleased
 - **Restore a GR!MM backup** (Library, Backups, Restore): replaces the unit's settings, slots A to D and 64 sounds from a Conduit backup. Conduit first saves a safety copy of what is on the unit, writes each object, reads it back and compares, and offers to restore the safety copy if anything fails. Samples are never touched. Verified on a real unit: after a restore, a fresh backup was identical to the one restored.
-- **Learn tab**: 17 short lessons (music basics and how a synth works) with animated diagrams and demos played on the FM-1 over MIDI.
+- **Learn tab**: 17 short lessons (music basics and how a synth works) with animated diagrams and demos played on the FM-1 over MIDI. Each lesson that has a matching feature on the FM-1 ends with an "On the FM-1" note, checked against the official manual.
 - Search treats "!" as "i", so "grimm" finds GR!MM.
+- Search now finds beta firmware (such as OFFWORLD) even while "Hide beta firmware" is on. The shelves still hide it.
 - The leaving-a-custom-firmware warning no longer names the wrong firmware when several share one identity (SLOOP, Hortator, FMDj).
 - Home re-checks the unit after a backup or restore instead of saying "waiting for it to answer".
 
