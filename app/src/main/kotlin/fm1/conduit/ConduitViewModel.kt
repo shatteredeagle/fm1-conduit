@@ -312,7 +312,8 @@ class ConduitViewModel(app: Application) : AndroidViewModel(app) {
                     "This package is not on the verified firmware list (SHA-256 ${pkg.sha256.take(16)}…). Only install firmware you trust: it runs on your FM-1."))
                 val mb = (p as? Probe.InUpdateMode)?.mboot
                 val base = if (plan != null) Preflight.check(Identity("FM-1_015"), pkg, chip) + Problem(Severity.INFO, "via-stock",
-                    "Switching from ${id?.text} to $title goes through stock V15 first: two writes, about two minutes. If the second write fails, the unit stays on working stock firmware.")
+                    "Switching from ${id?.text} to $title goes through stock V15 first: two writes, about two minutes. If the second write fails, the unit stays on working stock firmware." +
+                        (if (bootloaderInstalled != null) " Faster, with m-bootloader: cancel, switch the FM-1 off, hold PLAY while switching it on, choose MIDI mode in its menu, then install again. That is one write with no stock step." else ""))
                     else if (meta.installerOnly) Preflight.checkBootloader(id, pkg, mb) else Preflight.check(id, pkg, chip, mboot = mb)
                 val leaving = if (meta.installerOnly) null else (p as? Probe.Running)?.identity?.takeIf { LeavingCustom.applies(it) }
                 val warn = listOfNotNull(LeavingCustom.problem(leaving, catalog?.entries ?: emptyList(), historyList.lastOrNull()?.entryId))
