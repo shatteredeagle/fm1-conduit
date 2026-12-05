@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+## 0.5.6
+- No changes. A version bump to test the in-app update from 0.5.5 (Settings, Check for updates).
+
 ## 0.5.5
 - Updating from inside the app: the screen and the message now explain Google Play Protect's "Harmful app blocked" step. Install anyway is hidden under More details (the big Got it button cancels), and Android then asks for your fingerprint or PIN. Found by running the updater on a real phone: the update only stalled at that step.
 
