@@ -386,13 +386,24 @@ class ConduitViewModel(app: Application) : AndroidViewModel(app) {
     // ---- the firmware makers' web editors, inside Conduit ----
     /** Editors for what is on the unit now: catalog entries with this product id and an editor page. */
     fun editorCandidates(identity: String): List<CatalogEntry> {
-        val list = catalog?.fm1?.filter { it.product == identity && !it.editor.isNullOrBlank() && it.editor!!.startsWith("https://") } ?: emptyList()
+        val list = catalog?.fm1?.filter { it.product == identity && EditorSites.parse(it.editor) != null } ?: emptyList()
         val installed = historyList.lastOrNull()?.entryId
         return list.sortedByDescending { it.id == installed }
     }
     /** GR!MM: a read-only backup first when there is none from the last half hour; other firmwares open straight away. */
+    /** A site the user has not vetted: asks once per host before it may touch the unit's MIDI port. */
+    var editorConfirm by mutableStateOf<CatalogEntry?>(null)
+    private fun confirmedHosts(): Set<String> = prefs.getStringSet("editor_hosts", emptySet()) ?: emptySet()
+    fun confirmEditorHost(yes: Boolean) {
+        val e = editorConfirm ?: return; editorConfirm = null
+        if (!yes) return
+        EditorSites.host(e.editor)?.let { h -> prefs.edit().putStringSet("editor_hosts", confirmedHosts() + h).apply() }
+        openEditorSafely(e)
+    }
     fun openEditorSafely(e: CatalogEntry) {
         if (editor != null || flow != null) return
+        val host = EditorSites.host(e.editor) ?: return
+        if (!EditorSites.isVetted(e.editor) && host !in confirmedHosts()) { editorConfirm = e; return }
         val fam = Backups.family(e.product)
         val fresh = backups.any { (f, b) -> b?.family == fam && System.currentTimeMillis() - f.lastModified() < 30 * 60_000 }
         if (fam != null && !fresh) { pendingEditor = e; backupNow() } else openEditor(e)

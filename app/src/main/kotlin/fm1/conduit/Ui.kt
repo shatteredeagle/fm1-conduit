@@ -91,6 +91,13 @@ fun ConduitApp(vm: ConduitViewModel) {
             text = { Text(f.message, style = MaterialTheme.typography.bodyMedium) },
             confirmButton = { TextButton({ vm.dismiss() }) { Text("OK") } })
     }
+    vm.editorConfirm?.let { e ->
+        AlertDialog(onDismissRequest = { vm.confirmEditorHost(false) }, containerColor = cs.surfaceContainerHigh,
+            title = { Text("Open the ${e.name} editor?") },
+            text = { Text("This editor is a web page from ${EditorSites.host(e.editor)}, listed by the firmware catalog. It was not checked by Conduit's maker. While it is open it can read and change what is saved on your FM-1. Only continue if you trust this site.", style = MaterialTheme.typography.bodyMedium) },
+            confirmButton = { Button({ vm.confirmEditorHost(true) }) { Text("Open it") } },
+            dismissButton = { TextButton({ vm.confirmEditorHost(false) }) { Text("Cancel") } })
+    }
     if (vm.showAdd) AddSourceDialog(vm)
 }
 
