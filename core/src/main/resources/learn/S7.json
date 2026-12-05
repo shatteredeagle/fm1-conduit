@@ -19,7 +19,7 @@
     },
     {
       "term": "Ratio",
-      "def": "in this lesson, the modulator's frequency compared with the carrier's, written modulator:carrier (2:1 = modulator at twice the carrier's frequency). Some sources, such as Sound On Sound, write it the other way round (carrier:modulator), so their 1:2 is our 2:1. Always check which way a synth or article writes it."
+      "def": "in this lesson, the modulator's frequency compared with the carrier's, written modulator:carrier (2:1 = modulator at twice the carrier's frequency)."
     },
     {
       "term": "Modulation index (depth)",
@@ -48,15 +48,13 @@
       "heading": "",
       "paragraphs": [
         "Turning the modulation index up adds more sidebands, so the tone gets brighter and more complex. Turning it down returns toward a plain sine. A filter removes harmonics; FM adds them.",
-        "An FM instrument has several operators, each an oscillator with its own envelope. The algorithm decides which operators modulate which, and which are heard directly (the carriers).",
-        "John Chowning developed FM synthesis at Stanford University from the late 1960s, and his paper was published in 1973. Yamaha licensed it. Its DX7 (1983) has six operators and 32 preset algorithms, and made FM popular in the 1980s."
+        "An FM instrument has several operators, each an oscillator with its own envelope. The algorithm decides which operators modulate which, and which are heard directly (the carriers)."
       ]
     },
     {
       "heading": "Still being checked",
       "paragraphs": [
         "The bridge \"slow modulator = vibrato, audio-rate modulator = new tone\" is our own framing.",
-        "Chowning's paper itself was not read, only its library record and abstract.",
         "Operator definitions vary. One source says operators typically use a sine. Here an operator means an oscillator plus its envelope."
       ]
     }
