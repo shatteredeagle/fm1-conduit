@@ -41,7 +41,7 @@
     {
       "heading": "On the FM-1",
       "paragraphs": [
-        "On the FM-1 (stock firmware): a voice isn't one oscillator feeding a filter. It uses six sine wave operators, chosen with the ALGORITHM encoder and the EDIT button. The filter is one of six effects, found with the FX button."
+        "On the FM-1 (stock firmware): a voice isn't one oscillator feeding a filter. It uses six sine wave operators. The ALGORITHM encoder sets how they connect, and EDIT shapes each one. The filter is one of six effects, found with the FX button."
       ]
     },
     {
