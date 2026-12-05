@@ -3,50 +3,52 @@
   "title": "Polyphony and voices",
   "minutes": 4,
   "track": "synth",
-  "goal": "Understand monophonic vs polyphonic, what \"6 voices\" means, and what happens when you play more notes than there are voices.",
+  "goal": "Learn what monophonic, polyphonic and 6 voices mean, and what happens when you play more notes than voices.",
   "terms": [
     {
       "term": "Monophonic",
-      "def": "plays one note at a time."
+      "def": "Plays one note at a time."
     },
     {
       "term": "Polyphonic",
-      "def": "plays several notes at the same time."
+      "def": "Plays several notes at the same time."
     },
     {
       "term": "Voice",
-      "def": "one complete sound-making path (oscillator, filter, amplifier) that plays one note. Same meaning as in lesson S3."
+      "def": "One sound-making path (oscillator, filter, amplifier) that plays one note, as in lesson S3."
     },
     {
       "term": "Polyphony (number)",
-      "def": "the maximum number of notes that can sound at once, e.g. \"6-voice\"."
+      "def": "The most notes that can sound at once. Example: a 6-voice synth."
     },
     {
       "term": "Voice stealing (note stealing)",
-      "def": "when all voices are in use and a new note arrives, the instrument takes over a voice that is already sounding."
+      "def": "When all voices are busy, the instrument takes over a sounding voice for a new note."
     }
   ],
   "sections": [
     {
       "heading": "",
       "paragraphs": [
-        "A monophonic synth makes one note at a time: press a second key and it replaces or changes the first. Good for bass lines and leads.",
-        "A polyphonic synth gives each note its own voice, so you can play chords. \"6 voices\" means up to six notes can sound at once.",
-        "One caution: the number can be lower than it seems if a patch uses several oscillators for one note (for example, layering) because that can use up voices faster. Whether that happens depends on the instrument."
+        "On a monophonic synth, a second key replaces or changes the first note. That suits bass lines and leads.",
+        "A polyphonic synth gives each note its own voice, so you can play chords. Six voices means up to six notes at once.",
+        "A patch that layers several oscillators per note can use up voices faster. The number may then be lower than it seems, depending on the instrument."
       ]
     },
     {
       "heading": "",
       "paragraphs": [
-        "Press a seventh key on a 6-voice synth and all six voices are busy. The synth must choose. A common approach (voice stealing) is to cut off the earliest-played note that is still sounding and give its voice to the new note; many designs prefer to steal a note that is already fading out after its key was released. Other priorities exist: some synths ignore new notes while all voices are busy, and some drop the highest or lowest note instead. So what you hear varies by instrument.",
-        "A voice is not free until its note has finished its release (fade-out), which can be well after you let go of the key. That is why fast playing with long releases can run out of voices quicker than expected."
+        "On a 6-voice synth, a seventh key finds all six voices busy. The synth must choose.",
+        "A common rule cuts off the earliest-played note still sounding and gives its voice to the new note. Many designs prefer to steal a note already fading after its key was released.",
+        "Other rules exist. Some synths ignore new notes while all voices are busy. Some drop the highest or lowest note. What you hear varies by instrument.",
+        "A voice is free only after its note finishes its release (fade-out), which can be well after you let go of the key. So fast playing with long releases can run out of voices sooner than you expect."
       ]
     },
     {
-      "heading": "What is not verified",
+      "heading": "Still being checked",
       "paragraphs": [
-        "Note: Which stealing rule the FM-1 uses is unknown.",
-        "Note: \"Great for bass and lead lines\" for monophonic is common knowledge, not sourced."
+        "We do not know which stealing rule the FM-1 uses.",
+        "That monophonic synths suit bass and lead lines is common knowledge. We have no source for it."
       ]
     }
   ],
@@ -55,7 +57,7 @@
       "at": 0,
       "until": 4,
       "kind": "text",
-      "caption": "Six empty slots V1 to V6 on the right, a keyboard on the left",
+      "caption": "Keyboard at left; six empty slots, V1 to V6, at right.",
       "data": {
         "slots": 6
       }
@@ -64,7 +66,7 @@
       "at": 4,
       "until": 10,
       "kind": "keyboard",
-      "caption": "Press keys one by one: each key lights and fills the next slot with a coloured block. Notes 1-6",
+      "caption": "Each key you press fills the next slot. Notes 1 to 6.",
       "data": {
         "from": 60,
         "to": 79,
@@ -93,7 +95,7 @@
       "at": 14,
       "until": 20,
       "kind": "keyboard",
-      "caption": "Press a 7th key: the oldest note (V1) is replaced by the new one. Oldest note stolen (one common rule)",
+      "caption": "A 7th key: the oldest note (V1) is replaced. One common rule.",
       "data": {
         "from": 60,
         "to": 83,
@@ -109,7 +111,7 @@
       "at": 20,
       "until": 24,
       "kind": "text",
-      "caption": "or the new note is ignored (the 7th key flashes but no slot fills)",
+      "caption": "Or the new note is ignored; no slot fills.",
       "data": {
         "ignored": true
       }
@@ -118,7 +120,7 @@
   "demos": [
     {
       "id": "S9-a",
-      "label": "Seven notes added one beat apart, all held until beat 8; listen at beat 6 to the 7th",
+      "label": "Seven notes, one beat apart, all held until beat 8. Listen to the 7th at beat 6.",
       "tempoBpm": 120,
       "events": [
         {
@@ -181,9 +183,9 @@
       "needs": "notes"
     }
   ],
-  "tryIt": "- On a keyboard, hold down one key, then add others one at a time. Count how many you can hear before a note is dropped or ignored.\n- Try with a very short release and then a long one.",
+  "tryIt": "Hold one key, then add more one at a time. Count how many you hear before a note drops or is ignored. Try again with a very short release, then a long one.",
   "check": {
-    "q": "What does \"6 voices\" mean?",
+    "q": "What does 6 voices mean?",
     "a": "Up to six notes can sound at the same time."
   },
   "sources": [

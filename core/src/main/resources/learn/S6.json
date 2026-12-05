@@ -3,54 +3,53 @@
   "title": "The LFO",
   "minutes": 4,
   "track": "synth",
-  "goal": "Understand that an LFO is a slow oscillator used to move other settings automatically, with a rate (speed) and depth (amount).",
+  "goal": "Learn how an LFO moves other settings automatically, using a rate and a depth.",
   "terms": [
     {
       "term": "LFO (low-frequency oscillator)",
-      "def": "an oscillator that runs slowly, usually too slow to hear as a pitch, used to control something else."
+      "def": "A slow oscillator, usually too slow to hear as a pitch, that controls something else."
     },
     {
       "term": "Modulation",
-      "def": "using one signal to change a setting of another."
+      "def": "Using one signal to change a setting of another."
     },
     {
       "term": "Rate",
-      "def": "how fast the LFO cycles."
+      "def": "How fast the LFO cycles, in wobbles per second."
     },
     {
       "term": "Depth",
-      "def": "how much the LFO changes the target. (Also called amount or intensity; naming varies.)"
+      "def": "How much the LFO changes its target. Also called amount or intensity."
     },
     {
       "term": "Vibrato",
-      "def": "a regular wobble in pitch."
+      "def": "A regular wobble in pitch."
     },
     {
       "term": "Tremolo",
-      "def": "a regular wobble in loudness."
+      "def": "A regular wobble in loudness."
     }
   ],
   "sections": [
     {
       "heading": "",
       "paragraphs": [
-        "An LFO is the same idea as the audio oscillator, but slow. It is typically below about 20 Hz, so you do not hear it as a note; you hear what it does to something else.",
-        "Two controls: rate (how many wobbles per second) and depth (how big each wobble is).",
-        "What it can steer:\n- Pitch: gives vibrato, a periodic change in pitch.\n- Amplitude (volume): gives tremolo, a periodic change in loudness.\n- Filter cutoff: slow rates give a gradual sweep; faster rates give a wobble or wah-wah sound."
+        "An LFO works like the audio oscillator, but slower. It usually runs below about 20 Hz, so you hear what it does, not a note. Rate is wobbles per second, and depth is how big each wobble is.",
+        "On pitch, an LFO gives vibrato. On volume, it gives tremolo. On filter cutoff, slow rates give a gradual sweep and faster rates give a wobble or wah-wah sound."
       ]
     },
     {
       "heading": "",
       "paragraphs": [
-        "Why \"low frequency\"? Because the useful movements for expression (a singer's vibrato is roughly 4 to 7 wobbles per second) are slow. At the right speed you hear a wobble; if the LFO ran at audio speed, it would start to create new tones instead (the idea behind FM, see lesson S7).",
-        "Note on terms: in strict music usage \"tremolo\" can also mean quickly repeating a note; in synth usage it means a loudness wobble."
+        "Expressive movements are slow. A singer's vibrato is roughly 4 to 7 wobbles per second. At audio speed, an LFO would create new tones instead. That is the idea behind FM, in lesson S7.",
+        "In strict music usage, tremolo can also mean quickly repeating a note."
       ]
     },
     {
-      "heading": "What is not verified",
+      "heading": "Still being checked",
       "paragraphs": [
-        "Note: The \"20 Hz\" upper limit is a typical figure (\"usually\", \"typically\"); some synths' LFOs run faster. Not verified for others.",
-        "Note: \"Depth\" is not universal: SOS uses it in the sense of \"depth of effect\"; Wikipedia says the term is not used. Others say amount/intensity."
+        "The 20 Hz limit is a typical figure. Some synths run their LFOs faster, and we have not checked others.",
+        "Names for depth vary. Sound On Sound uses depth for the depth of the effect. Wikipedia says the term is not used. Others say amount or intensity."
       ]
     }
   ],
@@ -59,7 +58,7 @@
       "at": 0,
       "until": 4,
       "kind": "lfo",
-      "caption": "An LFO box draws a slow sine curve, one cycle every 2 s (0.5 Hz); a dot rises and falls",
+      "caption": "One cycle every 2 s (0.5 Hz); a dot rises and falls.",
       "data": {
         "target": "pitch",
         "rate": 0.5,
@@ -70,7 +69,7 @@
       "at": 4,
       "until": 10,
       "kind": "lfo",
-      "caption": "Arrow to pitch: the pitch bar moves up and down with the dot: vibrato",
+      "caption": "Arrow to pitch. The pitch bar follows the dot: vibrato.",
       "data": {
         "target": "pitch",
         "rate": 0.5,
@@ -81,7 +80,7 @@
       "at": 10,
       "until": 16,
       "kind": "lfo",
-      "caption": "Arrow to volume: the volume bar moves instead: tremolo",
+      "caption": "Arrow to volume. The volume bar moves instead: tremolo.",
       "data": {
         "target": "amp",
         "rate": 0.5,
@@ -92,7 +91,7 @@
       "at": 16,
       "until": 22,
       "kind": "lfo",
-      "caption": "Arrow to filter cutoff: a spectrum brightens and darkens: wobble / sweep",
+      "caption": "Arrow to filter cutoff. The spectrum brightens and darkens.",
       "data": {
         "target": "filter",
         "rate": 0.5,
@@ -103,7 +102,7 @@
       "at": 22,
       "until": 28,
       "kind": "lfo",
-      "caption": "Rate knob: speed the curve up from 0.5 to 5 cycles per second. Depth knob: the curve's height doubles",
+      "caption": "Rate: 0.5 to 5 cycles per second. Depth: curve height doubles.",
       "data": {
         "target": "pitch",
         "rate": 5.0,
@@ -116,7 +115,7 @@
   "demos": [
     {
       "id": "S6-a",
-      "label": "Generic pattern: one note held 8 beats (4 s), long enough to hear several wobbles",
+      "label": "One note held 8 beats (4 s), long enough to hear several wobbles.",
       "tempoBpm": 120,
       "events": [
         {
@@ -131,10 +130,10 @@
       "needs": "notes"
     }
   ],
-  "tryIt": "- Some keyboards have a modulation wheel that often controls vibrato depth; try it on a held note (assignment varies by instrument).\n- With an LFO on pitch, turn rate slowly and listen for where a wobble starts to blur into something new.",
+  "tryIt": "Try a modulation wheel on a held note. It often controls vibrato depth, but this varies by instrument. With an LFO on pitch, turn the rate slowly and listen for where the wobble turns into something new.",
   "check": {
-    "q": "What does the \"depth\" control change?",
-    "a": "How much the LFO changes its target (how big the wobble is)."
+    "q": "What does the depth control change?",
+    "a": "How much the LFO changes its target. That is how big the wobble is."
   },
   "sources": [
     {
