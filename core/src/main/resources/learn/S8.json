@@ -1,0 +1,184 @@
+{
+  "id": "S8",
+  "title": "Effects: delay and reverb",
+  "minutes": 4,
+  "track": "synth",
+  "goal": "Understand delay (repeats, time, feedback), reverb (a simulated space, size) and the dry/wet mix.",
+  "terms": [
+    {
+      "term": "Effect",
+      "def": "a processor applied to the sound after the synth voice."
+    },
+    {
+      "term": "Dry",
+      "def": "the original, unprocessed sound."
+    },
+    {
+      "term": "Wet",
+      "def": "the processed sound (the effect only)."
+    },
+    {
+      "term": "Mix",
+      "def": "the balance of dry and wet."
+    },
+    {
+      "term": "Delay",
+      "def": "an effect that plays the sound again after a short wait."
+    },
+    {
+      "term": "Delay time",
+      "def": "how long before the repeat."
+    },
+    {
+      "term": "Feedback",
+      "def": "how much of the delayed sound is fed back into the delay, producing more repeats."
+    },
+    {
+      "term": "Reverb (reverberation)",
+      "def": "the wash of many tiny echoes you hear in a room."
+    },
+    {
+      "term": "Size / decay",
+      "def": "how large the space seems and how long the reverb takes to die away."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "",
+      "paragraphs": [
+        "**Delay** copies the sound and plays it again later: an echo. Delay time sets the gap between repeats: very short (up to about 50 ms) thickens the sound; longer times give separate echoes. Feedback sets how many repeats you get; the higher it is, the more echoes. At very high settings it can build up into squealing, so turn it down.",
+        "**Reverb** imitates a space. In a real room, sound reflects off surfaces into thousands of tiny echoes that merge into a \"wash of sound\" called reverberation. A reverb effect fakes this. Room size and decay time work together to decide how long the tail lasts; in general a bigger space gives a longer tail. Pre-delay is a small gap between the dry sound and the start of the reverb.",
+        "**Dry/wet**: the mix control balances original (dry) and processed (wet) sound. Mix 0% wet is all dry; 100% is all effect. On a synth you usually set the mix somewhere in between; (one source suggests below about 30% on insert effects, as a rule of thumb for mixing)."
+      ]
+    },
+    {
+      "heading": "What is not verified",
+      "paragraphs": [
+        "Note: Pre-delay and the room-size knob each have one source (SOS only); Wikipedia supports only that spaces differ in decay time.",
+        "Note: Terms vary by maker: reverb \"size\" may be called room size, decay, time, or type; delay \"time\" may be tempo-synced (note values) rather than ms."
+      ]
+    }
+  ],
+  "animation": [
+    {
+      "at": 0,
+      "until": 4,
+      "kind": "text",
+      "caption": "A single short blip drawn on a timeline",
+      "data": {
+        "diagram": "blip"
+      }
+    },
+    {
+      "at": 4,
+      "until": 10,
+      "kind": "text",
+      "caption": "Delay on: copies at equal gaps (delay time), each smaller than the last: echoes",
+      "data": {
+        "diagram": "delay copies"
+      }
+    },
+    {
+      "at": 10,
+      "until": 14,
+      "kind": "text",
+      "caption": "Feedback up: more copies, slower fade. Down: just one or two",
+      "data": {
+        "diagram": "feedback"
+      }
+    },
+    {
+      "at": 14,
+      "until": 22,
+      "kind": "text",
+      "caption": "A room around a speaker; lines bounce off the walls and many small copies fill in behind the blip, a fading cloud. Shrink the box: shorter tail. Enlarge: longer",
+      "data": {
+        "diagram": "reverb room"
+      }
+    },
+    {
+      "at": 22,
+      "until": 28,
+      "kind": "text",
+      "caption": "Mix slider: left dry, right wet. The blip and tail trade prominence",
+      "data": {
+        "diagram": "mix"
+      }
+    }
+  ],
+  "demos": [
+    {
+      "id": "S8-a",
+      "label": "A short note followed by silence reveals the tail or repeats; played twice",
+      "tempoBpm": 120,
+      "events": [
+        {
+          "beat": 0,
+          "kind": "note",
+          "ch": 1,
+          "a": 60,
+          "b": 100,
+          "lenBeats": 0.25
+        },
+        {
+          "beat": 8,
+          "kind": "note",
+          "ch": 1,
+          "a": 60,
+          "b": 100,
+          "lenBeats": 0.25
+        }
+      ],
+      "needs": "notes"
+    }
+  ],
+  "tryIt": "- Play a very short note and listen to what follows it with effects off, then delay on, then reverb on.\n- Turn the mix from none to full and notice when the original disappears.",
+  "check": {
+    "q": "What does a higher feedback setting on a delay do?",
+    "a": "It produces more repeats."
+  },
+  "sources": [
+    {
+      "claim": "Delay time sets echo spacing; short times thicken",
+      "urls": [
+        "https://hub.yamaha.com/proaudio/recording/using-delay-part-1",
+        "https://en.wikipedia.org/wiki/Delay_(audio_effect)"
+      ]
+    },
+    {
+      "claim": "Higher feedback = more echoes; too high = squeal",
+      "urls": [
+        "https://en.wikipedia.org/wiki/Delay_(audio_effect)",
+        "https://hub.yamaha.com/proaudio/recording/using-delay-part-1"
+      ]
+    },
+    {
+      "claim": "Mix = ratio of dry to wet (delay and reverb)",
+      "urls": [
+        "https://en.wikipedia.org/wiki/Delay_(audio_effect)",
+        "https://hub.yamaha.com/proaudio/recording/using-delay-part-1"
+      ]
+    },
+    {
+      "claim": "Reverb is many reflections merging",
+      "urls": [
+        "https://www.soundonsound.com/techniques/reverb-what-do-all-those-knobs-do",
+        "https://en.wikipedia.org/wiki/Reverberation"
+      ]
+    },
+    {
+      "claim": "Size and decay time decide tail length",
+      "urls": [
+        "https://en.wikipedia.org/wiki/Reverberation",
+        "https://www.soundonsound.com/techniques/reverb-what-do-all-those-knobs-do"
+      ]
+    },
+    {
+      "claim": "Pre-delay",
+      "urls": [
+        "https://www.soundonsound.com/techniques/reverb-what-do-all-those-knobs-do"
+      ]
+    }
+  ],
+  "status": "checked"
+}

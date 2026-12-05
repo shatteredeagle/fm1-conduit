@@ -1,0 +1,208 @@
+{
+  "id": "S6",
+  "title": "The LFO",
+  "minutes": 4,
+  "track": "synth",
+  "goal": "Understand that an LFO is a slow oscillator used to move other settings automatically, with a rate (speed) and depth (amount).",
+  "terms": [
+    {
+      "term": "LFO (low-frequency oscillator)",
+      "def": "an oscillator that runs slowly, usually too slow to hear as a pitch, used to control something else."
+    },
+    {
+      "term": "Modulation",
+      "def": "using one signal to change a setting of another."
+    },
+    {
+      "term": "Rate",
+      "def": "how fast the LFO cycles."
+    },
+    {
+      "term": "Depth",
+      "def": "how much the LFO changes the target. (Also called amount or intensity; naming varies.)"
+    },
+    {
+      "term": "Vibrato",
+      "def": "a regular wobble in pitch."
+    },
+    {
+      "term": "Tremolo",
+      "def": "a regular wobble in loudness."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "",
+      "paragraphs": [
+        "An LFO is the same idea as the audio oscillator, but slow. It is typically below about 20 Hz, so you do not hear it as a note; you hear what it does to something else.",
+        "Two controls: **rate** (how many wobbles per second) and **depth** (how big each wobble is).",
+        "What it can steer:\n- **Pitch**: gives **vibrato**, a periodic change in pitch.\n- **Amplitude (volume)**: gives **tremolo**, a periodic change in loudness.\n- **Filter cutoff**: slow rates give a gradual sweep; faster rates give a wobble or wah-wah sound."
+      ]
+    },
+    {
+      "heading": "",
+      "paragraphs": [
+        "Why \"low frequency\"? Because the useful movements for expression (a singer's vibrato is roughly 4 to 7 wobbles per second) are slow. At the right speed you hear a wobble; if the LFO ran at audio speed, it would start to create new tones instead (the idea behind FM, see lesson S7).",
+        "Note on terms: in strict music usage \"tremolo\" can also mean quickly repeating a note; in synth usage it means a loudness wobble."
+      ]
+    },
+    {
+      "heading": "What is not verified",
+      "paragraphs": [
+        "Note: The \"20 Hz\" upper limit is a typical figure (\"usually\", \"typically\"); some synths' LFOs run faster. Not verified for others.",
+        "Note: \"Depth\" is not universal: SOS uses it in the sense of \"depth of effect\"; Wikipedia says the term is not used. Others say amount/intensity."
+      ]
+    }
+  ],
+  "animation": [
+    {
+      "at": 0,
+      "until": 4,
+      "kind": "lfo",
+      "caption": "An LFO box draws a slow sine curve, one cycle every 2 s (0.5 Hz); a dot rises and falls",
+      "data": {
+        "target": "pitch",
+        "rate": 0.5,
+        "depth": 0.5
+      }
+    },
+    {
+      "at": 4,
+      "until": 10,
+      "kind": "lfo",
+      "caption": "Arrow to pitch: the pitch bar moves up and down with the dot: vibrato",
+      "data": {
+        "target": "pitch",
+        "rate": 0.5,
+        "depth": 0.5
+      }
+    },
+    {
+      "at": 10,
+      "until": 16,
+      "kind": "lfo",
+      "caption": "Arrow to volume: the volume bar moves instead: tremolo",
+      "data": {
+        "target": "amp",
+        "rate": 0.5,
+        "depth": 0.5
+      }
+    },
+    {
+      "at": 16,
+      "until": 22,
+      "kind": "lfo",
+      "caption": "Arrow to filter cutoff: a spectrum brightens and darkens: wobble / sweep",
+      "data": {
+        "target": "filter",
+        "rate": 0.5,
+        "depth": 0.5
+      }
+    },
+    {
+      "at": 22,
+      "until": 28,
+      "kind": "lfo",
+      "caption": "Rate knob: speed the curve up from 0.5 to 5 cycles per second. Depth knob: the curve's height doubles",
+      "data": {
+        "target": "pitch",
+        "rate": 5.0,
+        "depth": 1.0,
+        "rateFrom": 0.5,
+        "depthFrom": 0.5
+      }
+    }
+  ],
+  "demos": [
+    {
+      "id": "S6-a",
+      "label": "Generic pattern: one note held 8 beats (4 s), long enough to hear several wobbles",
+      "tempoBpm": 120,
+      "events": [
+        {
+          "beat": 0,
+          "kind": "note",
+          "ch": 1,
+          "a": 60,
+          "b": 100,
+          "lenBeats": 8
+        }
+      ],
+      "needs": "notes"
+    }
+  ],
+  "tryIt": "- Some keyboards have a modulation wheel that often controls vibrato depth; try it on a held note (assignment varies by instrument).\n- With an LFO on pitch, turn rate slowly and listen for where a wobble starts to blur into something new.",
+  "check": {
+    "q": "What does the \"depth\" control change?",
+    "a": "How much the LFO changes its target (how big the wobble is)."
+  },
+  "sources": [
+    {
+      "claim": "LFO supplies the modulating signal; usually below 20 Hz",
+      "urls": [
+        "https://www.soundonsound.com/techniques/modulation",
+        "https://en.wikipedia.org/wiki/Low-frequency_oscillation"
+      ]
+    },
+    {
+      "claim": "LFO on pitch = vibrato; vibrato is a periodic pitch change",
+      "urls": [
+        "https://en.wikipedia.org/wiki/Vibrato"
+      ]
+    },
+    {
+      "claim": "LFO on amplitude = tremolo",
+      "urls": [
+        "https://en.wikipedia.org/wiki/Low-frequency_oscillation",
+        "https://www.soundonsound.com/techniques/modulation"
+      ]
+    },
+    {
+      "claim": "LFO on filter = sweep/wobble",
+      "urls": [
+        "https://en.wikipedia.org/wiki/Low-frequency_oscillation",
+        "https://www.soundonsound.com/techniques/modulation"
+      ]
+    },
+    {
+      "claim": "Singer vibrato rate about 4-7 Hz",
+      "urls": [
+        "https://acoustics.org/pressroom/httpdocs/165th/2aMU8_Pecoraro.html",
+        "https://mcg.uva.nl/mcg-2023/papers/dhat-2/dhat-2.html"
+      ]
+    },
+    {
+      "claim": "Audio-rate modulation makes new tones (bridge to FM)",
+      "urls": [
+        "https://www.soundonsound.com/techniques/introduction-frequency-modulation"
+      ]
+    },
+    {
+      "claim": "\"Tremolo\" also means note repetition in classical usage",
+      "urls": [
+        "https://en.wikipedia.org/wiki/Tremolo"
+      ]
+    },
+    {
+      "claim": "Rate = speed control",
+      "urls": [
+        "https://en.wikipedia.org/wiki/Low-frequency_oscillation",
+        "https://www.soundonsound.com/techniques/modulation"
+      ]
+    },
+    {
+      "claim": "Depth = how much modulation",
+      "urls": [
+        "https://en.wikipedia.org/wiki/Low-frequency_oscillation",
+        "https://www.soundonsound.com/techniques/modulation"
+      ]
+    },
+    {
+      "claim": "Common use is pitch vibrato",
+      "urls": [
+        "https://www.thomann.de/be/onlineexpert_page_synthesizers_subtractive_synthesis.html"
+      ]
+    }
+  ],
+  "status": "checked"
+}

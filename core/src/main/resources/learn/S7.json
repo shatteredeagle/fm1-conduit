@@ -1,0 +1,234 @@
+{
+  "id": "S7",
+  "title": "FM synthesis in plain words",
+  "minutes": 6,
+  "track": "synth",
+  "goal": "Understand that FM synthesis makes rich tones by letting one oscillator (the modulator) vary the frequency of another (the carrier), and what ratio and modulation amount do.",
+  "terms": [
+    {
+      "term": "Carrier",
+      "def": "the oscillator you mainly hear; its frequency is being varied."
+    },
+    {
+      "term": "Modulator",
+      "def": "the oscillator that varies the carrier's frequency."
+    },
+    {
+      "term": "Frequency modulation (FM)",
+      "def": "varying one oscillator's frequency with another signal."
+    },
+    {
+      "term": "Ratio",
+      "def": "in this lesson, the modulator's frequency compared with the carrier's, written modulator:carrier (2:1 = modulator at twice the carrier's frequency). Some sources, such as Sound On Sound, write it the other way round (carrier:modulator), so their 1:2 is our 2:1. Always check which way a synth or article writes it."
+    },
+    {
+      "term": "Modulation index (depth)",
+      "def": "how far the modulator swings the carrier's frequency, relative to the modulator's frequency. Many instruments simply label it \"level\" or \"depth\"."
+    },
+    {
+      "term": "Operator",
+      "def": "one oscillator plus its own envelope (and level); the building block of FM synths."
+    },
+    {
+      "term": "Algorithm",
+      "def": "a fixed arrangement saying which operators modulate which."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "",
+      "paragraphs": [
+        "This lesson is about FM synthesis in general. A given instrument can combine FM with other methods.",
+        "Start with one sine wave, the carrier. Now let a second oscillator, the modulator, push the carrier's frequency up and down. When the modulator is slow, you hear vibrato. When the modulator is at audio speed, you no longer hear wobble: you hear a new, richer tone. New frequencies (sidebands) appear above and below the carrier, spaced by the modulator's frequency.",
+        "**Ratio**: when the modulator's frequency is a whole-number multiple of the carrier's (1:1, 2:1, 3:1...), the result is harmonic (a normal-sounding pitched tone) with its pitch at the carrier frequency. Ratios that are not whole numbers give inharmonic (\"enharmonic\") sounds, which can be clangy or bell-like. Two simple cases (modulator:carrier): 1:1 produces all harmonics and sounds like a softened sawtooth; 2:1 produces only odd harmonics and sounds like a softened square. (Sound On Sound writes these as C:M 1:1 and 1:2.)"
+      ]
+    },
+    {
+      "heading": "",
+      "paragraphs": [
+        "**Modulation index/depth**: turning it up adds more sidebands, so the tone gets brighter and more complex. Turning it down returns toward a plain sine. Unlike a filter, which removes harmonics, FM adds them.",
+        "**Operators and algorithms**: an FM instrument has several operators, each its own small oscillator with its own envelope. An algorithm decides which operators modulate which, and which are heard directly (carriers). Yamaha's DX7 popularised this with six operators and 32 preset algorithms.",
+        "Credit: John Chowning developed FM synthesis at Stanford University (from the late 1960s; his paper was published in 1973). Yamaha licensed it, and the DX7 (1983) made FM popular in the 1980s."
+      ]
+    },
+    {
+      "heading": "What is not verified",
+      "paragraphs": [
+        "Note: The explicit \"slow modulator = vibrato; audio-rate modulator = new tone\" bridge is the lesson's own framing.",
+        "Note: Chowning's paper itself was not readable (only the CCRMA bibliographic record and abstract).",
+        "Note: Operator definitions vary: LANDR says operators typically use a sine; \"operator\" = oscillator plus envelope (SOS) is used here."
+      ]
+    }
+  ],
+  "animation": [
+    {
+      "at": 0,
+      "until": 5,
+      "kind": "wave",
+      "caption": "A sine carrier with a spectrum: one bar at the carrier frequency",
+      "data": {
+        "shape": "sine",
+        "cycles": 3,
+        "harmonics": true,
+        "bars": [
+          1
+        ]
+      }
+    },
+    {
+      "at": 5,
+      "until": 11,
+      "kind": "lfo",
+      "caption": "A slow modulator (1 Hz) is added; the carrier's wave bunches and stretches: vibrato",
+      "data": {
+        "target": "pitch",
+        "rate": 1.0,
+        "depth": 0.5
+      }
+    },
+    {
+      "at": 11,
+      "until": 17,
+      "kind": "wave",
+      "caption": "Modulator at audio speed: side bars on both sides of the carrier, evenly spaced: spacing = modulator frequency",
+      "data": {
+        "shape": "sine",
+        "cycles": 3,
+        "harmonics": true,
+        "sidebands": true
+      }
+    },
+    {
+      "at": 17,
+      "until": 23,
+      "kind": "wave",
+      "caption": "Modulation index up: more bars, extending outward; the sound grows brighter",
+      "data": {
+        "shape": "sine",
+        "cycles": 3,
+        "harmonics": true,
+        "sidebands": true,
+        "index": "up"
+      }
+    },
+    {
+      "at": 23,
+      "until": 28,
+      "kind": "text",
+      "caption": "Ratio (modulator:carrier) 1:1, 2:1, then a non-whole ratio (1.4:1): bars on whole multiples, then off-grid: clangy",
+      "data": {
+        "ratios": [
+          "1:1",
+          "2:1",
+          "1.4:1"
+        ]
+      }
+    },
+    {
+      "at": 28,
+      "until": 34,
+      "kind": "text",
+      "caption": "Four operator boxes (two stacked, one beside) with arrows; carriers (output) and modulators: algorithm = the wiring",
+      "data": {
+        "operators": 4
+      }
+    }
+  ],
+  "demos": [
+    {
+      "id": "S7-a",
+      "label": "Generic pattern: one note held 6 beats; turn the modulation level up from low to high meanwhile (not part of the MIDI)",
+      "tempoBpm": 120,
+      "events": [
+        {
+          "beat": 0,
+          "kind": "note",
+          "ch": 1,
+          "a": 60,
+          "b": 100,
+          "lenBeats": 6
+        }
+      ],
+      "needs": "notes"
+    }
+  ],
+  "tryIt": "- If your instrument has FM, find the modulator level; turn it slowly from zero while holding a note and notice the brightening.\n- Change the ratio between whole numbers and in-between values; whole numbers sound like normal notes.",
+  "check": {
+    "q": "What does turning up the modulation amount do to the sound?",
+    "a": "It adds more harmonics (sidebands), making it brighter and more complex."
+  },
+  "sources": [
+    {
+      "claim": "Carrier's frequency is swept by a modulator",
+      "urls": [
+        "https://www.soundonsound.com/techniques/introduction-frequency-modulation",
+        "https://blog.landr.com/fm-synthesis"
+      ]
+    },
+    {
+      "claim": "Sidebands at carrier plus/minus multiples of modulator frequency; higher index = brighter",
+      "urls": [
+        "https://en.wikipedia.org/wiki/Frequency_modulation_synthesis",
+        "https://www.soundonsound.com/techniques/introduction-frequency-modulation",
+        "https://blog.landr.com/fm-synthesis"
+      ]
+    },
+    {
+      "claim": "Index = carrier deviation divided by modulator frequency",
+      "urls": [
+        "https://en.wikipedia.org/wiki/Frequency_modulation_synthesis",
+        "https://www.soundonsound.com/techniques/introduction-frequency-modulation"
+      ]
+    },
+    {
+      "claim": "Ratio rules: M:C 1:1 saw-like, 2:1 square-like",
+      "urls": [
+        "https://www.soundonsound.com/techniques/more-frequency-modulation",
+        "https://blog.landr.com/fm-synthesis"
+      ]
+    },
+    {
+      "claim": "DX7: six operators, 32 algorithms, 1983",
+      "urls": [
+        "https://en.wikipedia.org/wiki/Yamaha_DX7",
+        "https://usa.yamaha.com/products/contents/music_production/synth_50th/history/chapter002.html"
+      ]
+    },
+    {
+      "claim": "Integer ratios give harmonic sounds; non-integer, enharmonic",
+      "urls": [
+        "https://www.soundonsound.com/techniques/more-frequency-modulation",
+        "https://en.wikipedia.org/wiki/Frequency_modulation_synthesis"
+      ]
+    },
+    {
+      "claim": "Modulation index named beta",
+      "urls": [
+        "https://en.wikipedia.org/wiki/Frequency_modulation_synthesis",
+        "https://www.soundonsound.com/techniques/introduction-frequency-modulation"
+      ]
+    },
+    {
+      "claim": "Operator definition",
+      "urls": [
+        "https://www.soundonsound.com/techniques/more-frequency-modulation",
+        "https://blog.landr.com/fm-synthesis"
+      ]
+    },
+    {
+      "claim": "Algorithms = routings of operators",
+      "urls": [
+        "https://www.soundonsound.com/techniques/more-frequency-modulation",
+        "https://blog.landr.com/fm-synthesis"
+      ]
+    },
+    {
+      "claim": "Chowning developed FM at Stanford; Yamaha licensed it; DX7 popularised it",
+      "urls": [
+        "https://en.wikipedia.org/wiki/Frequency_modulation_synthesis",
+        "https://www.soundonsound.com/techniques/introduction-frequency-modulation"
+      ]
+    }
+  ],
+  "status": "checked"
+}
