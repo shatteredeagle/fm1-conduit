@@ -63,6 +63,14 @@ class ConduitViewModel(app: Application) : AndroidViewModel(app) {
     /** The firmware's own web editor, open full-screen. While it is open nothing else may use the unit's MIDI port. */
     var editor by mutableStateOf<CatalogEntry?>(null); private set
     var pendingEditor by mutableStateOf<CatalogEntry?>(null)
+    /** Hand-picked maker video lessons (assets/firmware_videos.json). Only ids are stored; playback streams from YouTube. */
+    val videoSets: List<fm1.core.VideoSet> by lazy {
+        runCatching { fm1.core.FirmwareVideos.parse(ctx.assets.open("firmware_videos.json").bufferedReader().use { it.readText() }) }.getOrDefault(emptyList())
+    }
+    var video by mutableStateOf<VideoPlay?>(null); private set
+    fun playVideo(title: String, lessons: List<fm1.core.VideoLesson>, index: Int) { if (lessons.isNotEmpty()) video = VideoPlay(title, lessons, index.coerceIn(0, lessons.lastIndex)) }
+    fun videoIndex(i: Int) { video = video?.let { it.copy(index = i.coerceIn(0, it.lessons.lastIndex)) } }
+    fun closeVideo() { video = null }
     /** A Learn demo is playing and holds the unit's MIDI input port. Port users (reading the unit, backup, editor, install) wait until it ends. */
     var lessonPlaying by mutableStateOf(false); private set
     private var readWanted = false

@@ -1,0 +1,90 @@
+{
+ "note": "Hand-picked video lessons. Only YouTube ids are stored; videos stream from YouTube. Verified with yt-dlp 2026-12-07.",
+ "sets": [
+  {
+   "firmware": [
+    "ghoulbox"
+   ],
+   "maker": "GHOULBOX (Jason Persinger)",
+   "title": "GHOULBOX lessons",
+   "playlist": "https://www.youtube.com/playlist?list=PLMUs0QD7QfOw",
+   "lessons": [
+    {
+     "id": "BbtTWN4nW50",
+     "length": "4:04",
+     "title": "GHOULBOX Lesson 1: The Drone"
+    },
+    {
+     "id": "Chfl7ks_cLA",
+     "length": "3:00",
+     "title": "GHOULBOX Lesson 2: A Melody in the Dark"
+    },
+    {
+     "id": "KQR0VJUAarM",
+     "length": "3:18",
+     "title": "GHOULBOX Lesson 3: The Crypt Pad"
+    },
+    {
+     "id": "CccoNDtm5dM",
+     "length": "3:27",
+     "title": "GHOULBOX Lesson 4: Movement"
+    },
+    {
+     "id": "RLB-u-BEiY8",
+     "length": "3:16",
+     "title": "GHOULBOX Lesson 5: The Cassette"
+    },
+    {
+     "id": "gyrhHoapkYU",
+     "length": "3:21",
+     "title": "GHOULBOX Lesson 6: Your Own Tune"
+    },
+    {
+     "id": "sTmDLxJ0yUY",
+     "length": "3:40",
+     "title": "GHOULBOX Lesson 7: The Harp Arpeggio"
+    },
+    {
+     "id": "y5UHa8j4sEY",
+     "length": "3:03",
+     "title": "GHOULBOX Lesson 8: Ritual Drums"
+    },
+    {
+     "id": "XZ8lzyIijB0",
+     "length": "3:13",
+     "title": "GHOULBOX Lesson 9: Sound Design"
+    },
+    {
+     "id": "0d1W5dAIXSo",
+     "length": "2:53",
+     "title": "GHOULBOX Lesson 10: The Living Pattern"
+    },
+    {
+     "id": "4PtxtAH-fzs",
+     "length": "3:10",
+     "title": "GHOULBOX Lesson 11: Two Hands"
+    },
+    {
+     "id": "FpL-x7M8ccM",
+     "length": "4:07",
+     "title": "GHOULBOX Lesson 12: The Old Ways"
+    },
+    {
+     "id": "KiTX6MG35-k",
+     "length": "3:25",
+     "title": "GHOULBOX Lesson 13: With a MIDI Keyboard or DAW"
+    },
+    {
+     "id": "fHR8wOfxg7I",
+     "length": "3:35",
+     "title": "GHOULBOX Lesson 14: Keep and Share Your Music"
+    },
+    {
+     "id": "KLbWsPHiMN8",
+     "length": "4:29",
+     "title": "GHOULBOX Lesson 15: The Whole Piece"
+    }
+   ]
+  }
+ ]
+}

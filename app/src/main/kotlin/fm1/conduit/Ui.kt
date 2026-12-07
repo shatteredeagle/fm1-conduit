@@ -37,12 +37,13 @@ import fm1.core.*
 import fm1.core.backup.Backups
 
 private data class Tab(val label: String, val icon: androidx.compose.ui.graphics.vector.ImageVector)
-private val Tabs = listOf(Tab("Home", Icons.Filled.Home), Tab("Browse", Icons.Filled.Star), Tab("Library", Icons.AutoMirrored.Filled.List), Tab("Learn", Icons.Filled.Info))
+private val Tabs = listOf(Tab("Home", Icons.Filled.Home), Tab("Browse", Icons.Filled.Star), Tab("Library", Icons.AutoMirrored.Filled.List))
 
 @Composable
 fun ConduitApp(vm: ConduitViewModel) {
     var tab by rememberSaveable { mutableIntStateOf(0) }
     var settings by rememberSaveable { mutableStateOf(false) }
+    var learn by rememberSaveable { mutableStateOf(false) }
     val flow = vm.flow
     val inInstall = flow is Flow.Preparing || flow is Flow.Confirm || flow is Flow.Running || flow is Flow.Finished ||
         flow is Flow.RestoreConfirm || flow is Flow.Restoring || flow is Flow.RestoreDone || flow is Flow.BackingUp || flow is Flow.BackupDone || flow.isBackupRestore()
@@ -50,6 +51,7 @@ fun ConduitApp(vm: ConduitViewModel) {
     BackHandler(enabled = flow is Flow.Running || flow is Flow.Restoring || flow is Flow.BackingUp || flow is Flow.BackupRestoring) { }
     BackHandler(enabled = inInstall && flow !is Flow.Running && flow !is Flow.Restoring && flow !is Flow.BackingUp && flow !is Flow.BackupRestoring) { vm.dismiss() }
     BackHandler(enabled = !inInstall && settings) { settings = false }
+    BackHandler(enabled = !inInstall && settings && learn) { learn = false }
     BackHandler(enabled = !inInstall && !settings && tab == 1 && vm.selected != null) { vm.selected = null }
     val notifPerm = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
     LaunchedEffect(Unit) { if (android.os.Build.VERSION.SDK_INT >= 33) notifPerm.launch(android.Manifest.permission.POST_NOTIFICATIONS) }
@@ -57,7 +59,7 @@ fun ConduitApp(vm: ConduitViewModel) {
     Box(Modifier.fillMaxSize()) {
         Scaffold(
             containerColor = cs.background,
-            topBar = { TopBar(vm, settings, onStatus = { tab = 0; settings = false; vm.selected = null }, onSettings = { settings = !settings }) },
+            topBar = { TopBar(vm, settings, onStatus = { tab = 0; settings = false; learn = false; vm.selected = null }, onSettings = { settings = !settings; learn = false }) },
             bottomBar = {
                 if (!settings) NavigationBar(containerColor = cs.surfaceContainer) {
                     Tabs.forEachIndexed { i, t ->
@@ -74,17 +76,18 @@ fun ConduitApp(vm: ConduitViewModel) {
             Box(Modifier.padding(pad).fillMaxSize()) {
                 val sel = vm.selected
                 when {
-                    settings -> SettingsScreen(vm)
+                    settings && learn -> LearnScreen(vm)
+                    settings -> SettingsScreen(vm, onLearn = { learn = true })
                     tab == 1 && sel != null -> DetailScreen(vm, sel)
                     tab == 0 -> HomeScreen(vm, goBrowse = { tab = 1 })
                     tab == 1 -> BrowseScreen(vm)
-                    tab == 2 -> LibraryScreen(vm)
-                    else -> LearnScreen(vm)
+                    else -> LibraryScreen(vm)
                 }
             }
         }
         if (flow.isBackupRestore()) BackupRestoreScreen(vm, flow!!) else if (inInstall) InstallScreen(vm, flow!!)
         vm.editor?.let { EditorScreen(vm, it) }
+        vm.video?.let { v -> VideoPlayerScreen(v, onClose = { vm.closeVideo() }, onIndex = { vm.videoIndex(it) }) }
     }
     (flow as? Flow.Error)?.let { f ->
         AlertDialog(onDismissRequest = { vm.dismiss() }, containerColor = cs.surfaceContainerHigh,
@@ -450,7 +453,14 @@ private fun DetailScreen(vm: ConduitViewModel, e: CatalogEntry) {
                     e.release?.let { u -> AssistChip({ uri.openUri(u) }, { Text("Release") }) }
                     e.cheat?.takeIf { it.startsWith("http") }?.let { u -> AssistChip({ uri.openUri(u) }, { Text("Cheat sheet") }) }
                     e.play?.let { u -> AssistChip({ uri.openUri(u) }, { Text("Try in browser") }) }
-                    e.video?.takeIf { it.startsWith("http") }?.let { u -> AssistChip({ uri.openUri(u) }, { Text("Video") }) }
+                    e.video?.takeIf { it.startsWith("http") }?.let { u ->
+                        val yt = fm1.core.FirmwareVideos.youtubeId(u)
+                        if (yt != null) AssistChip({ vm.playVideo(e.name, listOf(fm1.core.VideoLesson(yt, "${e.name} video", null)), 0) }, { Text("Video") })
+                        else AssistChip({ uri.openUri(u) }, { Text("Video") })
+                    }
+                }
+                fm1.core.FirmwareVideos.forFirmware(vm.videoSets, e.id)?.let { vs ->
+                    VideoShelf(vs.title, vs.maker, vs.lessons) { i -> vm.playVideo(vs.title, vs.lessons, i) }
                 }
                 Surface(color = cs.surfaceContainer, shape = MaterialTheme.shapes.medium, modifier = Modifier.animateContentSize()) {
                     Column(Modifier.fillMaxWidth().clickable { details = !details }.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -563,7 +573,7 @@ private fun LibraryScreen(vm: ConduitViewModel) {
 
 // ================================================================== SETTINGS
 @Composable
-private fun SettingsScreen(vm: ConduitViewModel) {
+private fun SettingsScreen(vm: ConduitViewModel, onLearn: () -> Unit) {
     val cs = MaterialTheme.colorScheme
     val uri = LocalUriHandler.current
     var help by remember { mutableStateOf(false) }
@@ -577,6 +587,13 @@ private fun SettingsScreen(vm: ConduitViewModel) {
         }
         Text("An independent firmware manager for the M-VAVE FM-1. It is not made by or affiliated with M-VAVE. Flashing is at your own risk.",
             style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant)
+        SectionTitle("Music school")
+        Surface(color = cs.surfaceContainer, shape = MaterialTheme.shapes.medium, modifier = Modifier.fillMaxWidth().clickable { onLearn() }) {
+            Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text("Lessons on music and synthesis", style = MaterialTheme.typography.titleSmall)
+                Text("17 short written lessons with demos the FM-1 plays. Firmware makers' own video lessons are on each firmware's page in Browse.", style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
+            }
+        }
         SectionTitle("Updates and alerts")
         Surface(color = cs.surfaceContainer, shape = MaterialTheme.shapes.large) {
             Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {

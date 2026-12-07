@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.5.7
+- Video lessons from firmware makers, played inside the app. A firmware's page in Browse now shows a "Video lessons" block when we have one: the first is GHOULBOX's 15 short lessons (about 3 to 4.5 minutes each), with Previous and Next. It uses YouTube's own player, so nothing is downloaded or stored and it needs a connection. The list is hand-picked (assets/firmware_videos.json); the 14 catalog firmwares that already link a video open it in the same player. Tested on a real phone.
+- Learn moved out of the bottom bar into Settings, under Music school. The lessons are unchanged.
+
 ## 0.5.6
 - No changes. A version bump to test the in-app update from 0.5.5 (Settings, Check for updates).
 
