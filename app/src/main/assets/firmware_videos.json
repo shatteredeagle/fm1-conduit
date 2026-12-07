@@ -1,5 +1,5 @@
 {
- "note": "Hand-picked video lessons. Only YouTube ids are stored; videos stream from YouTube. Verified with yt-dlp 2026-12-07.",
+ "note": "Hand-picked video lessons. Maker sets come from the makers' own channels; community sets are by other creators and say so per video. Only YouTube ids are stored; videos stream from YouTube. Verified with yt-dlp 2026-12-07.",
  "sets": [
   {
    "firmware": [
@@ -83,6 +83,315 @@
      "id": "KLbWsPHiMN8",
      "length": "4:29",
      "title": "GHOULBOX Lesson 15: The Whole Piece"
+    }
+   ]
+  },
+  {
+   "firmware": [
+    "jiant"
+   ],
+   "maker": "JIANT (juanjiant-bit)",
+   "title": "JIANT FM video tutorials",
+   "lessons": [
+    {
+     "id": "ZWg9dwYAo7o",
+     "length": "36:52",
+     "title": "Full tutorial: a 30-minute walkthrough of JIANT FM"
+    },
+    {
+     "id": "V0hWbV5841c",
+     "length": "11:04",
+     "title": "JIANT FM introduction: a living, bio-synthetic firmware"
+    }
+   ]
+  },
+  {
+   "firmware": [
+    "grimm"
+   ],
+   "maker": "GR!MM // Deathdream",
+   "title": "GR!MM video tutorial",
+   "lessons": [
+    {
+     "id": "B5xcbFCYLDU",
+     "length": "1:14:15",
+     "title": "GR!MM V2.0 full tutorial: every feature (has chapters)"
+    }
+   ]
+  },
+  {
+   "firmware": [
+    "mutable"
+   ],
+   "maker": "Kid Bunka",
+   "title": "Mutable Dreams videos",
+   "lessons": [
+    {
+     "id": "PP6dAPAhIrQ",
+     "length": "3:56",
+     "title": "Mutable Dreams 1.0: full tour"
+    },
+    {
+     "id": "RCgs8t8fXvM",
+     "length": "7:10",
+     "title": "Mutable Dreams 1.1: warmer voices, your own Biomes"
+    },
+    {
+     "id": "CBhFDaGCa44",
+     "length": "2:16",
+     "title": "Mutable Dreams 1.2: warmer worlds, your own sequences"
+    }
+   ]
+  },
+  {
+   "firmware": [
+    "skiff"
+   ],
+   "maker": "Skiff (illuminus5)",
+   "title": "Skiff video lessons",
+   "playlist": "https://www.youtube.com/@Skiff-fm1/videos",
+   "lessons": [
+    {
+     "id": "WkHyM8XQ7gA",
+     "length": "6:50",
+     "title": "Skiff 1.2: full tour of the six-track groovebox"
+    },
+    {
+     "id": "eW7PnfJCWbQ",
+     "length": "2:12",
+     "title": "Learn Skiff 01: Install Skiff"
+    },
+    {
+     "id": "w7Ko3CbjvZI",
+     "length": "2:07",
+     "title": "Learn Skiff 02: Find your way around"
+    },
+    {
+     "id": "RUFVIT5l7b8",
+     "length": "2:27",
+     "title": "Learn Skiff 03: Your first beat"
+    },
+    {
+     "id": "gXoxZ_Kfk1c",
+     "length": "2:13",
+     "title": "Learn Skiff 04: Sounds and engines"
+    },
+    {
+     "id": "QH70s7UudU4",
+     "length": "2:35",
+     "title": "Learn Skiff 05: Keys, scales and the arp"
+    },
+    {
+     "id": "fmSvej3a170",
+     "length": "2:47",
+     "title": "Learn Skiff 06: Steps"
+    },
+    {
+     "id": "iiDL803bPNI",
+     "length": "1:59",
+     "title": "Learn Skiff 07: Recording and takes"
+    },
+    {
+     "id": "wqiaYkAqqS0",
+     "length": "2:42",
+     "title": "Learn Skiff 08: Variation"
+    },
+    {
+     "id": "Ua4WQogGxkw",
+     "length": "2:12",
+     "title": "Learn Skiff 09: Envelopes, LFOs, MOD"
+    },
+    {
+     "id": "WjXIb2D1fPk",
+     "length": "2:20",
+     "title": "Learn Skiff 10: Inside the engines"
+    },
+    {
+     "id": "Uz0gjK06j8M",
+     "length": "3:21",
+     "title": "Learn Skiff 11: FM6 LAB"
+    },
+    {
+     "id": "M5Cbgvjqux0",
+     "length": "2:06",
+     "title": "Learn Skiff 12: Track effects"
+    },
+    {
+     "id": "Ehw8CuhfNHg",
+     "length": "2:26",
+     "title": "Learn Skiff 13: Mixer and global FX"
+    },
+    {
+     "id": "IujJOMNqYVs",
+     "length": "2:15",
+     "title": "Learn Skiff 14: Patterns and the song"
+    },
+    {
+     "id": "AmZ00cKx9OE",
+     "length": "1:49",
+     "title": "Learn Skiff 15: Perform"
+    },
+    {
+     "id": "nqDe42hagkY",
+     "length": "2:19",
+     "title": "Learn Skiff 16: The FX layer"
+    },
+    {
+     "id": "ctc1VaOK4PU",
+     "length": "1:25",
+     "title": "Learn Skiff 17: Projects and saving"
+    },
+    {
+     "id": "SB_8o-YooCs",
+     "length": "2:04",
+     "title": "Learn Skiff 18: Settings and themes"
+    },
+    {
+     "id": "mXNAUkO3bYo",
+     "length": "1:46",
+     "title": "Learn Skiff 19: MIDI and the web editor"
+    },
+    {
+     "id": "xmV7wPG3mWA",
+     "length": "2:48",
+     "title": "Learn Skiff 20: The web editor"
+    },
+    {
+     "id": "E7aYH2h27BE",
+     "length": "2:37",
+     "title": "Learn Skiff 21: Chord follow"
+    }
+   ]
+  },
+  {
+   "firmware": [
+    "sloop"
+   ],
+   "maker": "",
+   "title": "SLOOP community videos",
+   "lessons": [
+    {
+     "id": "5fbub0yZnGU",
+     "length": "19:37",
+     "title": "How to Make Lofi on FM-1 Sloop Firmware (Loops, Performance & Song Mode)",
+     "by": "Tyler.l"
+    },
+    {
+     "id": "wkTwWGTxmf4",
+     "length": "7:43",
+     "title": "Sloop - Firmware for the M-VAVE FM-1 Complete tour",
+     "by": "3dSam"
+    }
+   ]
+  },
+  {
+   "firmware": [
+    "grimm"
+   ],
+   "maker": "",
+   "title": "GR!MM community videos",
+   "lessons": [
+    {
+     "id": "lDHvJN6hlkM",
+     "length": "13:29",
+     "title": "GR!MM Turns the FM-1 Into a Dark Ambient Machine",
+     "by": "substatica drones"
+    }
+   ]
+  },
+  {
+   "firmware": [
+    "melodee"
+   ],
+   "maker": "",
+   "title": "Melodee videos",
+   "lessons": [
+    {
+     "id": "oW4qsXM-xa4",
+     "length": "15:58",
+     "title": "FM-1 Melodee",
+     "by": "DECIMA1"
+    },
+    {
+     "id": "41mQ_NWRkN0",
+     "length": "10:41",
+     "title": "Every FM-1 Firmware Should Be as Easy as Melodee",
+     "by": "substatica drones"
+    },
+    {
+     "id": "KjIpMkpnzx4",
+     "length": "36:25",
+     "title": "melodee: my favourite m-vave fm1 firmware (yet)",
+     "by": "BIG UMAMI"
+    },
+    {
+     "id": "JhbgMLHbKpE",
+     "length": "1:09:28",
+     "title": "melodee v1.3 - most underrated m-vave fm1 custom firmware?",
+     "by": "BIG UMAMI"
+    }
+   ]
+  },
+  {
+   "firmware": [
+    "x0x"
+   ],
+   "maker": "",
+   "title": "X0X videos",
+   "lessons": [
+    {
+     "id": "V5xKD7XsGoI",
+     "length": "32:44",
+     "title": "xox - the most fun m-vave fm1 custom firmware?",
+     "by": "BIG UMAMI"
+    },
+    {
+     "id": "4cQ6ile2l0o",
+     "length": "4:17",
+     "title": "M Vave FM 1 with X0X firmware",
+     "by": "Cron"
+    },
+    {
+     "id": "jwlrnXnoBik",
+     "length": "50:57",
+     "title": "MVAVE FM-1 for Techno xOx Firmware",
+     "by": "Obscure Machines"
+    }
+   ]
+  },
+  {
+   "firmware": [
+    "karma"
+   ],
+   "maker": "",
+   "title": "KARMA video",
+   "lessons": [
+    {
+     "id": "HvmAoOTFzr4",
+     "length": "10:56",
+     "title": "M-VAVE FM-1 KARMA firmware tutorial: menus, four tracks and stems into Ableton",
+     "by": "SLEAZTEK"
+    }
+   ]
+  },
+  {
+   "firmware": [
+    "general"
+   ],
+   "maker": "",
+   "title": "Getting started with the FM-1",
+   "lessons": [
+    {
+     "id": "3wl0rUepVJU",
+     "length": "4:03",
+     "title": "5 Things Every FM-1 Owner Needs to Know",
+     "by": "Philipp Prinz Music"
+    },
+    {
+     "id": "7G52RcD3Bdw",
+     "length": "20:32",
+     "title": "M-VAVE FM1 BEGINNERS GUIDE w. original and custom firmware",
+     "by": "Chuck Noise"
     }
    ]
   }

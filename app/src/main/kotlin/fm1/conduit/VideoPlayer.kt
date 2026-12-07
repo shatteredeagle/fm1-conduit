@@ -122,11 +122,14 @@ fun VideoShelf(title: String, maker: String, lessons: List<VideoLesson>, onPlay:
     Surface(color = cs.surfaceContainer, shape = MaterialTheme.shapes.medium) {
         Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(title, style = MaterialTheme.typography.titleSmall)
-            Text("By $maker. Plays here from YouTube.", style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
+            Text(if (maker.isBlank()) "Plays here from YouTube." else "By $maker. Plays here from YouTube.", style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
             shown.forEachIndexed { i, l ->
                 TextButton({ onPlay(i) }, Modifier.fillMaxWidth(), contentPadding = PaddingValues(horizontal = 4.dp)) {
                     Icon(Icons.Filled.PlayArrow, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp))
-                    Text(l.title, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, maxLines = 2)
+                    Column(Modifier.weight(1f)) {
+                        Text(l.title, style = MaterialTheme.typography.bodyMedium, maxLines = 2)
+                        l.by?.let { Text("by $it", style = MaterialTheme.typography.labelSmall, color = cs.onSurfaceVariant) }
+                    }
                     l.length?.let { Text(it, style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant) }
                 }
             }

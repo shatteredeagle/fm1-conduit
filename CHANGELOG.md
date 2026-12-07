@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+## 0.5.8
+- More maker video lessons on firmware pages: JIANT FM (the maker's 37-minute full tutorial and an 11-minute introduction), GR!MM (the maker's 1 hour 14 minute V2.0 tutorial, with chapters) and Mutable Dreams (the maker's 1.0, 1.1 and 1.2 videos) and Skiff (the maker's 21-part "Learn Skiff" series, 1.5 to 3.5 minutes each, plus a 1.2 tour). Each was checked against the maker's own channel and allows embedding. Community videos you picked are there too, each marked with its channel: SLOOP, GR!MM, Melodee, X0X and KARMA, plus two getting-started videos in Settings. The newest firmware version may have changed since a video was made.
+
 ## 0.5.7
 - Video lessons from firmware makers, played inside the app. A firmware's page in Browse now shows a "Video lessons" block when we have one: the first is GHOULBOX's 15 short lessons (about 3 to 4.5 minutes each), with Previous and Next. It uses YouTube's own player, so nothing is downloaded or stored and it needs a connection. The list is hand-picked (assets/firmware_videos.json); the 14 catalog firmwares that already link a video open it in the same player. Tested on a real phone.
 - Learn moved out of the bottom bar into Settings, under Music school. The lessons are unchanged.

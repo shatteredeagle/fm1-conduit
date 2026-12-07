@@ -459,9 +459,8 @@ private fun DetailScreen(vm: ConduitViewModel, e: CatalogEntry) {
                         else AssistChip({ uri.openUri(u) }, { Text("Video") })
                     }
                 }
-                fm1.core.FirmwareVideos.forFirmware(vm.videoSets, e.id)?.let { vs ->
+                for (vs in fm1.core.FirmwareVideos.forFirmwareAll(vm.videoSets, e.id))
                     VideoShelf(vs.title, vs.maker, vs.lessons) { i -> vm.playVideo(vs.title, vs.lessons, i) }
-                }
                 Surface(color = cs.surfaceContainer, shape = MaterialTheme.shapes.medium, modifier = Modifier.animateContentSize()) {
                     Column(Modifier.fillMaxWidth().clickable { details = !details }.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -593,6 +592,9 @@ private fun SettingsScreen(vm: ConduitViewModel, onLearn: () -> Unit) {
                 Text("Lessons on music and synthesis", style = MaterialTheme.typography.titleSmall)
                 Text("17 short written lessons with demos the FM-1 plays. Firmware makers' own video lessons are on each firmware's page in Browse.", style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
             }
+        }
+        fm1.core.FirmwareVideos.forFirmware(vm.videoSets, "general")?.let { vs ->
+            VideoShelf(vs.title, "", vs.lessons) { i -> vm.playVideo(vs.title, vs.lessons, i) }
         }
         SectionTitle("Updates and alerts")
         Surface(color = cs.surfaceContainer, shape = MaterialTheme.shapes.large) {

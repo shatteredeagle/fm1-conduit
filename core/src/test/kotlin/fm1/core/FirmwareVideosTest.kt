@@ -13,6 +13,11 @@ class FirmwareVideosTest {
         assertTrue(s.lessons.all { FirmwareVideos.embedUrl(it.id) != null })
         assertEquals(s.lessons.size, s.lessons.map { it.id }.toSet().size)
         assertNull(FirmwareVideos.forFirmware(sets, "felucca"))
+        assertEquals(2, FirmwareVideos.forFirmwareAll(sets, "grimm").size)
+        assertEquals("Getting started with the FM-1", assertNotNull(FirmwareVideos.forFirmware(sets, "general")).title)
+        assertTrue(FirmwareVideos.forFirmwareAll(sets, "melodee").single().lessons.all { it.by != null })
+        assertEquals(listOf(2, 1, 3, 22), listOf("jiant", "grimm", "mutable", "skiff").map { assertNotNull(FirmwareVideos.forFirmware(sets, it)).lessons.size })
+        assertEquals(sets.flatMap { it.lessons }.size, sets.flatMap { it.lessons }.map { it.id }.toSet().size)
     }
 
     @Test fun badEntriesAreDroppedNotTheFile() {
